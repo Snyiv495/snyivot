@@ -94,12 +94,12 @@
                 "fields" : [
                     {
                         "name" : "ℹ️ 更新情報",
-                        "value" : "🆕 1.6.0 アクティビティ機能追加！\n🆕 1.5.26 一部機能のサービス終了"
+                        "value" : "🆕 1.6.2 アクティビティ機能追加！\n🆕 1.5.26 一部機能のサービス終了"
                     }
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.0\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.2\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -127,7 +127,7 @@
                 "url" : "https://github.com/Snyiv495/Snyivot",
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "tsumugi/incorrect.png",
                     "base64" : null
                 },
                 "description" : null,
@@ -139,7 +139,7 @@
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.0\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.2\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -188,22 +188,10 @@
                 "disabled" : false,
                 "options" : [
                     {
-                        "label" : "AI",
-                        "value" : "ai",
-                        "description" : "AI機能のメニューを起動します",
-                        "emoji" : "🤖"
-                    },
-                    {
                         "label" : "おみくじ",
                         "value" : "omikuji",
                         "description" : "おみくじ機能のメニューを起動します",
                         "emoji" : "🥠"
-                    },
-                    {
-                        "label" : "リアクション",
-                        "value" : "reaction",
-                        "description" : "リアクション機能のメニューを起動します",
-                        "emoji" : "🌟"
                     },
                     {
                         "label" : "読み上げ",
@@ -254,7 +242,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "tsumugi/happy.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀お疲れ様でした\n⠀⠀⠀「このメッセージを削除する」\n⠀⠀⠀を押して終了してね",                
@@ -296,7 +284,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : null,
+                    "path" : "tsumugi/sad.png",
                     "base64" : null
                 },
                 "description" : null,                

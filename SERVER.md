@@ -1,16 +1,17 @@
 # すにゃbotの環境構築
 Android端末をサーバー化するフローを記述する
 - AndroidにTermuxをインストールしてubuntu環境を構築し, そのうえでVOICEVOXとNodejsの環境を作り, すにゃbotを起動させる
-- ついでにTermux-X11を利用したgnomeデスクトップ環境も作っているが, 面白そうだから作っているだけで必須ではない
+- ついでにTermux-X11を利用したgnomeデスクトップ環境も作っているが必須ではない
 - デスクトップ環境は調べたら無限に出てくるので割愛
 
 1. [**Termux**](#1-termux)
 2. [**Ubuntu**](#2-ubuntu)
 3. [**VOICEVOX**](#3-voicevox)
-4. [**nodejs**](#4-nodejs)
-5. [**すにゃbot**](#5-すにゃbot)
-6. [**起動**](#6-起動)
-7. [**その他**](#その他)
+4. [**Cloudflare Tunnel**](#4-cloudflaretunnel)
+5. [**nodejs**](#4-nodejs)
+6. [**すにゃbot**](#5-すにゃbot)
+7. [**起動**](#6-起動)
+8. [**その他**](#その他)
 
 ## 1. [Termux](https://play.google.com/store/apps/details?id=com.termux&hl=ja&pli=1)
 セットアップ(ストレージ共有, バックグラウンド起動, Termux-X11関連)
@@ -36,6 +37,7 @@ https://cloud-images.ubuntu.com/releases/jammy/release/ubuntu-22.04-server-cloud
 ```
 任意のディスク名(ex. `ubuntu`)をつけて起動
 ```
+echo "bash ubuntu.sh" >> ~/.bashrc
 bash ubuntu.sh
 ```
 
@@ -100,7 +102,24 @@ wget https://github.com/VOICEVOX/voicevox/releases/download/0.24.2/voicevox-linu
 tar -zxvf voicevox-linux-cpu-arm64-0.24.2.tar.gz
 ```
 
-## 4. nodejs
+## 4. CloudflareTunnel
+アクティビティ用のポート開放のために[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/)を導入
+
+Coudeflareのパッケージ署名キーを追加
+```
+sudo mkdir -p --mode=0755 /usr/share/keyrings
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
+```
+Cloudflareのaptリポジトリをaptリポジトリに追加
+```
+echo "deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main" | sudo tee /etc/apt/sources.list.d/cloudflared.list
+```
+リポジトリを更新しcloudflaredをインストール
+```
+sudo apt-get update && sudo apt-get install cloudflared
+```
+
+## 5. nodejs
 nvmを利用して[nodejs](https://nodejs.org/en/download/package-manager)をインストールする
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
@@ -111,7 +130,7 @@ nvm install 20
 > [!IMPORTANT]
 > `nvm install`の前に再起動をしないとnvmが見つからない
 
-## 5. すにゃbot
+## 6. すにゃbot
 [すにゃbot](https://github.com/Snyiv495/Snyivot.git)をクローンしてパッケージのインストール
 ```
 git clone https://github.com/Snyiv495/Snyivot.git
@@ -120,10 +139,16 @@ npm install
 ```
 > [!WARNING]
 > githubに.env, assets, db.sqliteはアップロードしていない\
-> 適宜確認して修正すること
-
+> 適宜確認して修正すること\
+> VOICEVOXの辞書ファイルは`~/.local/share/voicevox-engine/user_dict.json`にある
 
 ## 6. 起動
+### Cloudflare Tunnel
+```
+cloudflared tunnel --url http://localhost:3000
+```
+発行されたURLを[Discord developer portal](https://discord.com/developers/applications)のOAuth2のリダイレクトとURLマッピングのターゲットに張り付ける
+
 ### VOICEVOX
 ```
 cd VOICEVOX

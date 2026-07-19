@@ -1,7 +1,7 @@
 /*****************
     vc.js
     スニャイヴ
-    2026/05/05
+    2026/07/19
 *****************/
 
 module.exports = {
@@ -39,11 +39,11 @@ async function connect(voice_channel){
 async function execute(old_state, new_state, map){
     try{
         const system_id = utils.getSystemId(old_state);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].voiceState(old_state, new_state, map);
+                await viewer_modules[prefix].voiceState(old_state, new_state, map);
                 return;
             }
         }
@@ -51,5 +51,5 @@ async function execute(old_state, new_state, map){
         throw new Error(`vc.js => execute() \n ${e}`);
     }
 
-    throw new Error(`vc.js => execute() \n not define feature.voiceState()`);
+    throw new Error(`vc.js => execute() \n not define viewer.voiceState()`);
 }

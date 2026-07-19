@@ -10,7 +10,6 @@ const AUTH_GATES = {
     'read-user':     ['user-auth-gate',     'user-content'],
     'read-guild':    ['guild-auth-gate',     'guild-content'],
     'omikuji':       ['omikuji-auth-gate',  'omikuji-top-content'],
-    'tower':         ['tower-auth-gate',    'tower-top-content'],
 };
 
 function navigate(screen) {
@@ -28,7 +27,6 @@ function navigate(screen) {
 
     if (screen === 'read-user'  && window.App?.userId) window.ReadFeature.loadUserSetting();
     if (screen === 'read-guild' && window.App?.userId) window.ReadFeature.loadGuildSetting();
-    if (screen === 'tower'      && window.App?.userId) window.TowerFeature.checkAndShowTop();
 }
 
 function revealAuthGates() {

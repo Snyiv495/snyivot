@@ -1,7 +1,7 @@
 /*****************
     cui.js
     スニャイヴ
-    2026/05/05
+    2026/07/19
 *****************/
 
 module.exports = {
@@ -20,12 +20,12 @@ const utils = require("./utils");
 async function execute(interaction, map){
     try{
         const system_id = utils.getSystemId(interaction);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
         // 機能選択
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].exe(interaction, map);
+                await viewer_modules[prefix].exe(interaction, map);
                 return;
             }
         }
@@ -34,19 +34,19 @@ async function execute(interaction, map){
         throw new Error(`cui.js => execute() \n ${e}`);
     }
 
-    throw new Error("cui.js => execute() \n not define feature.exe()");
+    throw new Error("cui.js => execute() \n not define viewer.exe()");
 }
 
 // コマンドの補助
 async function autoComplete(interaction, map){
     try{
         const system_id = utils.getSystemId(interaction);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
         // 機能選択
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].autoComplete(interaction, map);
+                await viewer_modules[prefix].autoComplete(interaction, map);
                 return;
             }
         }
@@ -55,7 +55,7 @@ async function autoComplete(interaction, map){
         throw new Error(`cui.js => autoComplete() \n ${e}`);
     }
 
-    throw new Error("cui.js => autoComplete() \n not define feature.autoComplete()");
+    throw new Error("cui.js => autoComplete() \n not define viewer.autoComplete()");
 }
 
 // ギルド外の実行
@@ -72,12 +72,12 @@ async function nGuild(trigger, map){
 async function message(message, map){
     try{
         const system_id = utils.getSystemId(message);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
         // 機能選択
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].exe(message, map);
+                await viewer_modules[prefix].exe(message, map);
                 return;
             }
         }

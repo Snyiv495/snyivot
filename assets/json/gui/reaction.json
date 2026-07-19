@@ -76,64 +76,6 @@
             }
         ]
     },
-    
-
-    {
-        "id" : "reaction",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【リアクション】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀ここからは利用できないよ\n⠀⠀⠀詳しくはFAQを参照してね",
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [],
-        "menus" : [
-            {
-                "id" : "reaction",
-                "placeholder" : "❌現在利用できません",
-                "disabled" : true,
-                "options" : []
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "disabled",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
 
 
     {

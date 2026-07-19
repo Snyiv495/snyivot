@@ -1,7 +1,7 @@
 /*****************
     gui.js
     スニャイヴ
-    2026/05/05
+    2026/07/19
 *****************/
 
 module.exports = {
@@ -224,13 +224,13 @@ async function menu(interaction, map){
     try{
         // 機能実行
         const system_id = utils.getSystemId(interaction);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
         if(!system_id) throw new Error(`not define system id : ${system_id}`);
 
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].exe(interaction, map);
+                await viewer_modules[prefix].exe(interaction, map);
                 return;
             }
         }
@@ -249,13 +249,13 @@ async function button(interaction, map){
     try{
         // 機能実行
         const system_id = utils.getSystemId(interaction);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
         if(!system_id) throw new Error(`not define system id : ${system_id}`);
 
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].exe(interaction, map);
+                await viewer_modules[prefix].exe(interaction, map);
                 return;
             }
         }
@@ -274,13 +274,13 @@ async function modal(interaction, map){
     try{
         // 機能実行
         const system_id = utils.getSystemId(interaction);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
         if(!system_id) throw new Error(`not define system id : ${system_id}`);
 
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].exe(interaction, map);
+                await viewer_modules[prefix].exe(interaction, map);
                 return;
             }
         }
@@ -289,7 +289,7 @@ async function modal(interaction, map){
         throw new Error(`gui.js => modal() \n ${e}`);
     }
     
-    throw new Error("gui.js => modal() \n not define feature.exe()");
+    throw new Error("gui.js => modal() \n not define viewer.exe()");
 }
 
 //リアクションの実行
@@ -297,13 +297,13 @@ async function reaction(reaction, user, details, map){
     try{
         // 機能実行
         const system_id = utils.getSystemId(reaction);
-        const feature_modules = map.get("feature_modules");
+        const viewer_modules = map.get("viewer_modules");
 
         if(!system_id) throw new Error(`not define system id : ${system_id}`);
 
-        for(const prefix in feature_modules){
+        for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await feature_modules[prefix].exe(reaction, user, details, map);
+                await viewer_modules[prefix].exe(reaction, user, details, map);
                 return;
             }
         }

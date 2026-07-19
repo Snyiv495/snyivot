@@ -1,7 +1,7 @@
 /********************
     initialize.js
     スニャイヴ
-    2026/05/29
+    2026/07/19
 ********************/
 
 module.exports = {
@@ -43,15 +43,15 @@ async function execute(client, map){
         const speakers = await voicevox.getSpeakers();
         map.set("voicevox_speakers", speakers.data);
 
-        // 機能モジュールの登録
-        const features_dir = path.join(root_dir, "src/features");
-        map.set("feature_modules",
+        // 表示モジュールの登録
+        const viewer_dir = path.join(root_dir, "src/viewers");
+        map.set("viewer_modules",
             {
-                "ai" : require(path.join(features_dir, "ai")),
-                "faq" : require(path.join(features_dir, "faq")),
-                "omikuji": require(path.join(features_dir, "omikuji")),
-                "reaction" : require(path.join(features_dir, "reaction")),
-                "read": require(path.join(features_dir, "read"))
+                "ai" : require(path.join(viewer_dir, "ai")),
+                "faq" : require(path.join(viewer_dir, "faq")),
+                "omikuji": require(path.join(viewer_dir, "omikuji")),
+                "reaction" : require(path.join(viewer_dir, "reaction")),
+                "read": require(path.join(viewer_dir, "read"))
             }
         );
 

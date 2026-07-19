@@ -69,16 +69,6 @@
         /* 各画面のコンテンツ幅を統一 */
         .screen > * { width: 100%; max-width: 520px; }
 
-        /* 記憶の塔の探索画面はコンテンツ量が多いため上揃え・幅を拡張 */
-        #screen-tower-play {
-            justify-content: flex-start;
-            padding-top: max(12px, env(safe-area-inset-top, 12px));
-            padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
-        }
-        #screen-tower-play > * { max-width: 680px; }
-
-
-
         /* トップは縦中央（activeの時だけflexを上書き） */
         #screen-top.active {
             display: flex; flex-direction: column;
@@ -180,13 +170,6 @@
             display: grid; grid-template-columns: repeat(2, 1fr);
             gap: 10px; width: 100%; max-width: 480px;
         }
-        /* 5枚目のカードは左半分のみ */
-        .menu-card-solo {
-            grid-column: 1 / 2;
-        }
-        .menu-card-solo-right {
-            grid-column: 2 / 3;
-        }
         .menu-card {
             background: var(--surface); border: 1px solid var(--border2);
             border-radius: var(--radius-lg); padding: 18px 14px;
@@ -228,6 +211,21 @@
         }
         .back-btn:hover { background: var(--surface2); color: var(--text); }
         .page-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+
+        /* トップ画面右上のFAQボタン（.screen > * の width指定を上書きするためID込みで指定） */
+        #screen-top .top-faq-btn {
+            position: absolute;
+            top: max(16px, env(safe-area-inset-top, 16px));
+            right: 16px;
+            width: 34px; height: 34px; max-width: 34px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border2); background: var(--surface);
+            color: var(--text2); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; transition: all 0.15s;
+        }
+        #screen-top .top-faq-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--accent); }
+        #screen-top .top-faq-btn:active { transform: scale(0.94); }
 
         /* ======== サブメニュー ======== */
         .submenu-grid { display: flex; flex-direction: column; gap: 8px; width: 100%; }
@@ -417,30 +415,6 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; }
 
-        /* ======== AI案内 ======== */
-        .ai-guide-card {
-            width: 100%;
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius-lg); padding: 28px 20px;
-            display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
-        }
-        .ai-guide-icon { font-size: 48px; line-height: 1; }
-        .ai-guide-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
-        .ai-guide-body  { font-size: 13px; color: var(--text2); line-height: 1.8; }
-        .ai-guide-examples {
-            width: 100%; background: var(--surface2); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 14px 16px;
-            display: flex; flex-direction: column; gap: 8px; text-align: left;
-        }
-        .ai-example-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); margin-bottom: 4px; }
-        .ai-example-row { display: flex; align-items: baseline; gap: 10px; font-size: 13px; color: var(--text2); }
-        .ai-example-tag {
-            font-size: 10px; font-weight: 700; color: var(--accent3);
-            background: var(--accent-dim); border: 1px solid var(--border2);
-            border-radius: 6px; padding: 2px 7px; flex-shrink: 0;
-        }
-        .ai-guide-note { font-size: 11px; color: var(--text3); }
-
         /* ======== おみくじ ======== */
         .omikuji-shrine {
             width: 100%;
@@ -534,106 +508,6 @@
         .faq-field-name  { font-size: 11px; font-weight: 700; color: var(--accent3); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
         .faq-field-value { font-size: 13px; color: var(--text2); line-height: 1.7; }
 
-/* ======== 記憶の塔 ======== */
-.tower-hud {
-    display: flex; gap: 12px;
-    margin: 0 auto 12px;
-    width: 100%;
-}
-.tower-stat { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.tower-stat-label { font-size: 10px; color: var(--text3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
-.tower-bar {
-    height: 8px; border-radius: 4px;
-    background: var(--surface2); border: 1px solid var(--border);
-    overflow: hidden;
-}
-.tower-bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
-.tower-bar-hp { background: linear-gradient(90deg, #f87171, #fb923c); }
-.tower-bar-satiety { background: linear-gradient(90deg, #34d399, #4ade80); }
-.tower-bar-exp { background: linear-gradient(90deg, #60a5fa, #a78bfa); }
-.tower-stat-val { font-size: 11px; color: var(--text2); font-weight: 600; }
-
-.tower-board-wrap {
-    width: 100%; margin: 0 auto 10px;
-    background: var(--surface); border: 1px solid var(--border2);
-    border-radius: var(--radius-lg); padding: 8px;
-    max-height: 46vh;
-    display: flex; align-items: center; justify-content: center;
-}
-.tower-board { width: 100%; height: 100%; max-height: 44vh; display: block; }
-
-.tower-controls {
-    width: 100%; margin: 0 auto 10px;
-    display: flex; gap: 16px; align-items: flex-start;
-    flex-wrap: wrap;
-}
-.tower-dpad {
-    display: grid;
-    grid-template-areas: ". up ." "left . right" ". down .";
-    grid-template-columns: 40px 40px 40px;
-    grid-template-rows: 40px 40px 40px;
-    gap: 4px;
-    flex-shrink: 0;
-}
-.tower-dpad-btn {
-    background: var(--surface); border: 1px solid var(--border2);
-    border-radius: var(--radius); color: var(--text2);
-    font-size: 16px; cursor: pointer; transition: all 0.1s;
-}
-.tower-dpad-btn:hover { background: var(--surface2); border-color: var(--accent); }
-.tower-dpad-btn:active { transform: scale(0.92); background: var(--accent-dim); }
-
-.tower-side-actions { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 160px; }
-.tower-equipment { display: flex; gap: 6px; }
-.tower-equip-slot {
-    flex: 1;
-    background: var(--surface2); border: 1px solid var(--border2);
-    border-radius: var(--radius); padding: 6px 10px;
-    font-size: 11px; color: var(--text3); cursor: pointer;
-    transition: all 0.15s; text-align: center;
-}
-.tower-equip-slot.filled { color: var(--accent3); border-color: var(--accent); background: var(--accent-dim); }
-.tower-equip-slot:hover { border-color: var(--accent); }
-.tower-inventory { display: flex; flex-wrap: wrap; gap: 6px; max-height: 70px; overflow-y: auto; }
-.tower-item-chip {
-    background: var(--surface2); border: 1px solid var(--border2);
-    border-radius: var(--radius); padding: 5px 10px;
-    font-size: 11px; color: var(--text2); cursor: pointer;
-    transition: all 0.15s;
-}
-.tower-item-chip:hover { border-color: var(--accent); color: var(--text); background: var(--surface3); }
-.tower-item-chip.is-equip { border-color: rgba(167,139,250,0.4); color: var(--accent3); }
-.tower-item-chip.is-unidentified { border-color: rgba(251,191,36,0.4); color: #fbbf24; border-style: dashed; }
-.tower-item-chip.is-localdrop { border-color: rgba(96,165,250,0.4); color: #60a5fa; }
-
-.tower-confirm-overlay {
-    position: fixed; inset: 0; z-index: 300;
-    background: rgba(0,0,0,0.6);
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
-}
-.tower-confirm-box {
-    background: var(--surface); border: 1px solid var(--border2);
-    border-radius: var(--radius-lg); padding: 22px 20px;
-    max-width: 360px; width: 100%;
-    display: flex; flex-direction: column; gap: 16px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
-}
-.tower-confirm-message { font-size: 13px; color: var(--text2); line-height: 1.7; white-space: pre-line; }
-.tower-confirm-buttons { display: flex; gap: 8px; }
-.tower-confirm-buttons .btn { width: auto; flex: 1; }
-.tower-minimap-box { max-width: 420px; }
-
-.tower-log {
-    width: 100%; margin: 0 auto;
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 10px 14px;
-    font-size: 12px; color: var(--text3);
-    min-height: 100px; max-height: 22vh; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 3px;
-}
-.tower-log-line { color: var(--text2); }
-.tower-log-line:last-child { color: var(--accent3); font-weight: 600; }
     </style>
 </head>
 <body>
@@ -667,40 +541,21 @@
 
     <!-- ===== トップ ===== -->
     <div class="screen" id="screen-top">
+        <button class="top-faq-btn" data-screen="faq" aria-label="FAQ">❓</button>
         <div class="top-greeting">
             <h2 id="greeting-text">こんにちは</h2>
             <p>利用したい機能を選んでください</p>
         </div>
         <div class="menu-grid">
-            <div class="menu-card" data-screen="ai">
-                <div class="menu-icon green">🤖</div>
-                <div class="menu-card-title">AI機能</div>
-                <div class="menu-card-desc">質問や要望に応答します</div>
-            </div>
             <div class="menu-card" data-screen="omikuji">
                 <div class="menu-icon amber">🎴</div>
                 <div class="menu-card-title">おみくじ</div>
                 <div class="menu-card-desc">1日1回おみくじを引けます</div>
             </div>
-            <div class="menu-card" data-screen="reaction">
-                <div class="menu-icon purple">🌟</div>
-                <div class="menu-card-title">リアクション</div>
-                <div class="menu-card-desc">メッセージへのリアクションで遊べます</div>
-            </div>
             <div class="menu-card" data-screen="read-menu">
                 <div class="menu-icon sky">🔊</div>
                 <div class="menu-card-title">読み上げ</div>
                 <div class="menu-card-desc">開始・終了・設定の操作ができます</div>
-            </div>
-            <div class="menu-card menu-card-disabled" data-screen="tower">
-                <div class="menu-icon" style="background:rgba(167,139,250,0.18)">🗼</div>
-                <div class="menu-card-title">記憶の塔</div>
-                <div class="menu-card-desc">製作中</div>
-            </div>
-            <div class="menu-card" data-screen="faq">
-                <div class="menu-icon" style="background:rgba(251,191,36,0.12)">❓</div>
-                <div class="menu-card-title">FAQ</div>
-                <div class="menu-card-desc">使い方を確認できます</div>
             </div>
         </div>
     </div>
@@ -971,45 +826,6 @@
         </div>
     </div>
 
-    <!-- ===== AI案内 ===== -->
-    <div class="screen" id="screen-ai">
-        <div class="page-header">
-            <button class="back-btn" data-screen="top">←</button>
-            <span class="page-title">AI機能</span>
-        </div>
-        <div class="ai-guide-card">
-            <div class="ai-guide-icon">🤖</div>
-            <div class="ai-guide-title">AI機能はDiscordで使ってね</div>
-            <div class="ai-guide-body">AI機能はテキストチャンネルでBotにメンションして利用する機能だよ。<br><br>Activityの中ではなく、Discordのチャンネルから直接呼びかけてね！</div>
-            <div class="ai-guide-examples">
-                <div class="ai-example-label">使い方の例</div>
-                <div class="ai-example-row"><span class="ai-example-tag">質問</span><span>すにゃbotは何ができるの？</span></div>
-                <div class="ai-example-row"><span class="ai-example-tag">機能</span><span>すにゃbot 読みあげを開始して</span></div>
-                <div class="ai-example-row"><span class="ai-example-tag">雑談</span><span>おはようすにゃぼ</span></div>
-            </div>
-            <div class="ai-guide-note">詳しい使い方はFAQで確認できるよ</div>
-        </div>
-    </div>
-
-    <!-- ===== リアクション案内 ===== -->
-    <div class="screen" id="screen-reaction">
-        <div class="page-header">
-            <button class="back-btn" data-screen="top">←</button>
-            <span class="page-title">リアクション</span>
-        </div>
-        <div class="ai-guide-card">
-            <div class="ai-guide-icon">🌟</div>
-            <div class="ai-guide-title">リアクションはDiscordで使ってね</div>
-            <div class="ai-guide-body">リアクション機能はDiscordのメッセージに直接リアクションをすることで利用する機能だよ。<br><br>Activityの中ではなく、Discordのチャンネル上で操作してね！</div>
-            <div class="ai-guide-examples">
-                <div class="ai-example-label">使い方の例</div>
-                <div class="ai-example-row"><span class="ai-example-tag">魚拓</span><span>⬛⬜🟥🟧🟨🟩🟦🟪🟫 のどれかをリアクション</span></div>
-                <div class="ai-example-row"><span class="ai-example-tag">削除</span><span>魚拓メッセージに ✂️ をリアクション</span></div>
-            </div>
-            <div class="ai-guide-note">詳しい使い方はFAQで確認できるよ</div>
-        </div>
-    </div>
-
     <!-- ===== おみくじトップ ===== -->
     <div class="screen" id="screen-omikuji">
         <div class="page-header">
@@ -1143,175 +959,13 @@
         <div class="faq-answer-fields" id="faq-answer-fields"></div>
     </div>
 
-<!--
-<div class="menu-card" data-screen="tower">
-    <div class="menu-icon" style="background:rgba(167,139,250,0.18)">🗼</div>
-    <div class="menu-card-title">記憶の塔</div>
-    <div class="menu-card-desc">ソロで挑むローグライク探索</div>
-</div>
--->
-
-<!-- ===== 記憶の塔: トップ（開始 or 再開） ===== -->
-<div class="screen" id="screen-tower">
-    <div class="page-header">
-        <button class="back-btn" data-screen="top">←</button>
-        <span class="page-title">記憶の塔</span>
-    </div>
-    <div id="tower-auth-gate" style="display:none;">
-        <div class="auth-waiting"><div class="loading-spinner"></div><span>認証を待っています...</span></div>
-    </div>
-    <div id="tower-top-content" style="display:none;">
-        <div class="omikuji-shrine">
-            <div class="omikuji-shrine-icon">🗼</div>
-            <div class="omikuji-shrine-title" id="tower-top-title">記憶の塔</div>
-            <div class="omikuji-shrine-desc" id="tower-top-desc">ソロで挑むローグライクダンジョン<br>力尽きたらそこで終わり。記憶を積み重ねよう。</div>
-            <button class="btn btn-primary omikuji-draw-btn" id="tower-start-btn">⚔ 挑戦を始める</button>
-            <div id="tower-awaiting-note" style="display:none; margin-top:10px; font-size:12px; color:var(--accent3);">
-                あなたは現在誰かの救助を待っています。救助されるまで新しい挑戦はできません。
-            </div>
-            <div id="tower-rescue-count" style="margin-top:14px; font-size:11px; color:var(--text3);"></div>
-        </div>
-    </div>
-</div>
-
-<!-- ===== 記憶の塔: 探索画面 ===== -->
-<div class="screen" id="screen-tower-play">
-    <div class="page-header" style="max-width:680px;">
-        <button class="back-btn" id="tower-exit-btn">←</button>
-        <span class="page-title">記憶の塔</span>
-        <button class="back-btn" id="tower-minimap-btn" style="margin-left:auto;" title="ミニマップ">🗺</button>
-        <span id="tower-floor-label" style="font-size:13px; color:var(--text3); font-weight:600;"></span>
-    </div>
-
-    <div class="tower-hud" style="max-width:680px;">
-        <div class="tower-stat" style="flex:0 0 auto; min-width:48px;">
-            <div class="tower-stat-label">LV</div>
-            <div class="tower-stat-val" id="tower-level-val" style="font-size:16px; font-weight:700; color:var(--accent3);">1</div>
-        </div>
-        <div class="tower-stat">
-            <div class="tower-stat-label">HP</div>
-            <div class="tower-bar"><div class="tower-bar-fill tower-bar-hp" id="tower-hp-fill"></div></div>
-            <div class="tower-stat-val" id="tower-hp-val">--/--</div>
-        </div>
-        <div class="tower-stat">
-            <div class="tower-stat-label">満腹度</div>
-            <div class="tower-bar"><div class="tower-bar-fill tower-bar-satiety" id="tower-satiety-fill"></div></div>
-            <div class="tower-stat-val" id="tower-satiety-val">--/--</div>
-        </div>
-    </div>
-    <div class="tower-hud" style="max-width:680px; margin-top:-8px;">
-        <div class="tower-stat">
-            <div class="tower-stat-label">EXP</div>
-            <div class="tower-bar"><div class="tower-bar-fill tower-bar-exp" id="tower-exp-fill"></div></div>
-            <div class="tower-stat-val" id="tower-exp-val">--/--</div>
-        </div>
-    </div>
-
-    <div class="tower-board-wrap" style="max-width:680px;">
-        <svg id="tower-board" viewBox="0 0 440 360" class="tower-board"></svg>
-    </div>
-
-    <div class="tower-controls" style="max-width:680px;">
-        <div class="tower-dpad">
-            <button class="tower-dpad-btn" data-dx="0" data-dy="-1" style="grid-area:up;">▲</button>
-            <button class="tower-dpad-btn" data-dx="-1" data-dy="0" style="grid-area:left;">◀</button>
-            <button class="tower-dpad-btn" data-dx="1" data-dy="0" style="grid-area:right;">▶</button>
-            <button class="tower-dpad-btn" data-dx="0" data-dy="1" style="grid-area:down;">▼</button>
-        </div>
-        <div class="tower-side-actions">
-            <button class="btn btn-preview" id="tower-descend-btn" style="display:none;">⬇ 次の階へ進む</button>
-            <div class="tower-equipment" id="tower-equipment"></div>
-            <div class="tower-inventory" id="tower-inventory"></div>
-        </div>
-    </div>
-
-    <div class="tower-log" id="tower-log"></div>
-</div>
-
-<!-- ===== 記憶の塔: 残留者発見ダイアログ ===== -->
-<div class="screen" id="screen-tower-remnant">
-    <div class="omikuji-shrine">
-        <div class="omikuji-shrine-icon">🕯️</div>
-        <div class="omikuji-shrine-title">残留者を発見した</div>
-        <div class="omikuji-shrine-desc" id="tower-remnant-desc"></div>
-        <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:300px; margin-top:10px;">
-            <select id="tower-remnant-item-select" style="display:none;"></select>
-            <button class="btn btn-primary" id="tower-remnant-give-btn">アイテムを渡して救助する</button>
-            <button class="btn btn-preview" id="tower-remnant-free-btn">何も渡さず救助する</button>
-            <button class="btn btn-preview" id="tower-remnant-skip-btn">救助しない（通過する）</button>
-        </div>
-    </div>
-</div>
-
-<!-- ===== 記憶の塔: 全滅時の選択画面 ===== -->
-<div class="screen" id="screen-tower-dead">
-    <div class="omikuji-shrine">
-        <div class="omikuji-shrine-icon">🕯️</div>
-        <div class="omikuji-shrine-title">力尽きた……</div>
-        <div class="omikuji-shrine-desc">記録を残しますか？<br>残せば誰かに救助されるまで再挑戦できなくなります。</div>
-        <div id="tower-bequest-wrap" style="display:none; width:100%; max-width:300px; margin-top:8px;">
-            <select id="tower-bequest-select"></select>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:300px; margin-top:10px;">
-            <button class="btn btn-primary" id="tower-remnant-record-btn">A. 残留者として記録を残す</button>
-            <button class="btn btn-preview" id="tower-remnant-noitem-btn" style="display:none;">何も託さずに記録する</button>
-            <button class="btn btn-danger" id="tower-abandon-btn">B. 記録を残さず撤退する</button>
-        </div>
-    </div>
-</div>
-
-<!-- ===== 記憶の塔: 制覇画面 ===== -->
-<div class="screen" id="screen-tower-cleared">
-    <div class="omikuji-shrine">
-        <div class="omikuji-shrine-icon">🏆</div>
-        <div class="omikuji-shrine-title">塔を制覇した！</div>
-        <div class="omikuji-shrine-desc">記憶の塔の頂へたどり着いた。<br>その想いは、これからの探索者の道しるべになる。</div>
-        <button class="btn btn-primary omikuji-draw-btn" id="tower-cleared-back-btn">塔のトップへ戻る</button>
-    </div>
-</div>
-
 </div><!-- /.main -->
 <div class="toast-container" id="toast-container"></div>
-
-<!-- 識別前アイテム使用確認ダイアログ -->
-<div class="tower-confirm-overlay" id="tower-confirm-overlay" style="display:none;">
-    <div class="tower-confirm-box">
-        <div class="tower-confirm-message" id="tower-confirm-message"></div>
-        <div class="tower-confirm-buttons">
-            <button class="btn btn-preview" id="tower-confirm-cancel-btn">やめる</button>
-            <button class="btn btn-primary" id="tower-confirm-use-btn">使う</button>
-        </div>
-    </div>
-</div>
-
-<!-- 救助待ち上書き確認ダイアログ -->
-<div class="tower-confirm-overlay" id="tower-rescue-override-overlay" style="display:none;">
-    <div class="tower-confirm-box">
-        <div class="tower-confirm-message">あなたは現在、誰かの救助を待っている状態です。<br>今ここで新しく挑戦すると、その救助待ちの状態は失われます。<br>本当に新しく挑戦しますか？</div>
-        <div class="tower-confirm-buttons">
-            <button class="btn btn-preview" id="tower-rescue-override-cancel-btn">やめる</button>
-            <button class="btn btn-danger" id="tower-rescue-override-confirm-btn">新しく挑戦する</button>
-        </div>
-    </div>
-</div>
-
-<!-- ミニマップオーバーレイ -->
-<div class="tower-confirm-overlay" id="tower-minimap-overlay" style="display:none;">
-    <div class="tower-confirm-box tower-minimap-box">
-        <div class="tower-confirm-message" style="margin-bottom:4px;">探索済みのマップ</div>
-        <svg id="tower-minimap-svg" viewBox="0 0 100 100" style="width:100%; height:auto; background:var(--surface2); border-radius:var(--radius); border:1px solid var(--border2);"></svg>
-        <div class="tower-confirm-buttons">
-            <button class="btn btn-primary" id="tower-minimap-close-btn">閉じる</button>
-        </div>
-    </div>
-</div>
-
 
 <script src="/discord-sdk.js"></script>
 <script src="/js/navigate.js"></script>
 <script src="/js/speakers.js"></script>
 <script src="/js/features/read.js"></script>
-<script src="/js/features/tower.js"></script>
 <script src="/js/features/omikuji.js"></script>
 <script src="/js/features/faq.js"></script>
 <script src="/js/sdk.js"></script>

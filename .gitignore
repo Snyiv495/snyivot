@@ -1,4 +1,4 @@
-assets/image/tsumugi
+assets/image/tsumugi*
 node_modules
 db.sqlite
 .env

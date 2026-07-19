@@ -168,35 +168,6 @@ async function main() {
     document.getElementById('dict-add-btn')               ?.addEventListener('click', () => window.ReadFeature.dictAdd());
     document.getElementById('dict-del-btn')               ?.addEventListener('click', () => window.ReadFeature.dictDel());
 
-    // 記憶の塔
-    document.getElementById('tower-start-btn')?.addEventListener('click', () => window.TowerFeature.start());
-    document.getElementById('tower-exit-btn')?.addEventListener('click', () => window.TowerFeature.exit());
-    document.getElementById('tower-descend-btn')?.addEventListener('click', () => window.TowerFeature.descend());
-    document.querySelectorAll('.tower-dpad-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const dx = parseInt(btn.getAttribute('data-dx'));
-            const dy = parseInt(btn.getAttribute('data-dy'));
-            window.TowerFeature.move(dx, dy);
-        });
-    });
-    document.getElementById('tower-remnant-give-btn')?.addEventListener('click', () => window.TowerFeature.rescueWithItem());
-    document.getElementById('tower-remnant-free-btn')?.addEventListener('click', () => window.TowerFeature.rescueFree());
-    document.getElementById('tower-remnant-skip-btn')?.addEventListener('click', () => window.TowerFeature.skipRescue());
-    document.getElementById('tower-remnant-record-btn')?.addEventListener('click', () => window.TowerFeature.recordRemnant());
-    document.getElementById('tower-abandon-btn')?.addEventListener('click', () => window.TowerFeature.abandonRun());
-    document.getElementById('tower-cleared-back-btn')?.addEventListener('click', () => {
-        navigate('tower');
-        window.TowerFeature.checkAndShowTop();
-    });
-
-    // 記憶の塔: 確認ダイアログ
-    document.getElementById('tower-confirm-cancel-btn')?.addEventListener('click', () => window.TowerFeature.closeUnidentifiedConfirm());
-    document.getElementById('tower-confirm-use-btn')?.addEventListener('click', () => window.TowerFeature.confirmUseUnidentified());
-    document.getElementById('tower-rescue-override-cancel-btn')?.addEventListener('click', () => window.TowerFeature.closeRescueOverrideConfirm());
-    document.getElementById('tower-rescue-override-confirm-btn')?.addEventListener('click', () => window.TowerFeature.confirmRescueOverride());
-    document.getElementById('tower-minimap-btn')?.addEventListener('click', () => window.TowerFeature.showMinimap());
-    document.getElementById('tower-minimap-close-btn')?.addEventListener('click', () => window.TowerFeature.closeMinimap());
-
     // プレビューボタンはdocumentへの委譲で拾う（動的生成・cloneNode対応）
     document.addEventListener('click', (e) => {
         const id = e.target.id || e.target.closest('[id]')?.id;
