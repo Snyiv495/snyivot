@@ -1,7 +1,7 @@
 /*****************
     ai.js
     スニャイヴ
-    2026/05/06
+    2026/08/16
 *****************/
 
 module.exports = {
@@ -43,7 +43,20 @@ async function chat(message, map){
                 const role = element.role.join("\n");
                 const style = element.style.join("\n");
                 const infomation = utils.replace(element.infomation.join("\n"), replacement);
-                const function_call = (await gemini.exeFunction(message.content, `${role}\n${style}\n${infomation}`, map)).functionCalls?.[0];
+
+                const ai_property_json = map.get("ai_property_json");
+                const functions = [];
+                for(const element of ai_property_json){
+                    if(element.support === "function"){
+                        const function_gemini = {
+                            name : element.name,
+                            description : element.description,
+                            parameters : element.parameters
+                        }
+                        functions.push(function_gemini);
+                    }
+                }
+                const function_call = (await gemini.exeFunction(message.cleanContent, `${role}\n${style}\n${infomation}`, functions)).functionCalls?.[0];
 
                 message.system_id = function_call?.name ?? "reply";
                 message.args = function_call?.args ?? {"reply" : null};

@@ -16,7 +16,7 @@
                     {
                         "name" : "String",
                         "value" : "String",
-                        "inline" : "bool"
+                        "inline" : "boolean"
                     }
                 ],
                 "image" : "String || null",
@@ -38,7 +38,7 @@
             {
                 "id" : "String",
                 "placeholder" : "String",
-                "disabled" : "bool || null",
+                "disabled" : "boolean || null",
                 "options" : [
                     {
                         "label" : "String",
@@ -54,8 +54,8 @@
                 "label" : "String",
                 "id" : "String",
                 "emoji" : "String || null",
-                "style" : "String || null",
-                "disabled" : "bool || null"
+                "style" : "Primary || Secondary || Success || Danger || Link || null",
+                "disabled" : "boolean || null"
             }
         ],
         "modals" : [
@@ -67,10 +67,10 @@
                         "label" : "String",
                         "id" : "String",
                         "placeholder" : "String || null",
-                        "style" : "String || null",
+                        "style" : "Short || Paragraph || null",
                         "max" : "Number || null",
                         "min" : "Number || null",
-                        "required" : "bool || null"
+                        "required" : "boolean || null"
                     }
                 ]
             }
@@ -186,12 +186,7 @@
                     "base64" : null
                 },
                 "description" : "🗨️⠀{{__TEXT_CHANNEL__}}の文章を\n⠀⠀⠀{{__VOICE_CHANNEL__}}で読み上げるよ",                
-                "fields" : [
-                    {
-                        "name" : "ℹ️お知らせ",
-                        "value" : "- Ver.1.6.0で読み上げ音声の設定がリセットされました😭\n- 代わりにアクティビティからでも設定できるようにしてみたから試してみてね！"
-                    }
-                ],
+                "fields" : [],
                 "image" : null,
                 "footer" : {
                     "text" : "VOICEVOX:春日部つむぎ\nrequested by {{__REQUEST_USER_NAME__}}",

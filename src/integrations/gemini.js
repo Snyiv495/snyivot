@@ -1,7 +1,7 @@
 /******************
     gemini.js
     スニャイヴ
-    2026/05/06
+    2026/08/16
 ******************/
 
 module.exports = {
@@ -39,17 +39,8 @@ async function execute(text, instruction, map){
 }
 
 // 関数呼び出し付き応答作成
-async function exeFunction(text, instruction, map){
+async function exeFunction(text, instruction, functions){
     try{
-        // 関数の取得
-        const ai_property_json = map.get("ai_property_json");
-        const functions = [];
-        for(const element of ai_property_json){
-            if(element.support === "function"){
-                functions.push(element);
-            }
-        }
-
         const gemini_res = await gemini.models.generateContent(
             {
                 model : "gemini-3.1-flash-lite-preview",
@@ -75,7 +66,7 @@ async function exeFunction(text, instruction, map){
 }
 
 // JSON制約付き応答作成
-async function exeJson(text, schema, map){
+async function exeJson(text, schema){
     try{
         const gemini_res = await gemini.models.generateContent(
             {

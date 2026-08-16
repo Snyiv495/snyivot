@@ -1,8 +1,8 @@
 [
     {
-        "name" : "string",
+        "name" : "format",
         "description" : "string",
-        "type" : "string",
+        "type" : "chat_input || primary_entry_point || user || message",
         "subcommand" : [
             {
                 "name" : "string",

@@ -1,7 +1,7 @@
 /*****************
     cui.js
     スニャイヴ
-    2026/05/29
+    2026/08/16
 *****************/
 
 module.exports = {
@@ -80,7 +80,7 @@ function buildCUI(json){
         for(const element of json){
 
             // フォーマット定義のスキップ
-            if(element.type === "string") continue;
+            if(element.name === "format") continue;
 
             // コマンドの登録
             if(element.type === "chat_input"){

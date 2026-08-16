@@ -16,7 +16,7 @@
                     {
                         "name" : "String",
                         "value" : "String",
-                        "inline" : "bool"
+                        "inline" : "boolean"
                     }
                 ],
                 "image" : "String || null",
@@ -38,7 +38,7 @@
             {
                 "id" : "String",
                 "placeholder" : "String",
-                "disabled" : "bool || null",
+                "disabled" : "boolean || null",
                 "options" : [
                     {
                         "label" : "String",
@@ -54,8 +54,8 @@
                 "label" : "String",
                 "id" : "String",
                 "emoji" : "String || null",
-                "style" : "String || null",
-                "disabled" : "bool || null"
+                "style" : "Primary || Secondary || Success || Danger || Link || null",
+                "disabled" : "boolean || null"
             }
         ],
         "modals" : [
@@ -67,10 +67,10 @@
                         "label" : "String",
                         "id" : "String",
                         "placeholder" : "String || null",
-                        "style" : "String || null",
+                        "style" : "Short || Paragraph || null",
                         "max" : "Number || null",
                         "min" : "Number || null",
-                        "required" : "bool || null"
+                        "required" : "boolean || null"
                     }
                 ]
             }
@@ -94,12 +94,12 @@
                 "fields" : [
                     {
                         "name" : "ℹ️ 更新情報",
-                        "value" : "🆕 1.6.2 アクティビティ機能追加！\n🆕 1.5.26 一部機能のサービス終了"
+                        "value" : "- 1.6.6 AI機能の改修\n - 1.6.5 アクティビティボタン追加\n- 1.6.4 スラッシュコマンドとメニューの追加"
                     }
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.3\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.6\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -113,6 +113,13 @@
                 "id" : "home",
                 "emoji" : "🛎️",
                 "style" : "Primary",
+                "disabled" : false
+            },
+            {
+                "label" : "アクティビティ",
+                "id" : "activity_launch",
+                "emoji" : "💠",
+                "style" : "Secondary",
                 "disabled" : false
             }
         ],
@@ -139,7 +146,7 @@
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.3\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.6\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -153,6 +160,13 @@
                 "id" : "home",
                 "emoji" : "🛎️",
                 "style" : "Primary",
+                "disabled" : true
+            },
+            {
+                "label" : "アクティビティ",
+                "id" : "activity_launch",
+                "emoji" : "💠",
+                "style" : "Secondary",
                 "disabled" : true
             }
         ],

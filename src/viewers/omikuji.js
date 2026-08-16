@@ -31,7 +31,7 @@ async function draw(trigger, map){
                 user_info.omikuji_result = await omikuji.make(map);
             }catch(e){
                 await utils.sendGUI(trigger, gui.create(map, "omikuji_draw_error"));
-                return;
+                throw new Error(`omikuji.make() \n ${e}`);
             }
             await db.setUserInfo(utils.getUserId(trigger), user_info);
         }

@@ -1,7 +1,7 @@
 /********************
     initialize.js
     スニャイヴ
-    2026/08/13
+    2026/08/16
 ********************/
 
 module.exports = {
@@ -49,6 +49,7 @@ async function execute(client, map){
         const viewer_dir = path.join(root_dir, "src/viewers");
         map.set("viewer_modules",
             {
+                "activity" : require(path.join(viewer_dir, "activity")),
                 "ai" : require(path.join(viewer_dir, "ai")),
                 "faq" : require(path.join(viewer_dir, "faq")),
                 "gyotaku" : require(path.join(viewer_dir, "gyotaku")),

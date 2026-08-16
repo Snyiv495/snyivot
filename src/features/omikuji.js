@@ -77,7 +77,11 @@ async function make(map){
             if(element.id === "omikuji_draw" && element.support === "prompt"){
                 try{
                     // レスポンスの取得
-                    const gemini_res = await gemini.exeJson(utils.replace(element.text, {"{{__FORTUNE__}}" : result.fortune}), element, map);
+                    const schema_gemini = {
+                        type : element.type,
+                        properties : element.properties
+                    }
+                    const gemini_res = await gemini.exeJson(utils.replace(element.text, {"{{__FORTUNE__}}" : result.fortune}), schema_gemini);
                     const gemini_res_json = JSON.parse(gemini_res.candidates[0].content.parts[0].text);
                     result.item = gemini_res_json.item;
                     result.love = gemini_res_json.love;

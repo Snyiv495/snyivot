@@ -1,8 +1,8 @@
 [
     {
-        "name" : "string",
+        "name" : "format",
         "description" : "string",
-        "type" : "string",
+        "type" : "chat_input || primary_entry_point || user || message",
         "subcommand" : [
             {
                 "name" : "string",
@@ -27,10 +27,24 @@
             }
         ]
     },
+
+
     {
-        "name" : "Activity起動",
-        "description" : "Activityを起動します",
+        "name" : "activity",
+        "description" : "アクティビティを起動します",
         "type" : "primary_entry_point",
         "subcommand" : []
+    },
+    {
+        "name" : "activity",
+        "description" : "アクティビティコマンド",
+        "type" : "chat_input",
+        "subcommand" : [
+            {
+                "name" : "_launch",
+                "description" : "アクティビティを起動します",
+                "option" : []
+            }
+        ]
     }
 ]
