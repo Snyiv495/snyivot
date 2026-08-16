@@ -1,7 +1,7 @@
 /********************
     initialize.js
     スニャイヴ
-    2026/07/19
+    2026/08/13
 ********************/
 
 module.exports = {
@@ -22,9 +22,11 @@ async function execute(client, map){
         // 各プロパティの読み込み
         const json_dir = path.join(assets_dir, "json");
         const ai_property_json = await file.getJson(path.join(json_dir, "ai/property.json"));
+        const gyotaku_property_json = await file.getJson(path.join(json_dir, "gyotaku/property.json"));
         const reaction_property_json = await file.getJson(path.join(json_dir, "reaction/property.json"));
         const read_property_json = await file.getJson(path.join(json_dir, "read/property.json"));
         map.set("ai_property_json", ai_property_json);
+        map.set("gyotaku_property_json", gyotaku_property_json);
         map.set("reaction_property_json", reaction_property_json);
         map.set("read_property_json", read_property_json);
         
@@ -49,6 +51,7 @@ async function execute(client, map){
             {
                 "ai" : require(path.join(viewer_dir, "ai")),
                 "faq" : require(path.join(viewer_dir, "faq")),
+                "gyotaku" : require(path.join(viewer_dir, "gyotaku")),
                 "omikuji": require(path.join(viewer_dir, "omikuji")),
                 "reaction" : require(path.join(viewer_dir, "reaction")),
                 "read": require(path.join(viewer_dir, "read"))

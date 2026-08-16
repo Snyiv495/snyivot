@@ -38,27 +38,39 @@
     {
         "id": "omikuji_draw",
         "support" : "prompt",
-        "text": "今日のおみくじの各項目を日本語で生成してください. ただし500トークン以内で出力形式を遵守し, advice以外は1問1答で説明などの余計な文章をつけないでください. 本日の運勢は{{__FORTUNE__}}です.",
+        "text": "今日のおみくじの各項目を本日の運勢に合うように日本語で生成してください. ただし500トークン以内で出力形式を遵守し, advice以外は1問1答で説明などの余計な文章をつけないでください. 本日の運勢は{{__FORTUNE__}}です.",
         "type": "object",
         "properties": {
             "item": {
                 "type": "string",
-                "description": "一般的にラッキーとは思えないようなラッキーアイテム（賞味期限間近の牛乳, 一昨年のレシート, 履けなくなったジーパン, etc...）"
+                "description": "今日のラッキーアイテム (日用品から概念まで幅広く)"
             },
-            "dinner": {
+            "love": {
                 "type": "string",
-                "description": "今日のおすすめの夜ご飯（和洋中, 伝統料理, ファストフードなどジャンルを問わない）"
+                "description": "恋愛運 (片思いが成就する, 友達から恋人に発展する, 恋人と喧嘩する, 出会いがない, etc)"
+            },
+            "internet": {
+                "type": "string",
+                "description": "現代のインターネット社会に直結する運勢 (SNSの投稿が伸びる, マルウェアに感染する, 回線速度がすこぶるよく感じる, ネカマに釣られる, etc)"
+            },
+            "oshikatu": {
+                "type": "string",
+                "description": "推し活に関する運勢 (推しの供給が増える, ライブに落選する, ガチャですり抜けする, 新しい沼にハマる, etc)"
+            },
+            "trap": {
+                "type": "string",
+                "description": "回避すべき罠に関する運勢 (傘を持たずに外出する, 不要不急なセール品を購入する, 睡眠前にスマホを見る, etc)"
             },
             "quest": {
                 "type": "string",
-                "description": "軽い行動を促すプチクエスト（親族に感謝を伝える, 1部屋掃除をする, 知らない曲を聴く, 道に落ちている硬貨を見つける, etc...）"
+                "description": "軽い行動を促すプチクエスト（親族に感謝を伝える, 1部屋掃除をする, 知らない曲を聴く, 普段飲まない味のジュースを買う, 階段で登り降りする, etc）"
             },
             "advice": {
                 "type": "string",
                 "description": "ユーモアのある一言アドバイス（2~3文）"
             }
         },
-        "required": ["item", "dinner", "quest", "advice"]
+        "required": ["item", "love", "internet", "oshikatu", "trap", "quest", "advice"]
     },
 
 

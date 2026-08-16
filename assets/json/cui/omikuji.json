@@ -27,6 +27,8 @@
             }
         ]
     },
+
+    
     {
         "name" : "omikuji",
         "description" : "おみくじコマンド",
@@ -35,6 +37,11 @@
             {
                 "name" : "_draw",
                 "description" : "今日のおみくじをひきます",
+                "option" : []
+            },
+            {
+                "name" : "_set_character",
+                "description" : "おみくじの結果から読み上げキャラクターを設定します",
                 "option" : []
             }
         ]

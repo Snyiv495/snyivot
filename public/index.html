@@ -4,616 +4,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>すにゃBot</title>
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --bg:          #0a0b12;
-            --surface:     #141520;
-            --surface2:    #1a1b2e;
-            --surface3:    #212240;
-            --border:      rgba(139,92,246,0.12);
-            --border2:     rgba(139,92,246,0.28);
-            --text:        #f0eeff;
-            --text2:       #9e9ec8;
-            --text3:       #5a5a80;
-            --accent:      #8b5cf6;
-            --accent2:     #6d28d9;
-            --accent3:     #a78bfa;
-            --accent-glow: rgba(139,92,246,0.30);
-            --accent-dim:  rgba(139,92,246,0.12);
-            --success:     #34d399;
-            --warn:        #fbbf24;
-            --danger:      #f87171;
-            --danger-glow: rgba(248,113,113,0.25);
-            --radius:      10px;
-            --radius-lg:   16px;
-            --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', sans-serif;
-        }
-
-        html, body { height: 100%; height: 100dvh; }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: var(--font);
-            font-size: 14px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed; inset: 0;
-            background:
-                radial-gradient(ellipse 60% 40% at 20% 0%, rgba(109,40,217,0.14) 0%, transparent 60%),
-                radial-gradient(ellipse 40% 30% at 80% 100%, rgba(139,92,246,0.08) 0%, transparent 50%);
-            pointer-events: none; z-index: 0;
-        }
-
-        /* ======== レイアウト ======== */
-        .main { flex: 1; overflow: hidden; position: relative; z-index: 1; }
-
-        .screen {
-            position: absolute; inset: 0;
-            overflow-y: auto; -webkit-overflow-scrolling: touch;
-            padding: 20px 16px 40px;
-            opacity: 0; pointer-events: none;
-            transform: translateY(10px);
-            transition: opacity 0.22s ease, transform 0.22s ease;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-        }
-        .screen.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
-
-        /* 各画面のコンテンツ幅を統一 */
-        .screen > * { width: 100%; max-width: 520px; }
-
-        /* トップは縦中央（activeの時だけflexを上書き） */
-        #screen-top.active {
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            padding-top: 0; padding-bottom: 0;
-        }
-
-        /* スプラッシュも縦中央（activeの時だけflexを上書き） */
-        #screen-splash.active {
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            padding: 0;
-        }
-
-        /* ======== スプラッシュ ======== */
-        .splash-wrap {
-            display: flex; flex-direction: column;
-            align-items: center; gap: 28px;
-        }
-
-        .splash-visual {
-            position: relative;
-            width: 96px; height: 96px;
-            display: flex; align-items: center; justify-content: center;
-        }
-
-        /* パルスリング */
-        .splash-pulse {
-            position: absolute;
-            width: 96px; height: 96px;
-            border-radius: 50%;
-            border: 2px solid rgba(139,92,246,0.4);
-            animation: splashPulse 2s ease-out infinite;
-        }
-        .splash-pulse-2 { animation-delay: 1s; }
-        @keyframes splashPulse {
-            0%   { transform: scale(0.8);  opacity: 0.9; }
-            100% { transform: scale(1.5);  opacity: 0;   }
-        }
-
-        /* 回転リング */
-        .splash-ring-svg {
-            position: absolute; inset: 0;
-            width: 100%; height: 100%;
-            transform: rotate(-90deg);
-            animation: splashSpin 1.4s linear infinite;
-        }
-        @keyframes splashSpin { to { transform: rotate(270deg); } }
-        .splash-ring-track { fill: none; stroke: rgba(139,92,246,0.10); stroke-width: 3; }
-        .splash-ring-arc {
-            fill: none;
-            stroke: url(#sg);
-            stroke-width: 3;
-            stroke-linecap: round;
-            stroke-dasharray: 263;
-            stroke-dashoffset: 185;
-            filter: drop-shadow(0 0 5px rgba(139,92,246,0.7));
-        }
-
-        /* 中央3ドット */
-        .splash-dots {
-            position: relative; z-index: 1;
-            display: flex; align-items: center; gap: 7px;
-        }
-        .splash-dot {
-            width: 8px; height: 8px; border-radius: 50%;
-            background: var(--accent3);
-            animation: splashDot 1.1s ease-in-out infinite;
-        }
-        .splash-dot:nth-child(2) { animation-delay: 0.16s; }
-        .splash-dot:nth-child(3) { animation-delay: 0.32s; }
-        @keyframes splashDot {
-            0%,65%,100% { transform: scale(0.6); opacity: 0.3; }
-            32%          { transform: scale(1.3); opacity: 1;
-                           box-shadow: 0 0 10px rgba(139,92,246,0.8); }
-        }
-
-        .splash-title {
-            font-size: 24px; font-weight: 700; letter-spacing: -0.03em;
-            background: linear-gradient(135deg, var(--text) 20%, var(--accent3));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* ======== トップ ======== */
-        .top-greeting {
-            width: 100%; max-width: 480px;
-            margin-bottom: 22px; text-align: center;
-        }
-        .top-greeting h2 {
-            font-size: 22px; font-weight: 700; letter-spacing: -0.03em;
-            background: linear-gradient(135deg, var(--text) 30%, var(--accent3));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; line-height: 1.25; margin-bottom: 5px;
-        }
-        .top-greeting p { font-size: 13px; color: var(--text3); }
-
-        .menu-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 10px; width: 100%; max-width: 480px;
-        }
-        .menu-card {
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius-lg); padding: 18px 14px;
-            cursor: pointer; transition: all 0.18s;
-            display: flex; flex-direction: column; gap: 10px;
-            user-select: none; position: relative; overflow: hidden;
-        }
-        .menu-card::before {
-            content: ''; position: absolute;
-            top: 0; left: 0; right: 0; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(167,139,250,0.35), transparent);
-        }
-        .menu-card:hover { border-color: var(--accent); background: var(--surface2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
-        .menu-card:active { transform: scale(0.97); }
-
-        .menu-icon {
-            width: 38px; height: 38px; border-radius: var(--radius);
-            display: flex; align-items: center; justify-content: center; font-size: 18px;
-        }
-        .menu-icon.purple { background: rgba(139,92,246,0.15); }
-        .menu-icon.green  { background: rgba(52,211,153,0.12); }
-        .menu-icon.amber  { background: rgba(251,191,36,0.12); }
-        .menu-icon.sky    { background: rgba(56,189,248,0.12); }
-        .menu-card-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-        .menu-card-desc  { font-size: 11px; color: var(--text3); line-height: 1.6; }
-
-        /* ======== ページヘッダー ======== */
-        .page-header {
-            display: flex; align-items: center; gap: 10px;
-            margin-bottom: 20px; width: 100%;
-            padding-top: max(4px, env(safe-area-inset-top, 4px));
-        }
-        .back-btn {
-            width: 34px; height: 34px; border-radius: var(--radius);
-            border: 1px solid var(--border2); background: var(--surface);
-            color: var(--text2); cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 16px; transition: all 0.15s; flex-shrink: 0;
-        }
-        .back-btn:hover { background: var(--surface2); color: var(--text); }
-        .page-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
-
-        /* トップ画面右上のFAQボタン（.screen > * の width指定を上書きするためID込みで指定） */
-        #screen-top .top-faq-btn {
-            position: absolute;
-            top: max(16px, env(safe-area-inset-top, 16px));
-            right: 16px;
-            width: 34px; height: 34px; max-width: 34px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border2); background: var(--surface);
-            color: var(--text2); cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 15px; transition: all 0.15s;
-        }
-        #screen-top .top-faq-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--accent); }
-        #screen-top .top-faq-btn:active { transform: scale(0.94); }
-
-        /* ======== サブメニュー ======== */
-        .submenu-grid { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-        .submenu-row {
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius-lg); padding: 14px 16px;
-            cursor: pointer; transition: all 0.15s;
-            display: flex; align-items: center; gap: 14px; user-select: none;
-        }
-        .submenu-row:hover { border-color: var(--accent); background: var(--surface2); }
-        .submenu-row:active { transform: scale(0.99); }
-        .submenu-icon {
-            width: 36px; height: 36px; border-radius: var(--radius);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 16px; flex-shrink: 0;
-        }
-        .submenu-text { flex: 1; min-width: 0; }
-        .submenu-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-        .submenu-desc  { font-size: 11px; color: var(--text3); margin-top: 2px; }
-        .submenu-arrow { color: var(--text3); font-size: 16px; flex-shrink: 0; }
-
-        /* ======== セクション ======== */
-        .section {
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius-lg); margin-bottom: 10px; overflow: hidden;
-            width: 100%;
-        }
-        .section-label {
-            font-size: 10px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.1em; color: var(--accent3); padding: 12px 16px 8px;
-        }
-        .section-row {
-            padding: 12px 16px; border-top: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        }
-        .section-row:first-of-type { border-top: none; }
-        .section-row.col { flex-direction: column; align-items: stretch; gap: 10px; }
-        .row-label { font-size: 13px; color: var(--text2); flex-shrink: 0; font-weight: 500; }
-        .row-label small { display: block; font-size: 11px; color: var(--text3); margin-top: 2px; font-weight: 400; }
-
-        /* ======== フォーム ======== */
-        select, input[type=text] {
-            background: var(--surface2); border: 1px solid var(--border2);
-            border-radius: var(--radius); color: var(--text);
-            font-size: 13px; font-family: var(--font);
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-        select:focus, input[type=text]:focus {
-            outline: none; border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
-        }
-        select {
-            padding: 7px 28px 7px 10px; cursor: pointer;
-            appearance: none; -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a5a80' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat; background-position: right 8px center;
-            min-width: 140px; max-width: 190px;
-        }
-        input[type=text] { padding: 8px 12px; width: 100%; }
-        input[type=text]::placeholder { color: var(--text3); }
-
-        /* ======== スライダー ======== */
-        .slider-row { display: flex; align-items: center; gap: 10px; }
-        .slider-row input[type=range] {
-            flex: 1; height: 4px; -webkit-appearance: none; appearance: none;
-            background: var(--surface3); border-radius: 2px; cursor: pointer; outline: none;
-        }
-        .slider-row input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px; height: 18px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent3), var(--accent));
-            box-shadow: 0 0 8px var(--accent-glow); cursor: pointer;
-        }
-        .slider-val { font-size: 12px; font-weight: 700; color: var(--accent3); min-width: 38px; text-align: right; }
-
-        /* ======== スタイルチップ ======== */
-        .style-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .style-chip {
-            background: var(--surface2); border: 1px solid var(--border);
-            border-radius: 20px; padding: 5px 13px;
-            font-size: 12px; font-weight: 500; color: var(--text2);
-            cursor: pointer; transition: all 0.15s;
-        }
-        .style-chip:hover { border-color: var(--border2); color: var(--text); }
-        .style-chip.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent3); }
-
-        /* ======== トグル ======== */
-        .toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
-        .toggle input { display: none; }
-        .toggle-track {
-            position: absolute; inset: 0; background: var(--surface3);
-            border-radius: 11px; cursor: pointer; transition: background 0.2s;
-            border: 1px solid var(--border2);
-        }
-        .toggle input:checked + .toggle-track { background: var(--accent); border-color: var(--accent); }
-        .toggle-track::after {
-            content: ''; position: absolute;
-            width: 16px; height: 16px; border-radius: 50%;
-            background: white; top: 2px; left: 2px;
-            transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-        }
-        .toggle input:checked + .toggle-track::after { transform: translateX(18px); }
-
-        /* ======== ボタン ======== */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 11px 18px; border-radius: var(--radius);
-            font-size: 13px; font-weight: 600; font-family: var(--font);
-            cursor: pointer; border: none; transition: all 0.15s;
-            letter-spacing: -0.01em; width: 100%;
-        }
-        .btn:active { transform: scale(0.97); }
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: #fff; box-shadow: 0 4px 18px var(--accent-glow);
-        }
-        .btn-primary:hover { filter: brightness(1.08); }
-        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; filter: none; }
-        .btn-danger {
-            background: linear-gradient(135deg, #f87171, #dc2626);
-            color: #fff; box-shadow: 0 4px 18px var(--danger-glow);
-        }
-        .btn-danger:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-        .btn-preview {
-            background: var(--surface2); border: 1px solid var(--border2);
-            color: var(--accent3); font-size: 12px; padding: 7px 12px;
-            width: auto; border-radius: var(--radius);
-            transition: all 0.15s;
-        }
-        .btn-preview:hover { background: var(--surface3); border-color: var(--accent); }
-        .btn-preview:disabled { opacity: 0.4; cursor: not-allowed; }
-        .save-wrap { width: 100%; }
-
-        /* ======== タブ ======== */
-        .tab-bar {
-            display: flex; gap: 4px; width: 100%; margin-bottom: 14px;
-            background: var(--surface2); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 4px;
-        }
-        .tab-btn {
-            flex: 1; padding: 7px 10px; border-radius: 7px; border: none;
-            background: transparent; color: var(--text3);
-            font-size: 12px; font-weight: 600; font-family: var(--font); cursor: pointer; transition: all 0.15s;
-        }
-        .tab-btn.active { background: var(--surface3); color: var(--text); }
-        .tab-panel { display: none; }
-        .tab-panel.active { display: block; }
-
-        /* ======== 認証待ち ======== */
-        .auth-waiting {
-            display: flex; flex-direction: column; align-items: center;
-            gap: 14px; padding: 40px 20px; color: var(--text3); font-size: 13px;
-        }
-        .loading-spinner {
-            width: 22px; height: 22px;
-            border: 2px solid var(--border2); border-top-color: var(--accent);
-            border-radius: 50%; animation: spin 0.7s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* ======== トースト ======== */
-        .toast-container {
-            position: fixed;
-            bottom: max(24px, env(safe-area-inset-bottom, 24px));
-            left: 50%; transform: translateX(-50%);
-            display: flex; flex-direction: column; gap: 8px;
-            z-index: 200; pointer-events: none;
-        }
-        .toast {
-            background: rgba(20,21,32,0.96); border: 1px solid var(--border2);
-            border-radius: var(--radius); padding: 10px 16px;
-            font-size: 13px; font-weight: 500; color: var(--text);
-            display: flex; align-items: center; gap: 8px;
-            animation: toastIn 0.2s ease, toastOut 0.3s ease 2.5s forwards;
-            white-space: nowrap; backdrop-filter: blur(12px);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-        }
-        .toast.success { border-color: rgba(52,211,153,0.35); }
-        .toast.error   { border-color: rgba(248,113,113,0.40); }
-        .toast .tdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-        .toast.success .tdot { background: var(--success); }
-        .toast.error   .tdot { background: var(--danger); }
-        @keyframes toastIn  { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-        @keyframes toastOut { to{opacity:0;transform:translateY(8px)} }
-
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; }
-
-        /* ======== おみくじ ======== */
-        .omikuji-shrine {
-            width: 100%;
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius-lg); padding: 36px 20px;
-            display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
-        }
-        .omikuji-shrine-icon  { font-size: 52px; line-height: 1; }
-        .omikuji-shrine-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-        .omikuji-shrine-desc  { font-size: 13px; color: var(--text2); line-height: 1.8; }
-        .omikuji-draw-btn { max-width: 240px; margin-top: 8px; }
-
-        .omikuji-drawing-wrap {
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            height: 100%; gap: 32px; padding: 40px 20px;
-        }
-        .omikuji-box {
-            font-size: 80px; line-height: 1; display: block;
-            animation: omikujiShake 0.5s infinite; transform-origin: center bottom;
-            filter: drop-shadow(0 0 20px rgba(139,92,246,0.5));
-        }
-        @keyframes omikujiShake {
-            0%   { transform: rotate(-8deg)  scale(1.00); }
-            25%  { transform: rotate( 8deg)  scale(1.05); }
-            50%  { transform: rotate(-6deg)  scale(1.00); }
-            75%  { transform: rotate( 6deg)  scale(1.05); }
-            100% { transform: rotate(-8deg)  scale(1.00); }
-        }
-        .omikuji-drawing-steps { display: none; }
-
-        .omikuji-cached-banner {
-            width: 100%; margin-bottom: 10px;
-            background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.25);
-            border-radius: var(--radius); padding: 9px 14px;
-            font-size: 12px; font-weight: 500; color: var(--accent3);
-            display: flex; align-items: center; gap: 8px;
-        }
-        .omikuji-cached-icon { font-size: 14px; flex-shrink: 0; }
-
-        .omikuji-result-card {
-            --omikuji-color: #8b5cf6;
-            width: 100%;
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius-lg); overflow: hidden;
-        }
-        .omikuji-result-card::before {
-            content: ''; display: block; height: 4px;
-            background: linear-gradient(90deg, transparent, var(--omikuji-color), transparent);
-        }
-        .omikuji-result-date  { font-size: 11px; color: var(--text3); text-align: center; padding: 12px 16px 0; }
-        .omikuji-fortune-wrap { text-align: center; padding: 20px 16px 16px; }
-        .omikuji-fortune-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em; }
-        .omikuji-fortune { font-size: 42px; font-weight: 900; letter-spacing: -0.03em; text-shadow: 0 0 30px currentColor; transition: color 0.5s; }
-
-        .omikuji-result-grid {
-            display: flex; flex-direction: column;
-            gap: 1px; background: var(--border); border-top: 1px solid var(--border);
-        }
-        .omikuji-result-item {
-            background: var(--surface); padding: 12px 16px;
-            display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-        }
-        .omikuji-result-full { flex-direction: column; align-items: stretch; gap: 5px; }
-        .omikuji-result-label { font-size: 11px; color: var(--text3); flex-shrink: 0; }
-        .omikuji-result-value { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.6; text-align: right; }
-        .omikuji-result-full .omikuji-result-value { text-align: left; }
-        .omikuji-color-value { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
-        .omikuji-color-swatch {
-            width: 18px; height: 18px; border-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; display: inline-block;
-        }
-
-        /* ======== FAQ ======== */
-        .faq-intro { width: 100%; margin-bottom: 14px; font-size: 13px; color: var(--text3); }
-        .faq-question-list { width: 100%; display: flex; flex-direction: column; gap: 6px; }
-        .faq-q-row {
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius); padding: 13px 16px;
-            font-size: 13px; font-weight: 500; color: var(--text2);
-            cursor: pointer; transition: all 0.15s;
-        }
-        .faq-q-row:hover { background: var(--surface2); color: var(--text); border-color: var(--accent); }
-        .faq-q-row:active { transform: scale(0.99); }
-        .faq-answer-body { font-size: 13px; color: var(--text2); line-height: 1.8; white-space: pre-wrap; }
-        .faq-answer-fields { width: 100%; }
-        .faq-field {
-            background: var(--surface); border: 1px solid var(--border2);
-            border-radius: var(--radius); padding: 12px 16px; margin-bottom: 8px;
-        }
-        .faq-field-name  { font-size: 11px; font-weight: 700; color: var(--accent3); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
-        .faq-field-value { font-size: 13px; color: var(--text2); line-height: 1.7; }
-
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <div class="main">
 
-    <!-- ===== スプラッシュ ===== -->
-    <div class="screen active" id="screen-splash">
-        <div class="splash-wrap">
-            <div class="splash-visual">
-                <div class="splash-pulse"></div>
-                <div class="splash-pulse splash-pulse-2"></div>
-                <svg class="splash-ring-svg" viewBox="0 0 100 100">
-                    <defs>
-                        <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#c4b5fd"/>
-                            <stop offset="100%" stop-color="#6d28d9"/>
-                        </linearGradient>
-                    </defs>
-                    <circle class="splash-ring-track" cx="50" cy="50" r="42"/>
-                    <circle class="splash-ring-arc"   cx="50" cy="50" r="42"/>
-                </svg>
-                <div class="splash-dots">
-                    <span class="splash-dot"></span>
-                    <span class="splash-dot"></span>
-                    <span class="splash-dot"></span>
-                </div>
-            </div>
-            <div class="splash-title">すにゃBot</div>
-        </div>
-    </div>
+    <header class="topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="メニュー">☰</button>
+        <div class="topbar-brand">すにゃBot</div>
+        <nav class="topbar-tabs">
+            <button class="toptab active" data-section="read"    data-screen="read-menu">読み上げ</button>
+            <button class="toptab"        data-section="omikuji" data-screen="omikuji">おみくじ</button>
+            <button class="toptab"        data-section="faq"     data-screen="faq">FAQ</button>
+        </nav>
+    </header>
 
-    <!-- ===== トップ ===== -->
-    <div class="screen" id="screen-top">
-        <button class="top-faq-btn" data-screen="faq" aria-label="FAQ">❓</button>
-        <div class="top-greeting">
-            <h2 id="greeting-text">こんにちは</h2>
-            <p>利用したい機能を選んでください</p>
-        </div>
-        <div class="menu-grid">
-            <div class="menu-card" data-screen="omikuji">
-                <div class="menu-icon amber">🎴</div>
-                <div class="menu-card-title">おみくじ</div>
-                <div class="menu-card-desc">1日1回おみくじを引けます</div>
-            </div>
-            <div class="menu-card" data-screen="read-menu">
-                <div class="menu-icon sky">🔊</div>
-                <div class="menu-card-title">読み上げ</div>
-                <div class="menu-card-desc">開始・終了・設定の操作ができます</div>
-            </div>
-        </div>
-    </div>
+    <div class="app-body">
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+        <aside class="sidebar" id="app-sidebar">
+            <nav class="sidebar-nav active" data-sidebar-for="read">
+                <div class="sidebar-group-label">読み上げ</div>
+                <div class="sidebar-link" data-screen="read-menu"><span>状態</span><span class="tab-lamp off" id="read-tab-lamp"></span></div>
+                <div class="sidebar-group-label">操作</div>
+                <div class="sidebar-link" data-screen="read-start">読み上げを開始</div>
+                <div class="sidebar-link" data-screen="read-end">読み上げを終了</div>
+                <div class="sidebar-group-label">辞書</div>
+                <div class="sidebar-link" data-screen="read-dict-add">辞書に追加</div>
+                <div class="sidebar-link" data-screen="read-dict-del">辞書から削除</div>
+                <div class="sidebar-group-label">設定</div>
+                <div class="sidebar-link" data-screen="read-user">ユーザー設定</div>
+                <div class="sidebar-link" data-screen="read-guild">サーバー設定</div>
+            </nav>
+            <nav class="sidebar-nav" data-sidebar-for="omikuji">
+                <div class="sidebar-group-label">おみくじ</div>
+                <div class="sidebar-link" data-screen="omikuji">おみくじを引く</div>
+            </nav>
+            <nav class="sidebar-nav" data-sidebar-for="faq">
+                <div class="sidebar-group-label">カテゴリ</div>
+                <div class="sidebar-link" data-faq-category="faq_read">読み上げ</div>
+                <div class="sidebar-link" data-faq-category="faq_omikuji">おみくじ</div>
+                <div class="sidebar-link" data-faq-category="faq_reaction">リアクション</div>
+                <div class="sidebar-link" data-faq-category="faq_ai">AI機能</div>
+            </nav>
+        </aside>
 
-    <!-- ===== 読み上げメニュー ===== -->
-    <div class="screen" id="screen-read-menu">
+        <main class="content-area">
+
+    <!-- ===== 読み上げ状態（最初の画面） ===== -->
+    <div class="screen active" id="screen-read-menu">
         <div class="page-header">
-            <button class="back-btn" data-screen="top">←</button>
             <span class="page-title">読み上げ</span>
         </div>
-        <div class="submenu-grid">
-            <div class="submenu-row" data-action="read-start">
-                <div class="submenu-icon" style="background:rgba(52,211,153,0.12)">▶️</div>
-                <div class="submenu-text">
-                    <div class="submenu-title">読み上げ開始</div>
-                    <div class="submenu-desc">参加中のVCで読み上げを開始します</div>
-                </div>
-                <span class="submenu-arrow">›</span>
+
+        <div class="section">
+            <div class="section-label">状態</div>
+            <div class="section-row">
+                <div class="row-label">読み上げ</div>
+                <span class="read-status-badge off" id="read-status-badge">確認中…</span>
             </div>
-            <div class="submenu-row" data-action="read-end">
-                <div class="submenu-icon" style="background:rgba(248,113,113,0.12)">⏹️</div>
-                <div class="submenu-text">
-                    <div class="submenu-title">読み上げ終了</div>
-                    <div class="submenu-desc">読み上げを停止してVCから退出します</div>
-                </div>
-                <span class="submenu-arrow">›</span>
+            <div class="section-row" id="read-status-vc-row" style="display:none">
+                <div class="row-label">ボイスチャンネル</div>
+                <div class="row-value" id="read-status-vc">―</div>
             </div>
-            <div class="submenu-row" data-screen="read-dict-add">
-                <div class="submenu-icon" style="background:rgba(139,92,246,0.12)">📖</div>
-                <div class="submenu-text">
-                    <div class="submenu-title">辞書追加</div>
-                    <div class="submenu-desc">読み方を辞書に登録します</div>
+        </div>
+
+        <div class="section" id="read-status-channels-section" style="display:none">
+            <div class="section-label">読み上げ対象チャンネル</div>
+            <div id="read-status-channel-list"></div>
+        </div>
+    </div>
+
+    <!-- ===== 読み上げ開始 ===== -->
+    <div class="screen" id="screen-read-start">
+        <div class="page-header">
+            <button class="back-btn" data-screen="read-menu">←</button>
+            <span class="page-title">読み上げ開始</span>
+        </div>
+        <div id="read-start-auth-gate" style="display:none;">
+            <div class="auth-waiting"><div class="loading-spinner"></div><span>認証を待っています...</span></div>
+        </div>
+        <div id="read-start-content" style="display:none;">
+            <div class="section">
+                <div class="section-label">開始する</div>
+                <div class="section-row col">
+                    <div class="row-label">対象チャンネル<small>選んだテキストチャンネルを、自分が参加中のVCで読み上げます</small></div>
+                    <select id="read-start-channel-select"><option value="">読み込み中…</option></select>
                 </div>
-                <span class="submenu-arrow">›</span>
             </div>
-            <div class="submenu-row" data-screen="read-dict-del">
-                <div class="submenu-icon" style="background:rgba(251,191,36,0.12)">🗑️</div>
-                <div class="submenu-text">
-                    <div class="submenu-title">辞書削除</div>
-                    <div class="submenu-desc">辞書から単語を削除します</div>
+            <div class="save-wrap"><button class="btn btn-primary" id="read-start-btn">このチャンネルの読み上げを開始</button></div>
+        </div>
+    </div>
+
+    <!-- ===== 読み上げ終了 ===== -->
+    <div class="screen" id="screen-read-end">
+        <div class="page-header">
+            <button class="back-btn" data-screen="read-menu">←</button>
+            <span class="page-title">読み上げ終了</span>
+        </div>
+        <div id="read-end-auth-gate" style="display:none;">
+            <div class="auth-waiting"><div class="loading-spinner"></div><span>認証を待っています...</span></div>
+        </div>
+        <div id="read-end-content" style="display:none;">
+            <div class="section">
+                <div class="section-label">終了する<small style="font-weight:400; letter-spacing:0; text-transform:none;">現在読み上げ中のチャンネルから選んでください</small></div>
+                <div id="read-end-channel-list">
+                    <div class="channel-row-empty">読み込み中…</div>
                 </div>
-                <span class="submenu-arrow">›</span>
-            </div>
-            <div class="submenu-row" data-screen="read-user">
-                <div class="submenu-icon" style="background:rgba(56,189,248,0.12)">👤</div>
-                <div class="submenu-text">
-                    <div class="submenu-title">ユーザー設定</div>
-                    <div class="submenu-desc">自分の声やパラメーターを設定します</div>
-                </div>
-                <span class="submenu-arrow">›</span>
-            </div>
-            <div class="submenu-row" data-screen="read-guild">
-                <div class="submenu-icon" style="background:rgba(168,85,247,0.14)">🛠️</div>
-                <div class="submenu-text">
-                    <div class="submenu-title">サーバー設定</div>
-                    <div class="submenu-desc">サーバー全体のデフォルト設定を変更します</div>
-                </div>
-                <span class="submenu-arrow">›</span>
             </div>
         </div>
     </div>
@@ -661,6 +160,13 @@
                 </div>
             </div>
             <div class="save-wrap"><button class="btn btn-danger" id="dict-del-btn">辞書から削除する</button></div>
+
+            <div class="section" style="margin-top: 20px;">
+                <div class="section-label">登録済みの辞書<small style="font-weight:400; letter-spacing:0; text-transform:none;">クリックすると上の語句欄に入力されます</small></div>
+                <div id="dict-word-list">
+                    <div class="channel-row-empty">読み込み中…</div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -829,7 +335,6 @@
     <!-- ===== おみくじトップ ===== -->
     <div class="screen" id="screen-omikuji">
         <div class="page-header">
-            <button class="back-btn" data-screen="top">←</button>
             <span class="page-title">おみくじ</span>
         </div>
         <div id="omikuji-auth-gate" style="display:none;">
@@ -907,28 +412,27 @@
     <!-- ===== FAQ カテゴリ ===== -->
     <div class="screen" id="screen-faq">
         <div class="page-header">
-            <button class="back-btn" data-screen="top">←</button>
             <span class="page-title">FAQ</span>
         </div>
         <div class="faq-intro">確認したい機能のカテゴリを選んでね</div>
         <div class="submenu-grid">
             <div class="submenu-row" data-faq-category="faq_ai">
-                <div class="submenu-icon" style="background:rgba(52,211,153,0.12)">🤖</div>
+                <div class="submenu-icon">🤖</div>
                 <div class="submenu-text"><div class="submenu-title">AI機能</div><div class="submenu-desc">AI機能について</div></div>
                 <span class="submenu-arrow">›</span>
             </div>
             <div class="submenu-row" data-faq-category="faq_omikuji">
-                <div class="submenu-icon" style="background:rgba(251,191,36,0.12)">🥠</div>
+                <div class="submenu-icon">🥠</div>
                 <div class="submenu-text"><div class="submenu-title">おみくじ</div><div class="submenu-desc">おみくじ機能について</div></div>
                 <span class="submenu-arrow">›</span>
             </div>
             <div class="submenu-row" data-faq-category="faq_reaction">
-                <div class="submenu-icon" style="background:rgba(139,92,246,0.12)">🌟</div>
+                <div class="submenu-icon">🌟</div>
                 <div class="submenu-text"><div class="submenu-title">リアクション</div><div class="submenu-desc">リアクション機能について</div></div>
                 <span class="submenu-arrow">›</span>
             </div>
             <div class="submenu-row" data-faq-category="faq_read">
-                <div class="submenu-icon" style="background:rgba(56,189,248,0.12)">🎙️</div>
+                <div class="submenu-icon">🎙️</div>
                 <div class="submenu-text"><div class="submenu-title">読み上げ</div><div class="submenu-desc">読み上げ機能について</div></div>
                 <span class="submenu-arrow">›</span>
             </div>
@@ -959,6 +463,8 @@
         <div class="faq-answer-fields" id="faq-answer-fields"></div>
     </div>
 
+        </main>
+    </div><!-- /.app-body -->
 </div><!-- /.main -->
 <div class="toast-container" id="toast-container"></div>
 

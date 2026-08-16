@@ -1,7 +1,7 @@
 /*****************
     reaction.js
     スニャイヴ
-    2026/05/06
+    2026/08/16
 *****************/
 
 module.exports = {
@@ -210,7 +210,7 @@ async function gyotaku(reaction, user, details, map){
 
         for(const element of map.get("reaction_property_json")){
             if(element.emoji === emoji){
-                const gyotaku_base64 = await makeCanvas(element, message.content, utils.getUserObj(message), utils.getDate(message));
+                const gyotaku_base64 = await makeCanvas(element, message.cleanContent, utils.getUserObj(message), utils.getDate(message));
                 await utils.sendGUI(message, gui.create(map, "reaction_gyotaku",
                     {
                         "{{__GYOTAKU_NAME__}}" : element.name,

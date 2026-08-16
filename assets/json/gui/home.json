@@ -99,7 +99,7 @@
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.2\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.3\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -139,7 +139,7 @@
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.2\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.3\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -187,6 +187,12 @@
                 "placeholder" : "👉 機能メニュー",
                 "disabled" : false,
                 "options" : [
+                    {
+                        "label" : "魚拓",
+                        "value" : "gyotaku",
+                        "description" : "魚拓機能のメニューを起動します",
+                        "emoji" : "🐟"
+                    },
                     {
                         "label" : "おみくじ",
                         "value" : "omikuji",

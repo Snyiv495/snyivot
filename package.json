@@ -1,6 +1,6 @@
 {
   "name": "snyivot",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "To study javascript for Snyiv",
   "main": "src/index.js",
   "dependencies": {

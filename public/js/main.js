@@ -24,12 +24,53 @@ function setSliderVal(sliderId, valId, value, divisor) {
     document.getElementById(valId).textContent = value.toFixed(2);
 }
 
+// userId等の認証情報が必要な操作をラップする。
+// 未認証ならトースト表示のうえ window.authReady を待ってから実行する
+// （embedded起動直後などにユーザーが即座に操作した場合の保険）。
+function requireAuth(fn) {
+    return async (...args) => {
+        if (window.App.userId) return fn(...args);
+        if (!window.authReady) return fn(...args); // テストモード等、authReady自体が無ければそのまま実行
+        showToast('認証を待っています…', 'success');
+        try {
+            await window.authReady;
+        } catch (e) {
+            showToast('認証に失敗しました。再読み込みしてください', 'error');
+            return;
+        }
+        return fn(...args);
+    };
+}
+
 async function withBtn(btnId, label, fn) {
     const btn = document.getElementById(btnId);
     const orig = btn.textContent;
     btn.disabled = true;
     btn.textContent = label;
     try { await fn(); } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+// ---- サイドバー（モバイルではドロワー化） ----
+
+function openSidebarDrawer() {
+    document.getElementById('app-sidebar')?.classList.add('open');
+    document.getElementById('sidebar-backdrop')?.classList.add('open');
+}
+function closeSidebarDrawer() {
+    document.getElementById('app-sidebar')?.classList.remove('open');
+    document.getElementById('sidebar-backdrop')?.classList.remove('open');
+}
+function initSidebar() {
+    const sidebar  = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('sidebar-toggle-btn')?.addEventListener('click', () => {
+        sidebar?.classList.contains('open') ? closeSidebarDrawer() : openSidebarDrawer();
+    });
+    backdrop?.addEventListener('click', closeSidebarDrawer);
+    // data-action / data-faq-category はnavigate()を経由しないため、ここで個別に閉じる
+    sidebar?.addEventListener('click', (e) => {
+        if (e.target.closest('[data-action], [data-faq-category]')) closeSidebarDrawer();
+    });
 }
 
 // ---- タブ ----
@@ -102,6 +143,7 @@ function startOmikujiAnimation() {
 async function main() {
     initTabs();
     initSliders();
+    initSidebar();
 
     await window.SpeakerStore.load();
 
@@ -120,8 +162,7 @@ async function main() {
         // テストモード: ダミーユーザーIDで認証ゲートを開放
         window.App.userId  = 'test-user';
         window.App.guildId = 'test-guild';
-        document.getElementById('greeting-text').textContent = 'テストモード';
-        navigate('top');
+        navigate('read-menu');
         revealAuthGates();
     }
 
@@ -133,12 +174,12 @@ async function main() {
         })
     );
 
-    // ---- 即時アクション ----
-    document.querySelectorAll('[data-action]').forEach(el => {
-        el.addEventListener('click', () => {
-            const a = el.getAttribute('data-action');
-            if (a === 'read-start') window.ReadFeature.start();
-            if (a === 'read-end')   window.ReadFeature.end();
+    // ---- 読み上げ操作（開始・終了） ----
+    document.getElementById('read-start-btn')?.addEventListener('click', () => {
+        const channelId = document.getElementById('read-start-channel-select')?.value;
+        requireAuth(() => window.ReadFeature.start(channelId))().then(() => {
+            window.ReadFeature.loadStatus();
+            window.ReadFeature.loadActionChannels();
         });
     });
 
@@ -166,7 +207,9 @@ async function main() {
     document.getElementById('save-guild-speaker-btn')     ?.addEventListener('click', () => window.ReadFeature.saveGuildSpeaker());
     document.getElementById('save-guild-param-btn')       ?.addEventListener('click', () => window.ReadFeature.saveGuildParam());
     document.getElementById('dict-add-btn')               ?.addEventListener('click', () => window.ReadFeature.dictAdd());
-    document.getElementById('dict-del-btn')               ?.addEventListener('click', () => window.ReadFeature.dictDel());
+    document.getElementById('dict-del-btn')               ?.addEventListener('click', () => {
+        window.ReadFeature.dictDel().then(() => window.ReadFeature.loadDictList());
+    });
 
     // プレビューボタンはdocumentへの委譲で拾う（動的生成・cloneNode対応）
     document.addEventListener('click', (e) => {

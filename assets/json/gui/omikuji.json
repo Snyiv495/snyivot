@@ -114,10 +114,10 @@
                         "emoji" : "🥠"
                     },
                     {
-                        "label" : "運気上昇",
-                        "value" : "omikuji_boost",
-                        "description" : "おみくじの結果から運気を上昇させます",
-                        "emoji" : "⤴️"
+                        "label" : "キャラクター設定",
+                        "value" : "omikuji_set_character",
+                        "description" : "おみくじの結果から読み上げキャラクターを設定します",
+                        "emoji" : "👤"
                     }
                 ]
             }
@@ -158,8 +158,8 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/joyful.png",
-                    "base64" : null
+                    "path" : null,
+                    "base64" : "{{__ICON_BASE64__}}"
                 },
                 "description" : "🎴今日の運勢\n{{__FORTUNE__}}",                
                 "fields" : [
@@ -168,8 +168,20 @@
                         "value": "{{__ITEM__}}"
                     },
                     {
-                        "name": "🍽️ごきげんな夕食",
-                        "value": "{{__DINNER__}}"
+                        "name": "💘恋愛運",
+                        "value": "{{__LOVE__}}"
+                    },
+                    {
+                        "name": "🌐ネット運",
+                        "value": "{{__INTERNET__}}"
+                    },
+                    {
+                        "name": "🧸推し活運",
+                        "value": "{{__OSHIKATU__}}"
+                    },
+                    {
+                        "name": "🪤今日の罠",
+                        "value": "{{__TRAP__}}"
                     },
                     {
                         "name": "🏅プチクエスト",
@@ -182,7 +194,7 @@
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "開運スピーカー：{{__SPEAKER__}} \n 👈ラッキーカラー：{{__COLOR__}}",
+                    "text" : "{{__CREDIT__}}",
                     "url" : null
                 },
                 "color" : "{{__COLOR__}}"
@@ -221,7 +233,7 @@
         "modals" : []
     },
     {
-        "id" : "omikuji_draw_failure",
+        "id" : "omikuji_draw_error",
         "content" : null,
         "embeds" : [
             {
@@ -247,75 +259,14 @@
         "buttons" : [],
         "modals" : []
     },
+
+
     {
-        "id" : "omikuji_boost",
+        "id" : "omikuji_nodata",
         "content" : null,
         "embeds" : [
             {
-                "title" : "【おみくじ＠運気上昇】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀おみくじ＠運気上昇メニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [],
-        "menus" : [
-            {
-                "id" : "omikuji_up",
-                "placeholder" : "👉 おみくじ＠運気上昇メニュー",
-                "disabled" : false,
-                "options" : [
-                    {
-                        "label" : "運気上昇スピーカー設定",
-                        "value" : "read_set_user_speaker@{{__SPEAKER_UUID__}}",
-                        "description" : "ユーザー設定＠スピーカーへ移動します",
-                        "emoji" : "👥"
-                    }
-                ]
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "omikuji",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "omikuji_boost_failure",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【おみくじ＠運気上昇エラー】",
+                "title" : "【おみくじデータなし】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -329,13 +280,13 @@
                     "text" : null,
                     "url" : null
                 },
-                "color" : "00FF00"
+                "color" : "FF0000"
             }
         ],
         "files" : [],
         "menus" : [
             {
-                "id" : "omikuji_boost_failure",
+                "id" : "omikuji_nodata",
                 "placeholder" : "👉 おみくじメニュー",
                 "disabled" : false,
                 "options" : [
@@ -344,12 +295,6 @@
                         "value" : "omikuji_draw",
                         "description" : "今日のおみくじを引きます",
                         "emoji" : "🥠"
-                    },
-                    {
-                        "label" : "運気上昇",
-                        "value" : "omikuji_boost",
-                        "description" : "おみくじの結果から運気を上昇させます",
-                        "emoji" : "⤴️"
                     }
                 ]
             }

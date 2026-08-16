@@ -1,6 +1,9 @@
 /*****************
-    read.js
-    読み上げ関連機能
+    public/js/features/read.js
+    読み上げ関連機能（フロントエンド）
+
+    ※ web/routes/read.js（バックエンドAPI）とファイル名が同じなので注意。
+       アップロード・共有時は必ずこのパス（features/read.js）で区別すること。
 *****************/
 
 window.ReadFeature = {
@@ -15,14 +18,15 @@ window.ReadFeature = {
     // 読み上げ開始・終了
     // ================================================================
 
-    async start() {
-        const { userId, guildId, channelId } = window.App ?? {};
+    async start(channelId) {
+        const { userId, guildId } = window.App ?? {};
+        const targetChannelId = channelId ?? window.App?.channelId;
         if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
-        if (!channelId) { showToast('チャンネル情報が取得できません', 'error'); return; }
+        if (!targetChannelId) { showToast('チャンネルを選択してください', 'error'); return; }
         try {
             const res  = await fetch('/api/read-start', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId, channelId }),
+                body: JSON.stringify({ userId, guildId, channelId: targetChannelId }),
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error);
@@ -30,13 +34,13 @@ window.ReadFeature = {
         } catch (e) { showToast(e.message, 'error'); }
     },
 
-    async end() {
+    async end(channelId) {
         const { userId, guildId } = window.App ?? {};
         if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
         try {
             const res  = await fetch('/api/read-end', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId }),
+                body: JSON.stringify({ userId, guildId, channelId }),
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error);
@@ -280,6 +284,201 @@ window.ReadFeature = {
             if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error);
             showToast('サーバーパラメーターを保存しました');
         }).catch(e => showToast('保存失敗: ' + e.message, 'error'));
+    },
+
+    // ================================================================
+    // 読み上げ状態（状態ページ・上部タブ横のランプ・サイドバーのランプ）
+    // ================================================================
+
+    // テキストチャンネルは「#」、テキストチャット機能のあるボイスチャンネルは「🔊」を付けて表示する
+    channelLabel(ch) {
+        return (ch.type === 'voice' ? '🔊 ' : '#') + ch.name;
+    },
+
+    setStatusLamp(on) {
+        document.getElementById('read-tab-lamp')?.classList.toggle('on', !!on);
+    },
+
+    async loadStatus() {
+        const badge = document.getElementById('read-status-badge');
+        if (!badge) return; // read-menu画面がまだDOMに無い場合は何もしない
+        const vcRow     = document.getElementById('read-status-vc-row');
+        const chSection = document.getElementById('read-status-channels-section');
+        const chList    = document.getElementById('read-status-channel-list');
+
+        if (!window.App?.userId || !window.App?.guildId) {
+            badge.textContent = '未認証';
+            badge.className = 'read-status-badge off';
+            vcRow.style.display = 'none';
+            chSection.style.display = 'none';
+            this.setStatusLamp(false);
+            return;
+        }
+
+        badge.textContent = '確認中…';
+        badge.className = 'read-status-badge off';
+        try {
+            const q = new URLSearchParams({ userId: window.App.userId, guildId: window.App.guildId });
+            const res = await fetch('/api/read-status?' + q.toString());
+            const data = await res.json().catch(() => null);
+            if (!res.ok) throw new Error((data && data.error) || ('status ' + res.status));
+
+            this.setStatusLamp(!!data.active);
+
+            if (data.active) {
+                badge.textContent = '読み上げ中';
+                badge.className = 'read-status-badge on';
+                document.getElementById('read-status-vc').textContent = data.voiceChannelName ?? '―';
+                vcRow.style.display = 'flex';
+
+                chList.innerHTML = '';
+                (data.textChannels ?? []).forEach(ch => {
+                    const row = document.createElement('div');
+                    row.className = 'channel-row';
+                    const name = document.createElement('span');
+                    name.className = 'channel-name';
+                    name.textContent = this.channelLabel(ch);
+                    row.appendChild(name);
+                    chList.appendChild(row);
+                });
+                chSection.style.display = (data.textChannels ?? []).length > 0 ? 'block' : 'none';
+            } else {
+                badge.textContent = '停止中';
+                badge.className = 'read-status-badge off';
+                vcRow.style.display = 'none';
+                chSection.style.display = 'none';
+            }
+        } catch (e) {
+            console.error('[ReadFeature.loadStatus] /api/read-status failed:', e);
+            badge.textContent = `取得に失敗しました（${e.message}）`;
+            badge.className = 'read-status-badge off';
+            vcRow.style.display = 'none';
+            chSection.style.display = 'none';
+            this.setStatusLamp(false);
+        }
+    },
+
+    // ================================================================
+    // 読み上げ操作（開始・終了：チャンネル選択）
+    // ================================================================
+
+    async loadActionChannels() {
+        const startSelect = document.getElementById('read-start-channel-select');
+        const endList      = document.getElementById('read-end-channel-list');
+        if (!startSelect || !endList) return;
+        if (!window.App?.userId || !window.App?.guildId) return;
+
+        // 先に現在の状態（自分がいるVCのID・読み上げ中のチャンネル）を取得しておく
+        endList.innerHTML = '<div class="channel-row-empty">読み込み中…</div>';
+        let statusData = null;
+        try {
+            const q2 = new URLSearchParams({ userId: window.App.userId, guildId: window.App.guildId });
+            const res2 = await fetch('/api/read-status?' + q2.toString());
+            const data = await res2.json().catch(() => null);
+            if (!res2.ok) throw new Error((data && data.error) || ('status ' + res2.status));
+            statusData = data;
+
+            endList.innerHTML = '';
+            const channels = data.active ? (data.textChannels ?? []) : [];
+            if (channels.length > 0) {
+                channels.forEach(ch => {
+                    const row = document.createElement('div');
+                    row.className = 'channel-row';
+                    const name = document.createElement('span');
+                    name.className = 'channel-name';
+                    name.textContent = this.channelLabel(ch);
+                    const btn = document.createElement('button');
+                    btn.className = 'btn btn-danger';
+                    btn.textContent = '終了';
+                    btn.addEventListener('click', async () => {
+                        await this.end(ch.id);
+                        this.loadStatus();
+                        this.loadActionChannels();
+                    });
+                    row.appendChild(name);
+                    row.appendChild(btn);
+                    endList.appendChild(row);
+                });
+            } else {
+                endList.innerHTML = '<div class="channel-row-empty">現在読み上げ中のチャンネルはありません</div>';
+            }
+        } catch (e) {
+            console.error('[ReadFeature.loadActionChannels] /api/read-status failed:', e);
+            endList.innerHTML = `<div class="channel-row-empty">取得に失敗しました（${e.message}）</div>`;
+        }
+
+        // 開始候補：ギルドのテキスト/ボイスチャンネル一覧。
+        // 自分が今参加しているVCが候補に含まれていれば、それを初期選択にする。
+        startSelect.innerHTML = '<option value="">読み込み中…</option>';
+        try {
+            const q = new URLSearchParams({ guildId: window.App.guildId });
+            const res = await fetch('/api/text-channels?' + q.toString());
+            const channels = await res.json().catch(() => null);
+            if (!res.ok) throw new Error((channels && channels.error) || ('status ' + res.status));
+            startSelect.innerHTML = '';
+            if (Array.isArray(channels) && channels.length > 0) {
+                channels.forEach(ch => {
+                    const opt = document.createElement('option');
+                    opt.value = ch.id;
+                    opt.textContent = this.channelLabel(ch);
+                    startSelect.appendChild(opt);
+                });
+                const myVcId = statusData?.voiceChannelId;
+                if (myVcId && [...startSelect.options].some(o => o.value === myVcId)) {
+                    startSelect.value = myVcId;
+                }
+            } else {
+                startSelect.innerHTML = '<option value="">チャンネルが見つかりません</option>';
+            }
+        } catch (e) {
+            console.error('[ReadFeature.loadActionChannels] /api/text-channels failed:', e);
+            startSelect.innerHTML = `<option value="">取得に失敗しました（${e.message}）</option>`;
+        }
+    },
+
+    // ================================================================
+    // 辞書一覧（辞書削除ページ）
+    // ================================================================
+
+    async loadDictList() {
+        const list = document.getElementById('dict-word-list');
+        if (!list) return;
+        if (!window.App?.guildId) return;
+
+        list.innerHTML = '<div class="channel-row-empty">読み込み中…</div>';
+        try {
+            const q = new URLSearchParams({ guildId: window.App.guildId });
+            const res = await fetch('/api/dict-list?' + q.toString());
+            const words = await res.json().catch(() => null);
+            if (!res.ok) throw new Error((words && words.error) || ('status ' + res.status));
+
+            list.innerHTML = '';
+            if (Array.isArray(words) && words.length > 0) {
+                words.forEach(w => {
+                    const row = document.createElement('div');
+                    row.className = 'channel-row';
+                    row.style.cursor = 'pointer';
+                    const name = document.createElement('span');
+                    name.className = 'channel-name';
+                    name.textContent = w.surface;
+                    const kana = document.createElement('span');
+                    kana.className = 'channel-kana';
+                    kana.textContent = w.pronunciation ?? '';
+                    row.appendChild(name);
+                    row.appendChild(kana);
+                    row.addEventListener('click', () => {
+                        const input = document.getElementById('dict-del-surface-input');
+                        if (input) { input.value = w.surface; input.focus(); }
+                    });
+                    list.appendChild(row);
+                });
+            } else {
+                list.innerHTML = '<div class="channel-row-empty">登録されている単語はありません</div>';
+            }
+        } catch (e) {
+            console.error('[ReadFeature.loadDictList] /api/dict-list failed:', e);
+            list.innerHTML = `<div class="channel-row-empty">取得に失敗しました（${e.message}）</div>`;
+        }
     },
 
     // ================================================================

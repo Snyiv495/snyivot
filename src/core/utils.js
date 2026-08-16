@@ -1,7 +1,7 @@
 /*****************
     utils.js
     スニャイヴ
-    2026/05/05
+    2026/08/10
 *****************/
 
 module.exports = {
@@ -199,51 +199,36 @@ function getGuildName(trigger){
 }
 
 // 作成日の取得
-function getDate(trigger){
+function getDate(trigger = null){
     const days = ["日", "月", "火", "水", "木", "金", "土"];
+    let time = new Date();
 
-    if(isMessage(trigger)){
-        const time = trigger.createdAt;
-        const year = time.getFullYear();
-        const month = String(time.getMonth()+1).padStart(2, "0");
-        const date =  String(time.getDate()).padStart(2, "0");
-        const day = days[time.getDay()];
-        return {year : year, month : month, date : date, day : day};
-    }
+    if(isMessage(trigger)) time = trigger.createdAt;
+    if(isInteraction(trigger)) time = trigger.createdAt;
 
-    if(isInteraction(trigger)){
-        const time = trigger.createdAt;
-        const year = time.getFullYear();
-        const month = String(time.getMonth()+1).padStart(2, "0");
-        const date =  String(time.getDate()).padStart(2, "0");
-        const day = days[time.getDay()];
-        return {year : year, month : month, date : date, day : day};
-    }
+    const year = time.getFullYear();
+    const month = String(time.getMonth()+1).padStart(2, "0");
+    const date =  String(time.getDate()).padStart(2, "0");
+    const day = days[time.getDay()];
+    
+    return {year : year, month : month, date : date, day : day};
 
-    throw new Error("utils.js => getCreatedAt() \n trigger is not message or interaction");
 }
 
 // 作成時間の取得
-function getTime(trigger){
-    if(isMessage(trigger)){
-        const time = trigger.createdAt;
-        const hours = String(time.getHours()).padStart(2, "0");
-        const minutes = String(time.getMinutes()).padStart(2, "0");
-        const seconds = String(time.getSeconds()).padStart(2, "0");
-        const milliseconds = String(time.getMilliseconds()).padStart(3, "0");
-        return {hours : hours, minutes : minutes, seconds : seconds, milliseconds : milliseconds};
-    }
+function getTime(trigger = null){
+    let time = new Date();
 
-    if(isInteraction(trigger)){
-        const time = trigger.createdAt;
-        const hours = String(time.getHours()).padStart(2, "0");
-        const minutes = String(time.getMinutes()).padStart(2, "0");
-        const seconds = String(time.getSeconds()).padStart(2, "0");
-        const milliseconds = String(time.getMilliseconds()).padStart(3, "0");
-        return {hours : hours, minutes : minutes, seconds : seconds, milliseconds : milliseconds};
-    }
+    if(isMessage(trigger)) time = trigger.createdAt;
+    if(isInteraction(trigger)) time = trigger.createdAt;
 
-    throw new Error("utils.js => getCreatedAt() \n trigger is not message or interaction");
+    const hours = String(time.getHours()).padStart(2, "0");
+    const minutes = String(time.getMinutes()).padStart(2, "0");
+    const seconds = String(time.getSeconds()).padStart(2, "0");
+    const milliseconds = String(time.getMilliseconds()).padStart(3, "0");
+
+    return {hours : hours, minutes : minutes, seconds : seconds, milliseconds : milliseconds};
+
 }
 
 // 時間のログ出力

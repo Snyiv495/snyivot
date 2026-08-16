@@ -1,7 +1,26 @@
 /*****************
     sdk.js
     Discord SDK初期化
+
+    - sdk.ready()（フレーム接続確認、ユーザー認証は不要）が終わった時点ですぐ
+      navigate('read-menu') して画面を開放する。
+    - OAuth認証（authorize → token交換 → authenticate）はバックグラウンドで進め、
+      完了/失敗を window.authReady で通知する。
+      認証が必須な画面・操作側は `await window.authReady` して結果を待つ。
 *****************/
+
+// 認証完了を待ちたい処理から `await window.authReady` で参照する。
+// 成功時は auth.user 相当のオブジェクトで resolve、失敗時は reject される。
+let resolveAuthReady, rejectAuthReady;
+window.authReady = new Promise((resolve, reject) => {
+    resolveAuthReady = resolve;
+    rejectAuthReady  = reject;
+});
+// 認証待ち画面（AUTH_GATESのスピナー）を失敗表示に切り替える。
+// navigate.jsのshowAuthFailedGatesに委譲。未捕捉rejection警告も併せて防ぐ。
+window.authReady.catch(() => {
+    if (typeof showAuthFailedGates === 'function') showAuthFailedGates();
+});
 
 async function initSDK() {
     const SDKClass = (window.DiscordActivitySDK && window.DiscordActivitySDK.DiscordSDK)
@@ -9,22 +28,40 @@ async function initSDK() {
         : null;
 
     if (!SDKClass) {
-        navigate('top');
+        navigate('read-menu');
+        rejectAuthReady(new Error('Discord SDK not available'));
         return;
     }
 
-    const globalTimeout = setTimeout(() => {
-        navigate('top');
-    }, 20000);
-
+    let sdk;
     try {
-        const sdk = new SDKClass("1115961407410819123");
+        sdk = new SDKClass("1115961407410819123");
 
         await Promise.race([
             sdk.ready(),
             new Promise((_, r) => setTimeout(() => r(new Error('ready timeout')), 10000))
         ]);
+    } catch (e) {
+        console.error('[SDK] ready failed:', e.message);
+        navigate('read-menu');
+        rejectAuthReady(e);
+        return;
+    }
 
+    // ---- ここまでで画面を開放（OAuthは待たない） ----
+    navigate('read-menu');
+
+    // ---- OAuth本体はバックグラウンドで進める ----
+    authenticateInBackground(sdk);
+}
+
+async function authenticateInBackground(sdk) {
+    const globalTimeout = setTimeout(() => {
+        console.error('[SDK] auth timeout');
+        rejectAuthReady(new Error('auth timeout'));
+    }, 20000);
+
+    try {
         const { code } = await sdk.commands.authorize({
             client_id: "1115961407410819123",
             response_type: 'code',
@@ -47,13 +84,19 @@ async function initSDK() {
         window.App.guildId   = sdk.guildId;
         window.App.channelId = sdk.channelId;
 
-        const el = document.getElementById('greeting-text');
-        if (el) el.textContent = 'こんにちは、' + auth.user.username + 'さん';
-
+        // すでに認証必須画面を開いて待っている場合、その場でゲートを解除する
+        revealAuthGates();
+        // 認証待ち中に画面を開いていた場合に備え、各画面のデータを再取得する
+        window.ReadFeature?.loadStatus();
+        window.ReadFeature?.loadActionChannels();
+        window.ReadFeature?.loadDictList();
+        window.ReadFeature?.loadUserSetting();
+        window.ReadFeature?.loadGuildSetting();
+        resolveAuthReady(auth);
     } catch (e) {
-        console.error('[SDK]', e.message);
+        console.error('[SDK] auth failed:', e.message);
+        rejectAuthReady(e);
     } finally {
         clearTimeout(globalTimeout);
-        navigate('top');
     }
 }
