@@ -9,7 +9,11 @@ module.exports = function (client, map) {
     const router = express.Router();
 
     router.get('/info', (req, res) => {
-        res.json({ botName: process.env.BOT_NAME || "すにゃBot", status: "online" });
+        res.json({
+            botName: process.env.BOT_NAME,
+            clientId: process.env.BOT_ID,
+            status: "online",
+        });
     });
 
     return router;

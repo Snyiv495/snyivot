@@ -2,6 +2,8 @@
     sdk.js
     Discord SDK初期化
 
+    - クライアント（アプリケーション）IDはハードコードせず、/api/info から取得する。
+      Botを差し替えるときは BOT_ID 環境変数（サーバー側）を変えるだけでよい。
     - sdk.ready()（フレーム接続確認、ユーザー認証は不要）が終わった時点ですぐ
       navigate('read-menu') して画面を開放する。
     - OAuth認証（authorize → token交換 → authenticate）はバックグラウンドで進め、
@@ -33,9 +35,24 @@ async function initSDK() {
         return;
     }
 
+    // ---- クライアントIDをサーバーから取得（ハードコード禁止） ----
+    let clientId;
+    try {
+        const infoRes = await fetch('/api/info');
+        if (!infoRes.ok) throw new Error('info ' + infoRes.status);
+        const info = await infoRes.json();
+        if (!info.clientId) throw new Error('clientId missing in /api/info response');
+        clientId = info.clientId;
+    } catch (e) {
+        console.error('[SDK] failed to fetch client id:', e.message);
+        navigate('read-menu');
+        rejectAuthReady(e);
+        return;
+    }
+
     let sdk;
     try {
-        sdk = new SDKClass("1115961407410819123");
+        sdk = new SDKClass(clientId);
 
         await Promise.race([
             sdk.ready(),
@@ -52,10 +69,10 @@ async function initSDK() {
     navigate('read-menu');
 
     // ---- OAuth本体はバックグラウンドで進める ----
-    authenticateInBackground(sdk);
+    authenticateInBackground(sdk, clientId);
 }
 
-async function authenticateInBackground(sdk) {
+async function authenticateInBackground(sdk, clientId) {
     const globalTimeout = setTimeout(() => {
         console.error('[SDK] auth timeout');
         rejectAuthReady(new Error('auth timeout'));
@@ -63,7 +80,7 @@ async function authenticateInBackground(sdk) {
 
     try {
         const { code } = await sdk.commands.authorize({
-            client_id: "1115961407410819123",
+            client_id: clientId,
             response_type: 'code',
             state: '',
             prompt: 'none',
