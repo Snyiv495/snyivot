@@ -1,6 +1,10 @@
 /*****************
-    omikuji.js
-    おみくじ機能
+    public/js/features/omikuji.js
+    おみくじ機能（フロントエンド）
+
+    ※ src/features/omikuji.js（生成ロジック本体）・web/routes/omikuji.js（Activity API）と
+       ファイル名が同じなので注意。アップロード・共有時は必ずこのパス
+       （public/js/features/omikuji.js）で区別すること。
 *****************/
 
 window.OmikujiFeature = {
@@ -28,38 +32,53 @@ window.OmikujiFeature = {
 
     showResult(result, cached) {
         // 結果を各要素にセット
-        document.getElementById('omikuji-fortune').textContent      = result.fortune      ?? '？';
-        document.getElementById('omikuji-speaker').textContent      = result.speaker_name ?? '？';
-        document.getElementById('omikuji-item').textContent         = result.item         ?? '？';
-        document.getElementById('omikuji-dinner').textContent       = result.dinner       ?? '？';
-        document.getElementById('omikuji-quest').textContent        = result.quest        ?? '？';
-        document.getElementById('omikuji-advice').textContent       = result.advice       ?? '？';
-        document.getElementById('omikuji-date').textContent         = result.date         ?? '';
+        document.getElementById('omikuji-fortune').textContent  = result.fortune  ?? '？';
+        document.getElementById('omikuji-item').textContent     = result.item     ?? '？';
+        document.getElementById('omikuji-love').textContent     = result.love     ?? '？';
+        document.getElementById('omikuji-internet').textContent = result.internet ?? '？';
+        document.getElementById('omikuji-oshikatu').textContent = result.oshikatu ?? '？';
+        document.getElementById('omikuji-trap').textContent     = result.trap     ?? '？';
+        document.getElementById('omikuji-quest').textContent    = result.quest    ?? '？';
+        document.getElementById('omikuji-advice').textContent   = result.advice   ?? '？';
+        document.getElementById('omikuji-date').textContent     = result.date     ?? '';
 
-        // ラッキーカラー
-        const hex = (result.color ?? '8b5cf6').replace(/^#/, '');
-        document.getElementById('omikuji-color-code').textContent   = '#' + hex.toUpperCase();
-        document.getElementById('omikuji-color-swatch').style.background = '#' + hex;
+        // おすすめキャラクター（コマンド版の埋め込みと表記を揃える: "VOICEVOX:名前(スタイル)"）
+        const speakerLabel = result.style_name
+            ? `VOICEVOX:${result.speaker_name ?? '？'}(${result.style_name})`
+            : (result.speaker_name ?? '？');
+        document.getElementById('omikuji-speaker').textContent = speakerLabel;
+
+        const iconEl = document.getElementById('omikuji-speaker-icon');
+        if (result.style_icon) {
+            iconEl.src = 'data:image/png;base64,' + result.style_icon;
+            iconEl.style.display = 'inline-block';
+        } else {
+            iconEl.style.display = 'none';
+        }
+
+        // ラッキーカラー（本日の運勢とは別に、日替わりでランダムに決まる色）。
+        // テキストやスウォッチでは明示せず、カード上部ラインの色として表現する。
+        const hex = (result.color ?? '9c3b26').replace(/^#/, '');
 
         // 再表示バナー（カード外）
         document.getElementById('omikuji-cached-note').style.display = cached ? 'flex' : 'none';
 
-        // 運勢によって色を変える
+        // 運勢ランクによって文字色を変える（配色は style.css の朱色系トークンに合わせている）
         const fortuneEl = document.getElementById('omikuji-fortune');
         const colorMap  = {
-            'TOP 1% USER !!!':   '#ffd700',
-            '大吉':              '#ff6b6b',
-            '中吉':              '#f59e0b',
-            '小吉':              '#34d399',
-            '末吉':              '#60a5fa',
-            '吉':                '#a78bfa',
-            '凶':                '#9ca3af',
-            '大凶':              '#6b7280',
-            'BOTTOM 1% USER...': '#4b5563',
+            'TOP 1% USER !!!':   '#9C3B26', // --accent
+            '大吉':              '#9C3B26', // --accent
+            '中吉':              '#A6725D', // --accent3
+            '小吉':              '#3F6B45', // --success
+            '末吉':              '#96742A', // --warn
+            '吉':                '#5B584A', // --text2
+            '凶':                '#8D8874', // --text3
+            '大凶':              '#782C1B', // --danger
+            'BOTTOM 1% USER...': '#782C1B', // --danger
         };
-        fortuneEl.style.color = colorMap[result.fortune] ?? '#f0eeff';
+        fortuneEl.style.color = colorMap[result.fortune] ?? '#26251F'; // --text
 
-        // アクセントカラー（カード上部ラインに反映）
+        // アクセントカラー（カード上部ラインに、日替わりのラッキーカラーを反映）
         document.getElementById('omikuji-result-card').style.setProperty('--omikuji-color', '#' + hex);
 
         navigate('omikuji-result');

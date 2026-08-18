@@ -40,19 +40,19 @@ async function draw(trigger, map){
         if(utils.isInteraction(trigger)) await utils.sendGUI(trigger, gui.create(map, "omikuji"));
         await utils.sendGUI(roading, gui.create(map, "omikuji_draw",
             {
-                "{{__DATE__}}" : today,
-                "{{__USERNAME__}}" : utils.getUserName(trigger),
                 "{{__FORTUNE__}}" : user_info.omikuji_result.fortune,
+                "{{__VV_ICON_BASE64__}}" : user_info.omikuji_result.style_icon,
+                "{{__ADVICE__}}" : user_info.omikuji_result.advice,
+                "{{__CREDIT__}}": `VOICEVOX:${user_info.omikuji_result.speaker_name}(${user_info.omikuji_result.style_name})`,
                 "{{__ITEM__}}" : user_info.omikuji_result.item,
                 "{{__LOVE__}}" : user_info.omikuji_result.love,
                 "{{__INTERNET__}}" : user_info.omikuji_result.internet,
                 "{{__OSHIKATU__}}" : user_info.omikuji_result.oshikatu,
                 "{{__TRAP__}}" : user_info.omikuji_result.trap,
                 "{{__QUEST__}}" : user_info.omikuji_result.quest,
-                "{{__ADVICE__}}" : user_info.omikuji_result.advice,
-                "{{__ICON_NAME__}}" : `icon.jpg`,
-                "{{__ICON_BASE64__}}" : user_info.omikuji_result.style_icon,
-                "{{__CREDIT__}}": `VOICEVOX:${user_info.omikuji_result.speaker_name}`,
+                "{{__USERNAME__}}" : utils.getUserName(trigger),
+                "{{__USER_ICON__}}" : utils.getUserObj(trigger).displayAvatarURL(),
+                "{{__DATE__}}" : today,
                 "{{__COLOR__}}" : user_info.omikuji_result.color
             }
         ));

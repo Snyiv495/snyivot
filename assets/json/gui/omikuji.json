@@ -154,17 +154,21 @@
         "content" : null,
         "embeds" : [
             {
-                "title" : "【おみくじ】\n{{__DATE__}}\n{{__USERNAME__}}さんのおみくじ",
+                "title" : "【 {{__FORTUNE__}} 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
                     "path" : null,
-                    "base64" : "{{__ICON_BASE64__}}"
+                    "base64" : "{{__VV_ICON_BASE64__}}"
                 },
-                "description" : "🎴今日の運勢\n{{__FORTUNE__}}",                
+                "description" : "{{__ADVICE__}}",                
                 "fields" : [
                     {
-                        "name": "🔮ラッキーアイテム",
+                        "name" : "🤩おすすめキャラクター",
+                        "value" : "{{__CREDIT__}}"
+                    },
+                    {
+                        "name": "🎁ラッキーアイテム",
                         "value": "{{__ITEM__}}"
                     },
                     {
@@ -180,22 +184,18 @@
                         "value": "{{__OSHIKATU__}}"
                     },
                     {
-                        "name": "🪤今日の罠",
+                        "name": "🪤罠",
                         "value": "{{__TRAP__}}"
                     },
                     {
-                        "name": "🏅プチクエスト",
+                        "name": "⚔️プチクエスト",
                         "value": "{{__QUEST__}}"
-                    },
-                    {
-                        "name": "💭今日の一言",
-                        "value": "{{__ADVICE__}}"
                     }
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "{{__CREDIT__}}",
-                    "url" : null
+                    "text" : "{{__USERNAME__}}さんのおみくじ\n{{__DATE__}}",
+                    "url" : "{{__USER_ICON__}}"
                 },
                 "color" : "{{__COLOR__}}"
             }
