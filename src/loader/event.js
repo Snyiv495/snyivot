@@ -1,15 +1,15 @@
 /*****************
     event.js
     スニャイヴ
-    2026/05/04
+    2026/08/30
 *****************/
 
 module.exports = {
     exe: execute
 };
 
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 const root_dir = path.join(__dirname, "../");
 
 // イベント登録
@@ -23,7 +23,7 @@ async function execute(client, map){
             const event = require(file_path);
             const event_name = file.split(".")[0];
 
-            // 各イベントファイルを client に紐付け
+            // 各イベントファイルをclientに紐付け
             client.on(event_name, (...args) => event.exe(...args, map));
         }
 

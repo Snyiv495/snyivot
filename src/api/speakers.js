@@ -20,7 +20,7 @@ module.exports = function (client, map) {
         const { speakerUuid, styleId } = req.query;
         if (!speakerUuid || !styleId) return res.status(400).json({ error: "Missing params" });
         try {
-            const vv = require('../../integrations/voicevox');
+            const vv = require('../integrations/voicevox');
             const speakers = map.get("voicevox_speakers");
             if (!speakers) return res.status(503).json({ error: "Speakers not yet loaded" });
             const speaker = speakers.find(s => s.speaker_uuid === speakerUuid);
@@ -46,7 +46,7 @@ module.exports = function (client, map) {
         const { speakerUuid, styleId } = req.query;
         if (!styleId) return res.status(400).json({ error: "Missing styleId" });
         try {
-            const vv = require('../../integrations/voicevox');
+            const vv = require('../integrations/voicevox');
 
             // speakerUuidがある場合はspeaker_infoから既存サンプルを取得
             if (speakerUuid) {

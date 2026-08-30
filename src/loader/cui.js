@@ -1,7 +1,7 @@
 /*****************
     cui.js
     スニャイヴ
-    2026/08/16
+    2026/08/30
 *****************/
 
 module.exports = {
@@ -17,8 +17,9 @@ const {
     SlashCommandBooleanOption
 } = require('discord.js');
 const path = require('path');
-const root_dir = path.join(__dirname, "../../");
 const file = require('./file');
+
+const root_dir = path.join(__dirname, "../../");
 
 // オプションの追加
 function addOptions(builder, options){
@@ -41,7 +42,6 @@ function addOptions(builder, options){
                     }
                 }
                 builder.addStringOption(str_opt);
-
             }
             
             // 入力受付が数値
@@ -67,6 +67,7 @@ function addOptions(builder, options){
         }
 
         return;
+
     }catch(e){
         throw new Error(`cui.js => addOptions() \n ${e}`);
     }
@@ -87,7 +88,6 @@ function buildCUI(json){
                 const cmd = new SlashCommandBuilder();
                 cmd.setName(element.name);
                 cmd.setDescription(element.description);
-                // cmd.setIntegrationTypes(1);
 
                 // コマンドオプションの追加
                 if(element.subcommand && element.subcommand.length > 0){
@@ -115,20 +115,23 @@ function buildCUI(json){
         }
 
         return cmds;
+
     }catch(e){
         throw new Error(`cui.js => buildCUI() \n ${e}`);
     }
 }
 
-// CUI の作成
+// CUIの登録
 async function execute(client){
     try{
         const cui_dir = path.join(root_dir, "assets/json/cui");
         const cui_json = await file.mergeJsons(cui_dir);
         const cmds = buildCUI(cui_json);
+
         await client.application.commands.set(cmds);
 
         return;
+
     }catch(e){
         throw new Error(`cui.js => execute() \n ${e}`);
     }

@@ -10,7 +10,7 @@
 const express = require('express');
 const { ChannelType, PermissionsBitField } = require('discord.js');
 const { createAudioPlayer } = require('@discordjs/voice');
-const vc = require('../../core/vc');
+const vc = require('../core/vc');
 
 // ================================================================
 // 共通ヘルパー
@@ -62,7 +62,7 @@ module.exports = function (client, map) {
     router.get('/user-setting', asyncRoute('/api/user-setting', async (req, res) => {
         const { userId } = req.query;
         if (!userId) return res.status(400).json({ error: "Missing userId" });
-        const db = require('../../core/db');
+        const db = require('../core/db');
         const u = await db.getUserInfo(userId);
         res.json({
             vv_uuid:       u.vv_uuid       ?? null,
@@ -77,7 +77,7 @@ module.exports = function (client, map) {
     router.get('/guild-setting', asyncRoute('/api/guild-setting', async (req, res) => {
         const { guildId } = req.query;
         if (!guildId) return res.status(400).json({ error: "Missing guildId" });
-        const db = require('../../core/db');
+        const db = require('../core/db');
         const g = await db.getGuildInfo(guildId);
         res.json({
             vv_uuid:       g.vv_uuid       ?? null,
@@ -233,7 +233,7 @@ module.exports = function (client, map) {
     router.get('/dict-list', asyncRoute('/api/dict-list', async (req, res) => {
         const { guildId } = req.query;
         if (!guildId) return res.status(400).json({ error: "Missing guildId" });
-        const db = require('../../core/db');
+        const db = require('../core/db');
         const guild_info = await db.getGuildInfo(guildId);
         const dictionary = guild_info.vv_dict ?? {};
         const words = Object.entries(dictionary)
@@ -247,8 +247,8 @@ module.exports = function (client, map) {
         const { userId, guildId, surface, kana } = req.body;
         if (!userId || !guildId || !surface || !kana) return res.status(400).json({ error: "Missing params" });
 
-        const db = require('../../core/db');
-        const vv = require('../../integrations/voicevox');
+        const db = require('../core/db');
+        const vv = require('../integrations/voicevox');
         const guild_info = await db.getGuildInfo(guildId);
 
         // 辞書の同期
@@ -283,8 +283,8 @@ module.exports = function (client, map) {
         const { userId, guildId, surface } = req.body;
         if (!userId || !guildId || !surface) return res.status(400).json({ error: "Missing params" });
 
-        const db = require('../../core/db');
-        const vv = require('../../integrations/voicevox');
+        const db = require('../core/db');
+        const vv = require('../integrations/voicevox');
         const guild_info = await db.getGuildInfo(guildId);
 
         const surfaceFullWidth = toFullWidth(surface.trim());
@@ -313,7 +313,7 @@ module.exports = function (client, map) {
         if (!speakers) return res.status(503).json({ error: "Speakers not yet loaded" });
         const speaker = speakers.find(s => s.speaker_uuid === speakerUuid);
         if (!speaker) return res.status(400).json({ error: "Speaker not found" });
-        const db = require('../../core/db');
+        const db = require('../core/db');
         const u = await db.getUserInfo(userId);
         u.vv_uuid = speakerUuid;
         u.vv_id = styleId ?? speaker.styles?.[0]?.id ?? u.vv_id;
@@ -326,7 +326,7 @@ module.exports = function (client, map) {
         const { userId, pitch, intonation, username } = req.body;
         if (!userId) return res.status(400).json({ error: "Missing userId" });
 
-        const db = require('../../core/db');
+        const db = require('../core/db');
         const u = await db.getUserInfo(userId);
         if (pitch      !== undefined) u.vv_pitch      = pitch;
         if (intonation !== undefined) u.vv_intonation = intonation;
@@ -342,7 +342,7 @@ module.exports = function (client, map) {
 
         const speakers = map.get("voicevox_speakers");
         if (!speakers) return res.status(503).json({ error: "Speakers not yet loaded" });
-        const db = require('../../core/db');
+        const db = require('../core/db');
         const g = await db.getGuildInfo(guildId);
 
         if (speakerUuid) {

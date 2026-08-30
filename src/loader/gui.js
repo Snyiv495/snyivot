@@ -1,7 +1,7 @@
 /*****************
     gui.js
     スニャイヴ
-    2026/05/04
+    2026/08/30
 *****************/
 
 module.exports = {
@@ -12,7 +12,7 @@ const path = require('path');
 const root_dir = path.join(__dirname, "../../");
 const file = require('./file');
 
-// GUI の作成
+// GUIの登録
 async function execute(map){
     try{
         const gui_dir = path.join(root_dir, "assets/json/gui");
@@ -24,6 +24,7 @@ async function execute(map){
         await file.cacheImages(path.join(image_dir, "tsumugi"), map);
 
         return;
+
     }catch(e){
         throw new Error(`gui.js => execute() \n ${e}`);
     }

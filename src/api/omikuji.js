@@ -13,8 +13,8 @@
 *****************/
 
 const express = require('express');
-const omikuji = require('../../features/omikuji');
-const utils   = require('../../core/utils');
+const omikuji = require('../features/omikuji');
+const utils   = require('../core/utils');
 
 module.exports = function (client, map) {
     const router = express.Router();
@@ -23,7 +23,7 @@ module.exports = function (client, map) {
         const { userId } = req.body;
         if (!userId) return res.status(400).json({ error: "Missing userId" });
         try {
-            const db = require('../../core/db');
+            const db = require('../core/db');
             const user_info = await db.getUserInfo(userId);
             const cached = user_info.omikuji_result;
 

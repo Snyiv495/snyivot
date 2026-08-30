@@ -1,7 +1,7 @@
 /*****************
     file.js
     スニャイヴ
-    2026/05/04
+    2026/08/30
 *****************/
 
 module.exports = {
@@ -14,7 +14,7 @@ module.exports = {
 const fs = require('fs');
 const path = require('path');
 
-// JSON ファイルを取得
+// JSONファイルを取得
 async function getJson(file_path){
     try{
         // 拡張子の確認
@@ -25,12 +25,13 @@ async function getJson(file_path){
         const parse_json = JSON.parse(json_file);
 
         return parse_json;
+
     }catch(e){
         throw new Error(`file.js => getJson() \n ${e}`);
     }
 }
 
-// JSON ファイルの統合
+// JSONファイルの統合
 async function mergeJsons(directory_path){
     try{
         const file_pathes = [];
@@ -51,12 +52,13 @@ async function mergeJsons(directory_path){
         const merge_json = (await Promise.all(file_pathes.map(path => getJson(path)))).flat();
         
         return merge_json;
+
     }catch(e){
         throw new Error(`file.js => mergeJsons() \n ${e}`);
     }
 }
 
-// Markdown ファイルを取得
+// Markdownファイルを取得
 async function getMarkdown(file_path){
     try{
         // 拡張子の確認
@@ -66,6 +68,7 @@ async function getMarkdown(file_path){
         const markdown_file = await fs.promises.readFile(file_path, "utf-8");
 
         return markdown_file;
+
     }catch(e){
         throw new Error(`file.js => getMarkdown() \n ${e}`);
     }
@@ -91,6 +94,7 @@ async function cacheImages(directory_path, map){
         await Promise.all(promises);
 
         return;
+
     }catch(e){
         throw new Error(`gui.js => cacheImages() \n ${e}`);
     }
