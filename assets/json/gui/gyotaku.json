@@ -2,6 +2,7 @@
     {
         "id" : "String",
         "content" : "String || null",
+        "components" : "display || hide",
         "embeds" : [
             {
                 "title" : "String || null",
@@ -81,9 +82,10 @@
     {
         "id" : "gyotaku",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【魚拓】",
+                "title" : "【 魚拓 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -109,26 +111,20 @@
                 "options" : [
                     {
                         "label" : "引用魚拓",
-                        "value" : "gyotaku_quote_modal",
+                        "value" : "gyotaku_modal_quote",
                         "description" : "メッセージを引用して魚拓を作成します",
-                        "emoji" : "🐋"
-                    },
-                    {
-                        "label" : "自作魚拓",
-                        "value" : "gyotaku_self_modal",
-                        "description" : "自身の魚拓を作成します",
-                        "emoji" : "🐳"
+                        "emoji" : "☯️"
                     }
                 ]
             }
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "disabled",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
             },
             {
                 "label" : "ホーム",
@@ -138,11 +134,18 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -150,8 +153,39 @@
 
 
     {
+        "id" : "gyotaku_roading",
+        "content" : null,
+        "components" : "hide",
+        "embeds" : [
+            {
+                "title" : "【 ローディング画面 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/think.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀魚拓を作っているよ！\n⠀⠀⠀もう少し待ってね",                
+                "fields" : [],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "000000"
+            }
+        ],
+        "files" : [],
+        "menus" : [],
+        "buttons" : [],
+        "modals" : []
+    },
+
+    
+    {
         "id" : "gyotaku_quote",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
                 "title" : null,
@@ -165,8 +199,8 @@
                 "fields" : [],
                 "image" : "attachment://{{__GYOTAKU_NAME__}}",
                 "footer" : {
-                    "text" : "created by {{__MAKE_USER_NAME__}}",
-                    "url" : "{{__MAKE_USER_ICON__}}"
+                    "text" : "created by {{__CREATOR_NAME__}}",
+                    "url" : "{{__CREATOR_ICON__}}"
                 },
                 "color" : "000000"
             }
@@ -183,38 +217,12 @@
         "modals" : []
     },
     {
-        "id" : "gyotaku_quote_roading",
+        "id" : "gyotaku_error_quote",
         "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ローディング画面】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀魚拓を作っているよ！\n⠀⠀⠀ちょっと待ってね",                
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "000000"
-            }
-        ],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "gyotaku_quote_error",
-        "content" : null,
+        "components" : "{{__COMPONENTS__}}",
         "embeds" : [
              {
-                "title" : "【引用魚拓エラー】",
+                "title" : "【 引用魚拓エラー 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -225,7 +233,7 @@
                 "fields" : [
                     {
                         "name" : "✅ メッセージIDについて",
-                        "value" : "- メッセージIDが正しくない\n- メッセージが削除されている\n- メッセージが引用できないチャンネルにある"
+                        "value" : "- メッセージIDが正しくない\n- メッセージが削除されている\n- botの見れないチャンネルのメッセージである"
                     }
                 ],
                 "image" : null,
@@ -239,32 +247,26 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "gyotaku",
+                "id" : "gyotaku_error_quote",
                 "placeholder" : "👉 魚拓メニュー",
                 "disabled" : false,
                 "options" : [
                     {
                         "label" : "引用魚拓",
-                        "value" : "gyotaku_quote_modal",
+                        "value" : "gyotaku_modal_quote",
                         "description" : "メッセージを引用して魚拓を作成します",
                         "emoji" : "🐋"
-                    },
-                    {
-                        "label" : "自作魚拓",
-                        "value" : "gyotaku_self_modal",
-                        "description" : "自身の魚拓を作成します",
-                        "emoji" : "🐳"
                     }
                 ]
             }
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "disabled",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
             },
             {
                 "label" : "ホーム",
@@ -274,25 +276,33 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
+                "label" : "戻る",
+                "id" : "gyotaku",
+                "emoji" : "↩️",
+                "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
     },
     {
-        "id" : "gyotaku_quote_modal",
+        "id" : "gyotaku_modal_quote",
         "content" : null,
+        "components" : "hide",
         "embeds" : [],
         "files" : [],
         "menus" : [],
         "buttons" : [],
         "modals" : [
             {
-                "title" : "【入力フォーム＠引用魚拓】",
+                "title" : "【 入力フォーム＠引用魚拓 】",
                 "id" : "gyotaku_quote",
                 "inputs" : [
                     {
@@ -302,171 +312,6 @@
                         "style" : "Short",
                         "max" : 20,
                         "min" : 18,
-                        "required" : true
-                    },
-                    {
-                        "label" : "色",
-                        "id" : "color",
-                        "placeholder" : "⬛",
-                        "style" : "Short",
-                        "max" : 2,
-                        "min" : 1,
-                        "required" : false
-                    }
-                ]
-            }
-        ]
-    },
-
-
-    {
-        "id" : "gyotaku_self",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : null,
-                "url" : null,
-                "thumbnail" : {
-                    "name" : null,
-                    "path" : null,
-                    "base64" : null
-                },
-                "description" : null,                
-                "fields" : [],
-                "image" : "attachment://{{__GYOTAKU_NAME__}}",
-                "footer" : {
-                    "text" : "created by {{__MAKE_USER_NAME__}}",
-                    "url" : "{{__MAKE_USER_ICON__}}"
-                },
-                "color" : "000000"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__GYOTAKU_NAME__}}",
-                "path" : null,
-                "base64" : "{{__GYOTAKU_BASE64__}}"
-            }
-        ],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "gyotaku_self_roading",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ローディング画面】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀魚拓を作っているよ！\n⠀⠀⠀ちょっと待ってね",
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "000000"
-            }
-        ],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "gyotaku_self_error",
-        "content" : null,
-        "embeds" : [
-             {
-                "title" : "【自作魚拓エラー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀魚拓が作成できなかったよ...",                
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "FF0000"
-            }
-        ],
-        "files" : [],
-        "menus" : [
-            {
-                "id" : "gyotaku",
-                "placeholder" : "👉 魚拓メニュー",
-                "disabled" : false,
-                "options" : [
-                    {
-                        "label" : "引用魚拓",
-                        "value" : "gyotaku_quote_modal",
-                        "description" : "メッセージを引用して魚拓を作成します",
-                        "emoji" : "🐋"
-                    },
-                    {
-                        "label" : "自作魚拓",
-                        "value" : "gyotaku_self_modal",
-                        "description" : "自身の魚拓を作成します",
-                        "emoji" : "🐳"
-                    }
-                ]
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "disabled",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "gyotaku_self_modal",
-        "content" : null,
-        "embeds" : [],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : [
-            {
-                "title" : "【入力フォーム＠自作魚拓】",
-                "id" : "gyotaku_self",
-                "inputs" : [
-                    {
-                        "label" : "文章",
-                        "id" : "sentence",
-                        "placeholder" : "魚拓にしたい文章を入力してね",
-                        "style" : "Short",
-                        "max" : 60,
-                        "min" : 1,
                         "required" : true
                     },
                     {

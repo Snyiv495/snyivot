@@ -1,60 +1,43 @@
 /*****************
-    speakers.js
-    スピーカーデータと共有ロジック
+    public/js/speakers.js
+    VOICEVOXスピーカーの一覧と、選択UIの共通処理
 *****************/
 
 window.SpeakerStore = {
     list: [],
 
+    // 失敗時はErrorを投げる
     async load() {
-        try {
-            const res = await fetch('/api/speakers');
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            this.list = await res.json();
-            ['speaker-select', 'guild-speaker-select'].forEach(id => {
-                const sel = document.getElementById(id);
-                if (!sel) return;
-                sel.innerHTML = '';
-                this.list.forEach(s => {
-                    const o = document.createElement('option');
-                    o.value = s.speaker_uuid;
-                    o.textContent = s.name;
-                    sel.appendChild(o);
-                });
-            });
-        } catch (e) {
-            ['speaker-select', 'guild-speaker-select'].forEach(id => {
-                const sel = document.getElementById(id);
-                if (sel) sel.innerHTML = '<option>読み込み失敗</option>';
-            });
-        }
+        this.list = await Api.get('/api/speakers');
     },
 
-    renderChips(containerId, speakerUuid, currentStyleId, onSelect) {
-        const speaker = this.list.find(s => s.speaker_uuid === speakerUuid);
-        const chips = document.getElementById(containerId);
-        if (!chips) return null;
-        chips.innerHTML = '';
-        if (!speaker?.styles) return null;
+    find(speakerUuid) {
+        return this.list.find(s => s.speaker_uuid === speakerUuid) ?? null;
+    },
 
-        let di = 0;
-        if (currentStyleId != null) {
-            const f = speaker.styles.findIndex(s => s.id === currentStyleId);
-            if (f >= 0) di = f;
-        }
-        const defaultId = speaker.styles[di]?.id ?? null;
+    // <select> に全スピーカーを並べる
+    fillSelect(select) {
+        select.replaceChildren(...this.list.map(s => new Option(s.name, s.speaker_uuid)));
+    },
 
-        speaker.styles.forEach((st, i) => {
-            const c = document.createElement('div');
-            c.className = 'style-chip' + (i === di ? ' active' : '');
-            c.textContent = st.name;
-            c.addEventListener('click', () => {
-                chips.querySelectorAll('.style-chip').forEach(x => x.classList.remove('active'));
-                c.classList.add('active');
-                onSelect(st.id);
+    // スタイル選択のチップを描画し、選択状態になったスタイルIDを返す
+    // currentStyleId がそのスピーカーに無ければ先頭のスタイルが選ばれる
+    renderChips(container, speakerUuid, currentStyleId, onSelect) {
+        const styles = this.find(speakerUuid)?.styles ?? [];
+        const selected = styles.find(s => s.id === currentStyleId) ?? styles[0];
+
+        container.replaceChildren(...styles.map(style => {
+            const chip = document.createElement('div');
+            chip.className = 'style-chip' + (style === selected ? ' active' : '');
+            chip.textContent = style.name;
+            chip.addEventListener('click', () => {
+                [...container.children].forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                onSelect(style.id);
             });
-            chips.appendChild(c);
-        });
-        return defaultId;
+            return chip;
+        }));
+
+        return selected?.id ?? null;
     },
 };

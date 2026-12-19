@@ -1,11 +1,12 @@
 /*****************
     activity.js
     スニャイヴ
-    2026/08/16
+    2026/08/30
 *****************/
 
 module.exports = {
     exe : execute,
+    autoComplete : autoComplete
 }
 
 const gui = require("../core/gui");
@@ -30,9 +31,6 @@ async function execute(trigger, map){
     }catch(e){
         throw new Error(`gyotaku.js => execute() \n ${e}`);
     }
-
-    throw new Error(`gyotaku.js => execute() \n not define system id : ${utils.getSystemId(trigger)}`);
-
 }
 
 // コマンド補助

@@ -11,7 +11,7 @@ const AUTH_GATES = {
     'read-dict-del': ['dict-del-auth-gate', 'dict-del-content'],
     'read-user':     ['user-auth-gate',     'user-content'],
     'read-guild':    ['guild-auth-gate',     'guild-content'],
-    'omikuji':       ['omikuji-auth-gate',  'omikuji-top-content'],
+    'fortune-omikuji': ['omikuji-auth-gate', 'omikuji-top-content'],
 };
 
 // 各画面がどのセクション（上部タブ）に属するかのマップ
@@ -23,15 +23,16 @@ const SCREEN_SECTION = {
     'read-dict-del':     'read',
     'read-user':         'read',
     'read-guild':        'read',
-    'omikuji':           'omikuji',
-    'omikuji-drawing':   'omikuji',
-    'omikuji-result':    'omikuji',
+    'fortune-omikuji':          'fortune',
+    'fortune-omikuji-drawing':  'fortune',
+    'fortune-omikuji-result':   'fortune',
     'faq':               'faq',
     'faq-detail':        'faq',
     'faq-answer':        'faq',
 };
 
 function navigate(screen) {
+    window.App.screen = screen;
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const target = document.getElementById('screen-' + screen);
     if (!target) return;
@@ -42,13 +43,11 @@ function navigate(screen) {
         const authed = !!window.App?.userId;
         document.getElementById(gId).style.display = authed ? 'none' : 'flex';
         document.getElementById(cId).style.display = authed ? 'block' : 'none';
+        if (window.App.authFailed) showAuthFailedGates();   // 認証失敗後に開いた画面も失敗表示にする
     }
 
-    if (screen === 'read-user'  && window.App?.userId) window.ReadFeature.loadUserSetting();
-    if (screen === 'read-guild' && window.App?.userId) window.ReadFeature.loadGuildSetting();
-    if (screen === 'read-menu'  && window.ReadFeature) window.ReadFeature.loadStatus();
-    if ((screen === 'read-start' || screen === 'read-end') && window.App?.userId && window.ReadFeature) window.ReadFeature.loadActionChannels();
-    if (screen === 'read-dict-del' && window.App?.userId && window.ReadFeature) window.ReadFeature.loadDictList();
+    // 読み上げ画面のデータ読み込み
+    window.ReadFeature?.onEnter(screen);
 
     // 上部タブ／左サイドバーの表示を現在の画面に同期させる
     const section = SCREEN_SECTION[screen] || 'read';
@@ -79,6 +78,7 @@ function revealAuthGates() {
 // 認証待ちのまま失敗した場合、スピナーを「失敗しました」表示に切り替える。
 // sdk.js側から呼ばれる（window.authReady の reject 時）。
 function showAuthFailedGates() {
+    window.App.authFailed = true;
     Object.values(AUTH_GATES).forEach(([gId]) => {
         const gate = document.getElementById(gId);
         if (!gate || gate.style.display === 'none') return;

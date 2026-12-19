@@ -1,514 +1,446 @@
 /*****************
     public/js/features/read.js
-    読み上げ関連機能（フロントエンド）
+    読み上げ機能 (Activity画面)
 
-    ※ web/routes/read.js（バックエンドAPI）とファイル名が同じなので注意。
-       アップロード・共有時は必ずこのパス（features/read.js）で区別すること。
+    ※ src/api/read.js (バックエンド) と同名のファイルがあるので注意
+       共有・アップロード時は必ずこのパス (public/js/features/read.js) で区別すること
 *****************/
 
-window.ReadFeature = {
-
-    user:  { selectedSpeakerUuid: null, selectedStyleId: null },
-    guild: { selectedSpeakerUuid: null, selectedStyleId: null },
-
-    _previewStyleId:      null,
-    _guildPreviewStyleId: null,
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const SLIDER_SCALE = 100;       // スライダーは整数で動かし、100で割った値を設定値とする
+    const SAMPLE_LABEL = '▶ サンプルを再生';
 
     // ================================================================
-    // 読み上げ開始・終了
+    // 共通部品
     // ================================================================
 
-    async start(channelId) {
-        const { userId, guildId } = window.App ?? {};
-        const targetChannelId = channelId ?? window.App?.channelId;
-        if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
-        if (!targetChannelId) { showToast('チャンネルを選択してください', 'error'); return; }
-        try {
-            const res  = await fetch('/api/read-start', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId, channelId: targetChannelId }),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
-            showToast(`#${data.textChannelName} の読み上げを開始しました`);
-        } catch (e) { showToast(e.message, 'error'); }
-    },
+    function el(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text != null) element.textContent = text;
+        return element;
+    }
 
-    async end(channelId) {
-        const { userId, guildId } = window.App ?? {};
-        if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
-        try {
-            const res  = await fetch('/api/read-end', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId, channelId }),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
-            showToast('読み上げを終了しました');
-        } catch (e) { showToast(e.message, 'error'); }
-    },
+    function guildParams() {
+        if (!window.App.guildId) throw new Error('ギルド内のアクティビティでのみ利用できます');
+        return { guildId: window.App.guildId };
+    }
 
-    // ================================================================
-    // 辞書
-    // ================================================================
-
-    async dictAdd() {
-        const { userId, guildId } = window.App ?? {};
-        if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
-        const surface = document.getElementById('dict-surface-input').value.trim();
-        const kana    = document.getElementById('dict-kana-input').value.trim();
-        if (!surface || !kana) { showToast('語句と読みを入力してください', 'error'); return; }
-        await withBtn('dict-add-btn', '追加中...', async () => {
-            const res  = await fetch('/api/dict-add', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId, surface, kana }),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
-            showToast(`「${data.surface}」を辞書に追加しました`);
-            document.getElementById('dict-surface-input').value = '';
-            document.getElementById('dict-kana-input').value    = '';
-        }).catch(e => showToast('失敗: ' + e.message, 'error'));
-    },
-
-    async dictDel() {
-        const { userId, guildId } = window.App ?? {};
-        if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
-        const surface = document.getElementById('dict-del-surface-input').value.trim();
-        if (!surface) { showToast('語句を入力してください', 'error'); return; }
-        await withBtn('dict-del-btn', '削除中...', async () => {
-            const res  = await fetch('/api/dict-del', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId, surface }),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
-            showToast(`「${data.surface}」を削除しました`);
-            document.getElementById('dict-del-surface-input').value = '';
-        }).catch(e => showToast('失敗: ' + e.message, 'error'));
-    },
-
-    // ================================================================
-    // ユーザー設定
-    // ================================================================
-
-    async loadUserSetting() {
-        const { userId } = window.App ?? {};
-        if (!userId) return;
-        try {
-            const s = await fetch('/api/user-setting?userId=' + userId).then(r => r.json());
-            if (s.vv_uuid) {
-                const sel = document.getElementById('speaker-select');
-                if ([...sel.options].find(o => o.value === s.vv_uuid)) {
-                    sel.value = s.vv_uuid;
-                    this.user.selectedSpeakerUuid = s.vv_uuid;
-                    this.renderUserStyles(s.vv_id);
-                }
-            }
-            setSliderVal('pitch-slider',      'pitch-val',      s.vv_pitch      ?? 0, 100);
-            setSliderVal('intonation-slider', 'intonation-val', s.vv_intonation ?? 1, 100);
-            if (s.username) document.getElementById('username-input').value = s.username;
-        } catch {}
-    },
-
-    renderUserStyles(currentStyleId) {
-        this.user.selectedStyleId = window.SpeakerStore.renderChips(
-            'style-chips', this.user.selectedSpeakerUuid, currentStyleId,
-            id => {
-                this.user.selectedStyleId = id;
-                this.updateSpeakerPreview(this.user.selectedSpeakerUuid, id);
-            }
-        ) ?? this.user.selectedStyleId;
-        this.updateSpeakerPreview(this.user.selectedSpeakerUuid, this.user.selectedStyleId);
-    },
-
-    async updateSpeakerPreview(speakerUuid, styleId) {
-        if (!speakerUuid || styleId == null) return;
-        this._previewStyleId = styleId;
-        const section = document.getElementById('speaker-preview-section');
-        const img     = document.getElementById('speaker-preview-img');
-        const nameEl  = document.getElementById('speaker-preview-name');
-        if (!section) return;
-        try {
-            const res  = await fetch(`/api/style-info?speakerUuid=${encodeURIComponent(speakerUuid)}&styleId=${encodeURIComponent(styleId)}`);
-            if (!res.ok) throw new Error('style-info failed');
-            const data = await res.json();
-            if (data.icon) {
-                img.src = 'data:image/png;base64,' + data.icon;
-                img.style.display = 'block';
-                img.onerror = () => { img.style.display = 'none'; };
-            } else {
-                img.style.display = 'none';
-            }
-            if (nameEl) nameEl.textContent = data.name ?? '';
-            section.style.display = 'block';
-        } catch (e) {
-            section.style.display = 'none';
-        }
-    },
-
-    playVoiceSample() {
-        if (this._previewStyleId == null) return;
-        const uuid = this.user.selectedSpeakerUuid ?? '';
-        this._playAudioUrl(
-            '/api/voice-sample?speakerUuid=' + encodeURIComponent(uuid) + '&styleId=' + encodeURIComponent(this._previewStyleId),
-            'speaker-preview-play-btn'
-        );
-    },
-
-    async saveUserSpeaker() {
-        const { userId } = window.App ?? {};
-        if (!userId) { showToast('認証が完了していません', 'error'); return; }
-        await withBtn('save-speaker-btn', '保存中...', async () => {
-            const res = await fetch('/api/save-setting', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, speakerUuid: this.user.selectedSpeakerUuid, styleId: this.user.selectedStyleId }),
-            });
-            if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error);
-            showToast('スピーカー設定を保存しました');
-        }).catch(e => showToast('保存失敗: ' + e.message, 'error'));
-    },
-
-    async saveUserParam() {
-        const { userId } = window.App ?? {};
-        if (!userId) { showToast('認証が完了していません', 'error'); return; }
-        await withBtn('save-param-btn', '保存中...', async () => {
-            const pitch      = parseFloat(document.getElementById('pitch-slider').value) / 100;
-            const intonation = parseFloat(document.getElementById('intonation-slider').value) / 100;
-            const username   = document.getElementById('username-input').value.trim();
-            const res = await fetch('/api/save-param', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, pitch, intonation, username: username || undefined }),
-            });
-            if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error);
-            showToast('パラメーター設定を保存しました');
-        }).catch(e => showToast('保存失敗: ' + e.message, 'error'));
-    },
-
-    // ================================================================
-    // サーバー設定
-    // ================================================================
-
-    async loadGuildSetting() {
-        const { guildId } = window.App ?? {};
-        if (!guildId) return;
-        try {
-            const g = await fetch('/api/guild-setting?guildId=' + guildId).then(r => r.json());
-            if (g.vv_uuid) {
-                const sel = document.getElementById('guild-speaker-select');
-                if ([...sel.options].find(o => o.value === g.vv_uuid)) {
-                    sel.value = g.vv_uuid;
-                    this.guild.selectedSpeakerUuid = g.vv_uuid;
-                    this.renderGuildStyles(g.vv_id);
-                }
-            }
-            setSliderVal('guild-speed-slider',      'guild-speed-val',      g.vv_speed      ?? 1, 100);
-            setSliderVal('guild-pitch-slider',      'guild-pitch-val',      g.vv_pitch      ?? 0, 100);
-            setSliderVal('guild-intonation-slider', 'guild-intonation-val', g.vv_intonation ?? 1, 100);
-            setSliderVal('guild-volume-slider',     'guild-volume-val',     g.vv_volume     ?? 1, 100);
-            document.getElementById('guild-override-toggle').checked = !!g.read_override;
-        } catch {}
-    },
-
-    renderGuildStyles(currentStyleId) {
-        this.guild.selectedStyleId = window.SpeakerStore.renderChips(
-            'guild-style-chips', this.guild.selectedSpeakerUuid, currentStyleId,
-            id => {
-                this.guild.selectedStyleId = id;
-                this.updateGuildSpeakerPreview(this.guild.selectedSpeakerUuid, id);
-            }
-        ) ?? this.guild.selectedStyleId;
-        this.updateGuildSpeakerPreview(this.guild.selectedSpeakerUuid, this.guild.selectedStyleId);
-    },
-
-    async updateGuildSpeakerPreview(speakerUuid, styleId) {
-        if (!speakerUuid || styleId == null) return;
-        this._guildPreviewStyleId = styleId;
-        const section = document.getElementById('guild-speaker-preview-section');
-        const img     = document.getElementById('guild-speaker-preview-img');
-        const nameEl  = document.getElementById('guild-speaker-preview-name');
-        if (!section) return;
-        try {
-            const res  = await fetch(`/api/style-info?speakerUuid=${encodeURIComponent(speakerUuid)}&styleId=${encodeURIComponent(styleId)}`);
-            if (!res.ok) throw new Error('style-info failed');
-            const data = await res.json();
-            if (data.icon) {
-                img.src = 'data:image/png;base64,' + data.icon;
-                img.style.display = 'block';
-                img.onerror = () => { img.style.display = 'none'; };
-            } else {
-                img.style.display = 'none';
-            }
-            if (nameEl) nameEl.textContent = data.name ?? '';
-            section.style.display = 'block';
-        } catch (e) {
-            section.style.display = 'none';
-        }
-    },
-
-    playGuildVoiceSample() {
-        if (this._guildPreviewStyleId == null) return;
-        const uuid = this.guild.selectedSpeakerUuid ?? '';
-        this._playAudioUrl(
-            '/api/voice-sample?speakerUuid=' + encodeURIComponent(uuid) + '&styleId=' + encodeURIComponent(this._guildPreviewStyleId),
-            'guild-speaker-preview-play-btn'
-        );
-    },
-
-    async saveGuildSpeaker() {
-        const { userId, guildId } = window.App ?? {};
-        if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
-        await withBtn('save-guild-speaker-btn', '保存中...', async () => {
-            const res = await fetch('/api/save-guild-setting', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId, speakerUuid: this.guild.selectedSpeakerUuid, styleId: this.guild.selectedStyleId }),
-            });
-            if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error);
-            showToast('サーバースピーカーを保存しました');
-        }).catch(e => showToast('保存失敗: ' + e.message, 'error'));
-    },
-
-    async saveGuildParam() {
-        const { userId, guildId } = window.App ?? {};
-        if (!userId || !guildId) { showToast('認証が完了していません', 'error'); return; }
-        await withBtn('save-guild-param-btn', '保存中...', async () => {
-            const speed    = parseFloat(document.getElementById('guild-speed-slider').value) / 100;
-            const pitch    = parseFloat(document.getElementById('guild-pitch-slider').value) / 100;
-            const inton    = parseFloat(document.getElementById('guild-intonation-slider').value) / 100;
-            const volume   = parseFloat(document.getElementById('guild-volume-slider').value) / 100;
-            const override = document.getElementById('guild-override-toggle').checked;
-            const res = await fetch('/api/save-guild-setting', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, guildId, speed, pitch, intonation: inton, volume, override }),
-            });
-            if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error);
-            showToast('サーバーパラメーターを保存しました');
-        }).catch(e => showToast('保存失敗: ' + e.message, 'error'));
-    },
-
-    // ================================================================
-    // 読み上げ状態（状態ページ・上部タブ横のランプ・サイドバーのランプ）
-    // ================================================================
+    // 辞書やギルド設定の通知先として、Activityを起動したチャンネルを渡す
+    function noticeParams() {
+        return { noticeChannelId: window.App.channelId };
+    }
 
     // テキストチャンネルは「#」、テキストチャット機能のあるボイスチャンネルは「🔊」を付けて表示する
-    channelLabel(ch) {
-        return (ch.type === 'voice' ? '🔊 ' : '#') + ch.name;
-    },
+    function channelLabel(channel) {
+        return (channel.type === 'voice' ? '🔊 ' : '#') + channel.name;
+    }
 
-    setStatusLamp(on) {
-        document.getElementById('read-tab-lamp')?.classList.toggle('on', !!on);
-    },
+    function emptyRow(text) {
+        return el('div', 'channel-row-empty', text);
+    }
 
-    async loadStatus() {
-        const badge = document.getElementById('read-status-badge');
-        if (!badge) return; // read-menu画面がまだDOMに無い場合は何もしない
-        const vcRow     = document.getElementById('read-status-vc-row');
-        const chSection = document.getElementById('read-status-channels-section');
-        const chList    = document.getElementById('read-status-channel-list');
-
-        if (!window.App?.userId || !window.App?.guildId) {
-            badge.textContent = '未認証';
-            badge.className = 'read-status-badge off';
-            vcRow.style.display = 'none';
-            chSection.style.display = 'none';
-            this.setStatusLamp(false);
-            return;
+    // チャンネル名の行。onEnd を渡すと終了ボタンが付く
+    function channelRow(channel, onEnd) {
+        const row = el('div', 'channel-row');
+        row.append(el('span', 'channel-name', channelLabel(channel)));
+        if (onEnd) {
+            const button = el('button', 'btn btn-danger', '終了');
+            button.addEventListener('click', () => { button.disabled = true; onEnd(); });
+            row.append(button);
         }
+        return row;
+    }
 
-        badge.textContent = '確認中…';
-        badge.className = 'read-status-badge off';
-        try {
-            const q = new URLSearchParams({ userId: window.App.userId, guildId: window.App.guildId });
-            const res = await fetch('/api/read-status?' + q.toString());
-            const data = await res.json().catch(() => null);
-            if (!res.ok) throw new Error((data && data.error) || ('status ' + res.status));
+    // 空欄ならundefined、整数ならその値、それ以外はエラー
+    function readOptionalInt(inputId) {
+        const text = $(inputId).value.trim();
+        if (text === '') return undefined;
+        if (!/^\d+$/.test(text)) throw new Error('アクセント位置と優先度は0以上の整数で入力してください');
+        return parseInt(text, 10);
+    }
 
-            this.setStatusLamp(!!data.active);
+    // サンプル音声 (同時に再生するのは1つだけ)
+    const sample = { audio: new Audio(), button: null, id: 0 };
 
-            if (data.active) {
-                badge.textContent = '読み上げ中';
-                badge.className = 'read-status-badge on';
-                document.getElementById('read-status-vc').textContent = data.voiceChannelName ?? '―';
-                vcRow.style.display = 'flex';
-
-                chList.innerHTML = '';
-                (data.textChannels ?? []).forEach(ch => {
-                    const row = document.createElement('div');
-                    row.className = 'channel-row';
-                    const name = document.createElement('span');
-                    name.className = 'channel-name';
-                    name.textContent = this.channelLabel(ch);
-                    row.appendChild(name);
-                    chList.appendChild(row);
-                });
-                chSection.style.display = (data.textChannels ?? []).length > 0 ? 'block' : 'none';
-            } else {
-                badge.textContent = '停止中';
-                badge.className = 'read-status-badge off';
-                vcRow.style.display = 'none';
-                chSection.style.display = 'none';
-            }
-        } catch (e) {
-            console.error('[ReadFeature.loadStatus] /api/read-status failed:', e);
-            badge.textContent = `取得に失敗しました（${e.message}）`;
-            badge.className = 'read-status-badge off';
-            vcRow.style.display = 'none';
-            chSection.style.display = 'none';
-            this.setStatusLamp(false);
+    function stopSample() {
+        sample.audio.pause();
+        if (sample.button) {
+            sample.button.disabled = false;
+            sample.button.textContent = SAMPLE_LABEL;
+            sample.button = null;
         }
-    },
+    }
+
+    function playSample(url, button) {
+        stopSample();
+        const id = ++sample.id;
+        sample.button = button;
+        button.disabled = true;
+        button.textContent = '再生中...';
+        sample.audio.src = url;
+        // 別のサンプルに切り替えたときに、前のplay()の失敗が新しい再生を止めないよう、IDで見分ける
+        sample.audio.play().catch(() => { if (id === sample.id) stopSample(); });
+    }
+
+    sample.audio.addEventListener('ended', stopSample);
+    sample.audio.addEventListener('error', () => {
+        stopSample();
+        showToast('サンプルを再生できませんでした', 'error');
+    });
 
     // ================================================================
-    // 読み上げ操作（開始・終了：チャンネル選択）
+    // 設定パネル (ユーザー設定とギルド設定で共通)
     // ================================================================
 
-    async loadActionChannels() {
-        const startSelect = document.getElementById('read-start-channel-select');
-        const endList      = document.getElementById('read-end-channel-list');
-        if (!startSelect || !endList) return;
-        if (!window.App?.userId || !window.App?.guildId) return;
+    // prefix : 画面内の要素IDの接頭辞 (ユーザー設定は無し、ギルド設定は 'guild-')
+    // params : スライダーで調整する数値 (VOICEVOXのプロパティ名と揃える)
+    // texts / toggles : { APIの項目名 : 要素ID }
+    // notice : 保存したときにチャンネルへ通知するか
+    function createPanel({ scope, prefix, params, texts = {}, toggles = {}, notice = false, onLoad }) {
+        const id = (name) => $(prefix + name);
+        const slider = (param) => id(`${param}-slider`);
 
-        // 先に現在の状態（自分がいるVCのID・読み上げ中のチャンネル）を取得しておく
-        endList.innerHTML = '<div class="channel-row-empty">読み込み中…</div>';
-        let statusData = null;
-        try {
-            const q2 = new URLSearchParams({ userId: window.App.userId, guildId: window.App.guildId });
-            const res2 = await fetch('/api/read-status?' + q2.toString());
-            const data = await res2.json().catch(() => null);
-            if (!res2.ok) throw new Error((data && data.error) || ('status ' + res2.status));
-            statusData = data;
+        return {
+            speakerUuid: null,
+            styleId: null,
 
-            endList.innerHTML = '';
-            const channels = data.active ? (data.textChannels ?? []) : [];
-            if (channels.length > 0) {
-                channels.forEach(ch => {
-                    const row = document.createElement('div');
-                    row.className = 'channel-row';
-                    const name = document.createElement('span');
-                    name.className = 'channel-name';
-                    name.textContent = this.channelLabel(ch);
-                    const btn = document.createElement('button');
-                    btn.className = 'btn btn-danger';
-                    btn.textContent = '終了';
-                    btn.addEventListener('click', async () => {
-                        await this.end(ch.id);
-                        this.loadStatus();
-                        this.loadActionChannels();
-                    });
-                    row.appendChild(name);
-                    row.appendChild(btn);
-                    endList.appendChild(row);
+            init() {
+                if (SpeakerStore.list.length > 0) SpeakerStore.fillSelect(id('speaker-select'));
+
+                id('speaker-select').addEventListener('change', (e) => {
+                    this.speakerUuid = e.target.value;
+                    this.renderStyles(null);
                 });
-            } else {
-                endList.innerHTML = '<div class="channel-row-empty">現在読み上げ中のチャンネルはありません</div>';
-            }
-        } catch (e) {
-            console.error('[ReadFeature.loadActionChannels] /api/read-status failed:', e);
-            endList.innerHTML = `<div class="channel-row-empty">取得に失敗しました（${e.message}）</div>`;
-        }
-
-        // 開始候補：ギルドのテキスト/ボイスチャンネル一覧。
-        // 自分が今参加しているVCが候補に含まれていれば、それを初期選択にする。
-        startSelect.innerHTML = '<option value="">読み込み中…</option>';
-        try {
-            const q = new URLSearchParams({ guildId: window.App.guildId });
-            const res = await fetch('/api/text-channels?' + q.toString());
-            const channels = await res.json().catch(() => null);
-            if (!res.ok) throw new Error((channels && channels.error) || ('status ' + res.status));
-            startSelect.innerHTML = '';
-            if (Array.isArray(channels) && channels.length > 0) {
-                channels.forEach(ch => {
-                    const opt = document.createElement('option');
-                    opt.value = ch.id;
-                    opt.textContent = this.channelLabel(ch);
-                    startSelect.appendChild(opt);
+                id('speaker-preview-img').addEventListener('error', (e) => { e.target.style.display = 'none'; });
+                id('speaker-preview-play-btn').addEventListener('click', (e) => {
+                    const query = new URLSearchParams({ speakerUuid: this.speakerUuid, styleId: this.styleId });
+                    playSample(`/api/voice-sample?${query}`, e.currentTarget);
                 });
-                const myVcId = statusData?.voiceChannelId;
-                if (myVcId && [...startSelect.options].some(o => o.value === myVcId)) {
-                    startSelect.value = myVcId;
+                params.forEach(param => {
+                    slider(param).addEventListener('input', () => this.showSliderValue(param));
+                });
+                $(`save-${scope}-btn`).addEventListener('click', () => this.saveWithFeedback());
+            },
+
+            // VOICEVOXのプロパティに合わせてスライダーの範囲を設定する
+            applyRange(vv_property) {
+                params.forEach(param => {
+                    slider(param).min = Math.round(vv_property[`${param}_min`] * SLIDER_SCALE);
+                    slider(param).max = Math.round(vv_property[`${param}_max`] * SLIDER_SCALE);
+                });
+            },
+
+            showSliderValue(param) {
+                id(`${param}-val`).textContent = (slider(param).value / SLIDER_SCALE).toFixed(2);
+            },
+
+            renderStyles(currentStyleId) {
+                this.styleId = SpeakerStore.renderChips(id('style-chips'), this.speakerUuid, currentStyleId, (styleId) => {
+                    this.styleId = styleId;
+                    this.updatePreview();
+                });
+                this.updatePreview();
+            },
+
+            async updatePreview() {
+                const { speakerUuid, styleId } = this;
+                const section = id('speaker-preview-section');
+                if (!speakerUuid || styleId == null) {
+                    section.style.display = 'none';
+                    return;
                 }
-            } else {
-                startSelect.innerHTML = '<option value="">チャンネルが見つかりません</option>';
-            }
-        } catch (e) {
-            console.error('[ReadFeature.loadActionChannels] /api/text-channels failed:', e);
-            startSelect.innerHTML = `<option value="">取得に失敗しました（${e.message}）</option>`;
-        }
-    },
+                try {
+                    const info = await Api.get('/api/style-info', { speakerUuid, styleId });
+                    if (speakerUuid !== this.speakerUuid || styleId !== this.styleId) return;   // 待っている間に選び直された
 
-    // ================================================================
-    // 辞書一覧（辞書削除ページ）
-    // ================================================================
+                    const img = id('speaker-preview-img');
+                    if (info.icon) img.src = `data:image/png;base64,${info.icon}`;
+                    img.style.display = info.icon ? 'block' : 'none';
+                    id('speaker-preview-name').textContent = info.name;
+                    section.style.display = 'block';
+                } catch {
+                    section.style.display = 'none';
+                }
+            },
 
-    async loadDictList() {
-        const list = document.getElementById('dict-word-list');
-        if (!list) return;
-        if (!window.App?.guildId) return;
+            // サーバーの現在値を画面に反映する
+            async load() {
+                const setting = await Api.get(`/api/read/${scope}`, guildParams());
 
-        list.innerHTML = '<div class="channel-row-empty">読み込み中…</div>';
-        try {
-            const q = new URLSearchParams({ guildId: window.App.guildId });
-            const res = await fetch('/api/dict-list?' + q.toString());
-            const words = await res.json().catch(() => null);
-            if (!res.ok) throw new Error((words && words.error) || ('status ' + res.status));
+                const speaker = SpeakerStore.find(setting.speakerUuid) ?? SpeakerStore.list[0];
+                this.speakerUuid = speaker?.speaker_uuid ?? null;
+                if (this.speakerUuid) id('speaker-select').value = this.speakerUuid;
+                this.renderStyles(setting.styleId);
 
-            list.innerHTML = '';
-            if (Array.isArray(words) && words.length > 0) {
-                words.forEach(w => {
-                    const row = document.createElement('div');
-                    row.className = 'channel-row';
-                    row.style.cursor = 'pointer';
-                    const name = document.createElement('span');
-                    name.className = 'channel-name';
-                    name.textContent = w.surface;
-                    const kana = document.createElement('span');
-                    kana.className = 'channel-kana';
-                    kana.textContent = w.pronunciation ?? '';
-                    row.appendChild(name);
-                    row.appendChild(kana);
-                    row.addEventListener('click', () => {
-                        const input = document.getElementById('dict-del-surface-input');
-                        if (input) { input.value = w.surface; input.focus(); }
-                    });
-                    list.appendChild(row);
+                params.forEach(param => {
+                    slider(param).value = Math.round(setting[param] * SLIDER_SCALE);
+                    this.showSliderValue(param);
                 });
-            } else {
-                list.innerHTML = '<div class="channel-row-empty">登録されている単語はありません</div>';
-            }
-        } catch (e) {
-            console.error('[ReadFeature.loadDictList] /api/dict-list failed:', e);
-            list.innerHTML = `<div class="channel-row-empty">取得に失敗しました（${e.message}）</div>`;
-        }
-    },
+                for (const [key, inputId] of Object.entries(texts)) $(inputId).value = setting[key] ?? '';
+                for (const [key, inputId] of Object.entries(toggles)) $(inputId).checked = !!setting[key];
+                onLoad?.(setting);
+            },
 
-    // ================================================================
-    // 音声再生（URL方式）
-    // ================================================================
-
-    _playAudioUrl(url, btnId) {
-        const btn = document.getElementById(btnId);
-        let audio = document.getElementById('__preview_audio__');
-        if (!audio) {
-            audio = document.createElement('audio');
-            audio.id = '__preview_audio__';
-            audio.style.display = 'none';
-            document.body.appendChild(audio);
-        }
-        if (!audio.paused) {
-            audio.pause();
-            audio.currentTime = 0;
-            if (btn) { btn.disabled = false; btn.textContent = '▶ サンプルを再生'; }
-            return;
-        }
-        audio.src = url;
-        if (btn) { btn.disabled = true; btn.textContent = '⏹ 再生中...'; }
-        const done = () => {
-            if (btn) { btn.disabled = false; btn.textContent = '▶ サンプルを再生'; }
+            async saveWithFeedback() {
+                try {
+                    await withBtn(`save-${scope}-btn`, '保存中...', async () => {
+                        const body = { ...guildParams(), ...(notice ? noticeParams() : {}), speakerUuid: this.speakerUuid, styleId: this.styleId };
+                        params.forEach(param => { body[param] = slider(param).value / SLIDER_SCALE; });
+                        for (const [key, inputId] of Object.entries(texts)) body[key] = $(inputId).value.trim();
+                        for (const [key, inputId] of Object.entries(toggles)) body[key] = $(inputId).checked;
+                        await Api.post(`/api/read/${scope}`, body);
+                    });
+                    showToast('設定を保存しました');
+                } catch (e) {
+                    showToast(`保存失敗: ${e.message}`, 'error');
+                }
+            },
         };
-        audio.onended = done;
-        audio.onerror = done;
-        audio.load();
-        const p = audio.play();
-        if (p && typeof p.catch === 'function') p.catch(done);
-    },
-};
+    }
+
+    // ================================================================
+    // 読み上げ機能
+    // ================================================================
+
+    window.ReadFeature = {
+        property: null,     // /api/read/property (設定値の範囲など)
+        panels: {},
+        status: null,       // /api/read/status
+        statusError: null,
+
+        async init() {
+            // 一部が取得できなくても画面は使えるようにしておく
+            await Promise.all([
+                SpeakerStore.load().catch(e => {
+                    console.error('[ReadFeature] speakers:', e.message);
+                    [$('speaker-select'), $('guild-speaker-select')].forEach(select => select.replaceChildren(new Option('読み込み失敗', '')));
+                }),
+                Api.get('/api/read/property').then(property => { this.property = property; })
+                    .catch(e => console.error('[ReadFeature] property:', e.message)),
+            ]);
+
+            this.panels = {
+                user: createPanel({
+                    scope: 'user',
+                    prefix: '',
+                    params: ['pitch', 'intonation'],
+                    texts: { username: 'username-input', honorific: 'honorific-input' },
+                    onLoad: (setting) => { $('user-override-note').style.display = setting.overridden ? 'block' : 'none'; },
+                }),
+                guild: createPanel({
+                    scope: 'guild',
+                    prefix: 'guild-',
+                    params: ['speed', 'pitch', 'intonation', 'volume'],
+                    toggles: { override: 'guild-override-toggle' },
+                    notice: true,
+                }),
+            };
+            Object.values(this.panels).forEach(panel => panel.init());
+
+            $('read-start-btn').addEventListener('click', () => this.start());
+            $('dict-add-btn').addEventListener('click', () => this.dictAdd());
+            $('dict-del-btn').addEventListener('click', () => this.dictDel());
+
+            if (this.property) this.applyProperty(this.property);
+        },
+
+        applyProperty({ voicevox, dictionary, format }) {
+            Object.values(this.panels).forEach(panel => panel.applyRange(voicevox));
+
+            // 「声の高さ」→「声の高さ（-0.15 〜 0.15）」
+            document.querySelectorAll('[data-range]').forEach(hint => {
+                const param = hint.dataset.range;
+                hint.dataset.label ??= hint.textContent;
+                hint.textContent = `${hint.dataset.label}（${voicevox[`${param}_min`].toFixed(2)} 〜 ${voicevox[`${param}_max`].toFixed(2)}）`;
+            });
+
+            $('dict-surface-input').maxLength = dictionary.surface_max;
+            $('dict-kana-input').maxLength = dictionary.pronunciation_max;
+            $('dict-priority-input').placeholder = `${dictionary.priority_min}〜${dictionary.priority_max}`;
+            $('honorific-input').placeholder = `未設定なら「${format.honorific}」`;
+        },
+
+        // 画面を開いたときの読み込み (navigate.js と sdk.js から呼ばれる)
+        onEnter(screen) {
+            if (!window.App.userId) {   // 認証待ち。完了後に sdk.js がもう一度呼ぶ
+                this.renderStatus();
+                return;
+            }
+
+            const load = {
+                'read-menu':     () => this.refresh(),
+                'read-start':    () => this.refresh().then(() => this.loadStartChannels()),
+                'read-end':      () => this.refresh(),
+                'read-dict-del': () => this.loadDictList(),
+                'read-user':     () => this.panels.user.load(),
+                'read-guild':    () => this.panels.guild.load(),
+            }[screen];
+            load?.().catch(e => showToast(e.message, 'error'));
+        },
+
+        // ------------------------------------------------------------
+        // 読み上げの状態・開始・終了
+        // ------------------------------------------------------------
+
+        // 状態を取得して、状態ページ・終了ページ・サイドバーのランプに反映する
+        async refresh() {
+            this.status = null;
+            this.statusError = null;
+            this.renderStatus();
+            this.renderEndList();
+
+            try {
+                this.status = await Api.get('/api/read/status', guildParams());
+            } catch (e) {
+                this.statusError = e.message;
+            }
+            this.renderStatus();
+            this.renderEndList();
+        },
+
+        renderStatus() {
+            const { status, statusError } = this;
+            const channels = status?.textChannels ?? [];
+            const reading = channels.length > 0;
+
+            let text = '確認中…';
+            if (!window.App.userId) text = window.App.authFailed ? '認証に失敗しました' : '認証中…';
+            else if (statusError) text = `取得に失敗しました（${statusError}）`;
+            else if (status) text = !status.voiceChannel ? 'VC未参加' : reading ? '読み上げ中' : '停止中';
+
+            const badge = $('read-status-badge');
+            badge.textContent = text;
+            badge.className = 'read-status-badge ' + (reading ? 'on' : 'off');
+
+            $('read-status-vc-row').style.display = status?.voiceChannel ? 'flex' : 'none';
+            $('read-status-vc').textContent = status?.voiceChannel?.name ?? '―';
+            $('read-status-channels-section').style.display = reading ? 'block' : 'none';
+            $('read-status-channel-list').replaceChildren(...channels.map(channel => channelRow(channel)));
+            $('read-tab-lamp')?.classList.toggle('on', reading);
+        },
+
+        renderEndList() {
+            const { status, statusError } = this;
+            const list = $('read-end-channel-list');
+
+            if (statusError) list.replaceChildren(emptyRow(`取得に失敗しました（${statusError}）`));
+            else if (!status) list.replaceChildren(emptyRow('読み込み中…'));
+            else if (!status.voiceChannel) list.replaceChildren(emptyRow('ボイスチャンネルに参加していません'));
+            else if (status.textChannels.length === 0) list.replaceChildren(emptyRow('現在読み上げ中のチャンネルはありません'));
+            else list.replaceChildren(...status.textChannels.map(channel => channelRow(channel, () => this.end(channel.id))));
+        },
+
+        // 開始ページの選択肢 (読み上げ中のチャンネルを除く)。参加中のVCがあればそれを初期選択にする
+        async loadStartChannels() {
+            const select = $('read-start-channel-select');
+            const voiceChannel = this.status?.voiceChannel;
+            const reading = new Set((this.status?.textChannels ?? []).map(channel => channel.id));
+
+            const channels = await Api.get('/api/read/channels', guildParams());
+            const candidates = channels.filter(channel => !reading.has(channel.id));
+
+            // 選び直しても、読み込み中に選んでいたチャンネルが残っていればそのまま選択しておく
+            const selected = select.value;
+            if (candidates.length > 0) select.replaceChildren(...candidates.map(channel => new Option(channelLabel(channel), channel.id)));
+            else select.replaceChildren(new Option('開始できるチャンネルがありません', ''));
+            const initial = [selected, voiceChannel?.id].find(id => candidates.some(channel => channel.id === id));
+            if (initial) select.value = initial;
+
+            $('read-start-btn').disabled = !voiceChannel || candidates.length === 0;
+            $('read-start-hint').textContent = this.statusError
+                ? `状態を取得できませんでした（${this.statusError}）`
+                : voiceChannel
+                    ? '選んだチャンネルを、自分が参加中のVCで読み上げます'
+                    : 'ボイスチャンネルに参加してから開始してください';
+        },
+
+        async start() {
+            const channelId = $('read-start-channel-select').value;
+            if (!channelId) { showToast('チャンネルを選択してください', 'error'); return; }
+
+            try {
+                await withBtn('read-start-btn', '開始中...', async () => {
+                    const { textChannel } = await Api.post('/api/read/start', { ...guildParams(), channelId });
+                    showToast(`${channelLabel(textChannel)} の読み上げを開始しました`);
+                });
+            } catch (e) {
+                showToast(e.message, 'error');
+            }
+            await this.refresh();
+            await this.loadStartChannels().catch(e => showToast(e.message, 'error'));
+        },
+
+        async end(channelId) {
+            try {
+                await Api.post('/api/read/end', { ...guildParams(), channelId });
+                showToast('読み上げを終了しました');
+            } catch (e) {
+                showToast(e.message, 'error');
+            }
+            await this.refresh();
+        },
+
+        // ------------------------------------------------------------
+        // 辞書
+        // ------------------------------------------------------------
+
+        async dictAdd() {
+            try {
+                const surface = $('dict-surface-input').value.trim();
+                const kana = $('dict-kana-input').value.trim();
+                if (!surface || !kana) throw new Error('語句と読みを入力してください');
+                const accent = readOptionalInt('dict-accent-input');
+                const priority = readOptionalInt('dict-priority-input');
+
+                await withBtn('dict-add-btn', '追加中...', () =>
+                    Api.post('/api/read/dict/add', { ...guildParams(), ...noticeParams(), surface, kana, accent, priority }));
+                showToast(`「${surface}」を辞書に追加しました`);
+                ['dict-surface-input', 'dict-kana-input', 'dict-accent-input', 'dict-priority-input'].forEach(inputId => { $(inputId).value = ''; });
+            } catch (e) {
+                showToast(`失敗: ${e.message}`, 'error');
+            }
+        },
+
+        async dictDel() {
+            try {
+                const surface = $('dict-del-surface-input').value.trim();
+                if (!surface) throw new Error('語句を入力してください');
+
+                await withBtn('dict-del-btn', '削除中...', () =>
+                    Api.post('/api/read/dict/del', { ...guildParams(), ...noticeParams(), surface }));
+                showToast(`「${surface}」を削除しました`);
+                $('dict-del-surface-input').value = '';
+                await this.loadDictList();
+            } catch (e) {
+                showToast(`失敗: ${e.message}`, 'error');
+            }
+        },
+
+        // 登録済みの辞書。語句を選ぶと削除欄に入力される
+        async loadDictList() {
+            const list = $('dict-word-list');
+            list.replaceChildren(emptyRow('読み込み中…'));
+            try {
+                const words = await Api.get('/api/read/dict', guildParams());
+                if (words.length === 0) {
+                    list.replaceChildren(emptyRow('登録されている単語はありません'));
+                    return;
+                }
+                list.replaceChildren(...words.map(word => {
+                    const row = el('div', 'channel-row');
+                    row.style.cursor = 'pointer';
+                    row.append(el('span', 'channel-name', word.surface), el('span', 'channel-kana', word.pronunciation));
+                    row.addEventListener('click', () => {
+                        $('dict-del-surface-input').value = word.surface;
+                        $('dict-del-surface-input').focus();
+                    });
+                    return row;
+                }));
+            } catch (e) {
+                list.replaceChildren(emptyRow(`取得に失敗しました（${e.message}）`));
+            }
+        },
+    };
+})();

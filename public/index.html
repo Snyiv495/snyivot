@@ -17,7 +17,7 @@
         <div class="topbar-brand">すにゃBot</div>
         <nav class="topbar-tabs">
             <button class="toptab active" data-section="read"    data-screen="read-menu">読み上げ</button>
-            <button class="toptab"        data-section="omikuji" data-screen="omikuji">おみくじ</button>
+            <button class="toptab"        data-section="fortune" data-screen="fortune-omikuji">運試し</button>
             <button class="toptab"        data-section="faq"     data-screen="faq">FAQ</button>
         </nav>
     </header>
@@ -36,18 +36,14 @@
                 <div class="sidebar-link" data-screen="read-dict-del">辞書から削除</div>
                 <div class="sidebar-group-label">設定</div>
                 <div class="sidebar-link" data-screen="read-user">ユーザー設定</div>
-                <div class="sidebar-link" data-screen="read-guild">サーバー設定</div>
+                <div class="sidebar-link" data-screen="read-guild">ギルド設定</div>
             </nav>
-            <nav class="sidebar-nav" data-sidebar-for="omikuji">
-                <div class="sidebar-group-label">おみくじ</div>
-                <div class="sidebar-link" data-screen="omikuji">おみくじを引く</div>
+            <nav class="sidebar-nav" data-sidebar-for="fortune">
+                <div class="sidebar-group-label">運試し</div>
+                <div class="sidebar-link" data-screen="fortune-omikuji">おみくじを引く</div>
             </nav>
-            <nav class="sidebar-nav" data-sidebar-for="faq">
+            <nav class="sidebar-nav" data-sidebar-for="faq" id="faq-sidebar-nav">
                 <div class="sidebar-group-label">カテゴリ</div>
-                <div class="sidebar-link" data-faq-category="faq_read">読み上げ</div>
-                <div class="sidebar-link" data-faq-category="faq_omikuji">おみくじ</div>
-                <div class="sidebar-link" data-faq-category="faq_reaction">リアクション</div>
-                <div class="sidebar-link" data-faq-category="faq_ai">AI機能</div>
             </nav>
         </aside>
 
@@ -90,7 +86,7 @@
             <div class="section">
                 <div class="section-label">開始する</div>
                 <div class="section-row col">
-                    <div class="row-label">対象チャンネル<small>選んだテキストチャンネルを、自分が参加中のVCで読み上げます</small></div>
+                    <div class="row-label">対象チャンネル<small id="read-start-hint">選んだチャンネルを、自分が参加中のVCで読み上げます</small></div>
                     <select id="read-start-channel-select"><option value="">読み込み中…</option></select>
                 </div>
             </div>
@@ -137,6 +133,14 @@
                     <div class="row-label">読み（カタカナ）<small>カタカナで読み方を入力</small></div>
                     <input type="text" id="dict-kana-input" placeholder="例: スニャボット">
                 </div>
+                <div class="section-row col">
+                    <div class="row-label">アクセント位置<small>空欄なら既定値になります</small></div>
+                    <input type="text" id="dict-accent-input" inputmode="numeric" placeholder="例: 3">
+                </div>
+                <div class="section-row col">
+                    <div class="row-label">優先度<small>大きいほど優先されます。空欄なら既定値になります</small></div>
+                    <input type="text" id="dict-priority-input" inputmode="numeric">
+                </div>
             </div>
             <div class="save-wrap"><button class="btn btn-primary" id="dict-add-btn">辞書に追加する</button></div>
         </div>
@@ -180,6 +184,11 @@
             <div class="auth-waiting"><div class="loading-spinner"></div><span>認証を待っています...</span></div>
         </div>
         <div id="user-content" style="display:none;">
+            <div class="section" id="user-override-note" style="display:none;">
+                <div class="section-row">
+                    <div class="row-label">ギルド設定が優先されています<small>ギルド設定の「個人設定を上書き」がONのため、スピーカー・スタイル・ピッチ・抑揚は反映されません</small></div>
+                </div>
+            </div>
             <div class="tab-bar">
                 <button class="tab-btn active" data-tab="user-speaker">スピーカー</button>
                 <button class="tab-btn" data-tab="user-param">パラメーター</button>
@@ -211,20 +220,19 @@
                         </div>
                     </div>
                 </div>
-                <div class="save-wrap"><button class="btn btn-primary" id="save-speaker-btn">設定を保存する</button></div>
             </div>
             <div class="tab-panel" id="tab-user-param">
                 <div class="section">
                     <div class="section-label">音声パラメーター</div>
                     <div class="section-row col">
-                        <div class="row-label">ピッチ<small>声の高さ（-0.15 〜 0.15）</small></div>
+                        <div class="row-label">ピッチ<small data-range="pitch">声の高さ</small></div>
                         <div class="slider-row">
                             <input type="range" id="pitch-slider" min="-15" max="15" step="1" value="0">
                             <span class="slider-val" id="pitch-val">0.00</span>
                         </div>
                     </div>
                     <div class="section-row col">
-                        <div class="row-label">抑揚<small>声の強弱（0.00 〜 2.00）</small></div>
+                        <div class="row-label">抑揚<small data-range="intonation">声の強弱</small></div>
                         <div class="slider-row">
                             <input type="range" id="intonation-slider" min="0" max="200" step="1" value="100">
                             <span class="slider-val" id="intonation-val">1.00</span>
@@ -237,17 +245,21 @@
                         <div class="row-label">ユーザー名の読み方<small>読み上げ時に呼ばれる名前</small></div>
                         <input type="text" id="username-input" placeholder="例: ほげほげ">
                     </div>
+                    <div class="section-row col">
+                        <div class="row-label">敬称<small>名前の後ろに付けて読み上げます</small></div>
+                        <input type="text" id="honorific-input">
+                    </div>
                 </div>
-                <div class="save-wrap"><button class="btn btn-primary" id="save-param-btn">設定を保存する</button></div>
             </div>
+            <div class="save-wrap"><button class="btn btn-primary" id="save-user-btn">設定を保存する</button></div>
         </div>
     </div>
 
-    <!-- ===== サーバー設定 ===== -->
+    <!-- ===== ギルド設定 ===== -->
     <div class="screen" id="screen-read-guild">
         <div class="page-header">
             <button class="back-btn" data-screen="read-menu">←</button>
-            <span class="page-title">サーバー設定</span>
+            <span class="page-title">ギルド設定</span>
         </div>
         <div id="guild-auth-gate" style="display:none;">
             <div class="auth-waiting"><div class="loading-spinner"></div><span>認証を待っています...</span></div>
@@ -261,7 +273,7 @@
                 <div class="section">
                     <div class="section-label">デフォルトキャラクター</div>
                     <div class="section-row">
-                        <div class="row-label">スピーカー<small>サーバーのデフォルト</small></div>
+                        <div class="row-label">スピーカー<small>ギルドのデフォルト</small></div>
                         <select id="guild-speaker-select"><option>読み込み中...</option></select>
                     </div>
                 </div>
@@ -283,34 +295,33 @@
                         </div>
                     </div>
                 </div>
-                <div class="save-wrap"><button class="btn btn-primary" id="save-guild-speaker-btn">設定を保存する</button></div>
             </div>
             <div class="tab-panel" id="tab-guild-param">
                 <div class="section">
                     <div class="section-label">音声パラメーター</div>
                     <div class="section-row col">
-                        <div class="row-label">話速<small>読み上げの速さ（0.50 〜 2.00）</small></div>
+                        <div class="row-label">話速<small data-range="speed">読み上げの速さ</small></div>
                         <div class="slider-row">
                             <input type="range" id="guild-speed-slider" min="50" max="200" step="1" value="100">
                             <span class="slider-val" id="guild-speed-val">1.00</span>
                         </div>
                     </div>
                     <div class="section-row col">
-                        <div class="row-label">ピッチ<small>声の高さ（-0.15 〜 0.15）</small></div>
+                        <div class="row-label">ピッチ<small data-range="pitch">声の高さ</small></div>
                         <div class="slider-row">
                             <input type="range" id="guild-pitch-slider" min="-15" max="15" step="1" value="0">
                             <span class="slider-val" id="guild-pitch-val">0.00</span>
                         </div>
                     </div>
                     <div class="section-row col">
-                        <div class="row-label">抑揚<small>声の強弱（0.00 〜 2.00）</small></div>
+                        <div class="row-label">抑揚<small data-range="intonation">声の強弱</small></div>
                         <div class="slider-row">
                             <input type="range" id="guild-intonation-slider" min="0" max="200" step="1" value="100">
                             <span class="slider-val" id="guild-intonation-val">1.00</span>
                         </div>
                     </div>
                     <div class="section-row col">
-                        <div class="row-label">音量<small>読み上げの音量（0.00 〜 2.00）</small></div>
+                        <div class="row-label">音量<small data-range="volume">読み上げの音量</small></div>
                         <div class="slider-row">
                             <input type="range" id="guild-volume-slider" min="0" max="200" step="1" value="100">
                             <span class="slider-val" id="guild-volume-val">1.00</span>
@@ -320,20 +331,20 @@
                 <div class="section">
                     <div class="section-label">その他</div>
                     <div class="section-row">
-                        <div class="row-label">個人設定を上書き<small>ONにすると全員にサーバー設定を適用</small></div>
+                        <div class="row-label">個人設定を上書き<small>ONにすると全員にギルド設定を適用</small></div>
                         <label class="toggle">
                             <input type="checkbox" id="guild-override-toggle">
                             <div class="toggle-track"></div>
                         </label>
                     </div>
                 </div>
-                <div class="save-wrap"><button class="btn btn-primary" id="save-guild-param-btn">設定を保存する</button></div>
             </div>
+            <div class="save-wrap"><button class="btn btn-primary" id="save-guild-btn">設定を保存する</button></div>
         </div>
     </div>
 
     <!-- ===== おみくじトップ ===== -->
-    <div class="screen" id="screen-omikuji">
+    <div class="screen" id="screen-fortune-omikuji">
         <div class="page-header">
             <span class="page-title">おみくじ</span>
         </div>
@@ -351,25 +362,17 @@
     </div>
 
     <!-- ===== おみくじ引き中 ===== -->
-    <div class="screen" id="screen-omikuji-drawing">
+    <div class="screen" id="screen-fortune-omikuji-drawing">
         <div class="omikuji-drawing-wrap">
             <div class="omikuji-box">🥠</div>
-            <div class="omikuji-drawing-steps">
-                <div class="omikuji-step" id="omikuji-step-1">神様にお祈り中...</div>
-                <div class="omikuji-step" id="omikuji-step-2">おみくじを振っています...</div>
-                <div class="omikuji-step" id="omikuji-step-3">運勢を読み取っています...</div>
-            </div>
         </div>
     </div>
 
     <!-- ===== おみくじ結果 ===== -->
-    <div class="screen" id="screen-omikuji-result">
+    <div class="screen" id="screen-fortune-omikuji-result">
         <div class="page-header" style="max-width:520px; margin-left:auto; margin-right:auto;">
-            <button class="back-btn" data-screen="omikuji">←</button>
+            <button class="back-btn" data-screen="fortune-omikuji">←</button>
             <span class="page-title">おみくじの結果</span>
-        </div>
-        <div class="omikuji-cached-banner" id="omikuji-cached-note" style="display:none;">
-            <span class="omikuji-cached-icon">🔄</span>今日はすでに引いているよ（再表示）
         </div>
         <div class="omikuji-result-card" id="omikuji-result-card">
             <div class="omikuji-fortune-wrap">
@@ -418,29 +421,8 @@
         <div class="page-header">
             <span class="page-title">FAQ</span>
         </div>
-        <div class="faq-intro">確認したい機能のカテゴリを選んでね</div>
-        <div class="submenu-grid">
-            <div class="submenu-row" data-faq-category="faq_ai">
-                <div class="submenu-icon">🤖</div>
-                <div class="submenu-text"><div class="submenu-title">AI機能</div><div class="submenu-desc">AI機能について</div></div>
-                <span class="submenu-arrow">›</span>
-            </div>
-            <div class="submenu-row" data-faq-category="faq_omikuji">
-                <div class="submenu-icon">🥠</div>
-                <div class="submenu-text"><div class="submenu-title">おみくじ</div><div class="submenu-desc">おみくじ機能について</div></div>
-                <span class="submenu-arrow">›</span>
-            </div>
-            <div class="submenu-row" data-faq-category="faq_reaction">
-                <div class="submenu-icon">🌟</div>
-                <div class="submenu-text"><div class="submenu-title">リアクション</div><div class="submenu-desc">リアクション機能について</div></div>
-                <span class="submenu-arrow">›</span>
-            </div>
-            <div class="submenu-row" data-faq-category="faq_read">
-                <div class="submenu-icon">🎙️</div>
-                <div class="submenu-text"><div class="submenu-title">読み上げ</div><div class="submenu-desc">読み上げ機能について</div></div>
-                <span class="submenu-arrow">›</span>
-            </div>
-        </div>
+        <div class="faq-intro" id="faq-intro"></div>
+        <div class="submenu-grid" id="faq-category-list"></div>
     </div>
 
     <!-- ===== FAQ 質問一覧 ===== -->
@@ -455,7 +437,7 @@
     <!-- ===== FAQ 回答 ===== -->
     <div class="screen" id="screen-faq-answer">
         <div class="page-header">
-            <button class="back-btn" id="faq-answer-back" data-screen="faq-detail">←</button>
+            <button class="back-btn" id="faq-answer-back">←</button>
             <span class="page-title" id="faq-answer-title"></span>
         </div>
         <div class="section">
@@ -473,10 +455,11 @@
 <div class="toast-container" id="toast-container"></div>
 
 <script src="/discord-sdk.js"></script>
+<script src="/js/api.js"></script>
 <script src="/js/navigate.js"></script>
 <script src="/js/speakers.js"></script>
 <script src="/js/features/read.js"></script>
-<script src="/js/features/omikuji.js"></script>
+<script src="/js/features/fortune.js"></script>
 <script src="/js/features/faq.js"></script>
 <script src="/js/sdk.js"></script>
 <script src="/js/main.js"></script>

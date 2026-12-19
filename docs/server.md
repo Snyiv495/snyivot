@@ -5,22 +5,22 @@ Android端末をサーバー化するフローを記述する
 - デスクトップ環境は調べたら無限に出てくるので割愛
 
 1. [**Termux**](#1-termux)
-2. [**Ubuntu**](#2-ubuntu)
-3. [**VOICEVOX**](#3-voicevox)
-4. [**Cloudflare Tunnel**](#4-cloudflaretunnel)
-5. [**nodejs**](#4-nodejs)
-6. [**すにゃbot**](#5-すにゃbot)
-7. [**起動**](#6-起動)
-8. [**その他**](#その他)
+1. [**Ubuntu**](#2-ubuntu)
+1. [**VOICEVOX**](#3-voicevox)
+1. [**Cloudflare Tunnel**](#4-cloudflaretunnel)
+1. [**nodejs**](#4-nodejs)
+1. [**すにゃbot**](#5-すにゃbot)
+1. [**起動**](#6-起動)
+1. [**その他**](#その他)
 
-## 1. [Termux](https://play.google.com/store/apps/details?id=com.termux&hl=ja&pli=1)
+## 1. [Termux](https://f-droid.org/ja/packages/com.termux/)
 セットアップ(ストレージ共有, バックグラウンド起動, Termux-X11関連)
 ```
 pkg update
 termux-setup-storage
 termux-wake-lock
 pkg install x11-repo -y
-pkg insatall termux-x11-nightly -y
+pkg install termux-x11-nightly -y
 nano .termux/termux.properties
 ```
 `# allow-external-apps = true`のコメントアウト(#)を削除
@@ -55,7 +55,7 @@ exit
 アップデートとインストール
 ```
 apt update
-apt install g++ make cmake python3 python3-pip build-essential libssl-dev libffi-dev zlib1g-dev lobbz2-dev liblzma-devgnome-shell gnome-terminal gnome-tweaks gnome-shell-extensions gnome-shell-extension-ubuntu-dock yaru-theme-gnome-shell yaru-theme-icon yaru-theme-gtk nautilus nano gedit dbus-x11 tigervnc-standalone-server language-pack-ja -y
+apt install g++ make cmake python3 python3-pip build-essential libssl-dev libffi-dev zlib1g-dev libbz2-dev liblzma-dev gnome-shell gnome-terminal gnome-tweaks gnome-shell-extensions gnome-shell-extension-ubuntu-dock yaru-theme-gnome-shell yaru-theme-icon yaru-theme-gtk nautilus nano gedit dbus-x11 tigervnc-standalone-server language-pack-ja -y
 ```
 ログイン時のエラーメッセージの対処\
 `nano /etc/bash.bashrc`でファイルを開いて以下の箇所をすべてコメントアウト
@@ -131,10 +131,10 @@ nvm install 20
 > `nvm install`の前に再起動をしないとnvmが見つからない
 
 ## 6. すにゃbot
-[すにゃbot](https://github.com/Snyiv495/Snyivot.git)をクローンしてパッケージのインストール
+[すにゃbot](https://github.com/Snyiv495/snyivot.git)をクローンしてパッケージのインストール
 ```
-git clone https://github.com/Snyiv495/Snyivot.git
-cd Snyivot
+git clone https://github.com/Snyiv495/snyivot.git
+cd snyivot
 npm install
 ```
 > [!WARNING]
@@ -166,7 +166,9 @@ npm start
 
 ## その他
 
-### (a) gnome-desktop
+<details>
+<summary>gnome-desktop</summary>
+
 Termux環境でTermux-X11を起動する
 ```
 termux-x11 :1
@@ -206,8 +208,11 @@ apt insatll firefox -y
 - `sandbox.cubeb`で検索し, 追加アイコンを押す
 - `sandbox.`で検索し, `security.sandbox.content.level`の編集アイコンを押して, 値を0に変更する
 
+</details>
 
-### (b) 旧VOICEVOXの導入
+<details>
+<summary>VOICEVOXの旧導入方法</summary>
+
 公式がarm版に対応してくれたので使うことはないと思う
 
 [python](https://www.python.org/ftp/python/)のダウンロードとビルド
@@ -238,3 +243,5 @@ cd voicevox
 wget https://github.com/VOICEVOX/voicevox_core/releases/download/0.15.4/download-linux-arm64
 chmod +x ./download-linux-arm64 && ./download-linux-arm64
 ```
+
+</details>

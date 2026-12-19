@@ -1,8 +1,8 @@
 [
     {
-        "name" : "string",
+        "name" : "format",
         "description" : "string",
-        "type" : "string",
+        "type" : "chat_input || primary_entry_point || user || message",
         "subcommand" : [
             {
                 "name" : "string",
@@ -24,6 +24,25 @@
                         ]
                     }
                 ]
+            }
+        ]
+    },
+
+    
+    {
+        "name" : "fortune",
+        "description" : "運命コマンド",
+        "type" : "chat_input",
+        "subcommand" : [
+            {
+                "name" : "_omikuji",
+                "description" : "今日のおみくじをひきます",
+                "option" : []
+            },
+            {
+                "name" : "_character",
+                "description" : "おみくじの結果から読み上げキャラクターを設定します",
+                "option" : []
             }
         ]
     }

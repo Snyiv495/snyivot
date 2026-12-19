@@ -1,16 +1,6 @@
 [
     {
-        "emoji" : "✂️",
-        "system_id" : "reaction_remove",
-        "spam" : false
-    },
-    {
         "emoji" : "🗑️",
-        "system_id" : "reaction_remove",
-        "spam" : false
-    },
-    {
-        "emoji" : "🚮",
         "system_id" : "reaction_remove",
         "spam" : false
     },

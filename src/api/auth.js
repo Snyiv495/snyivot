@@ -1,10 +1,9 @@
 /*****************
-    web/routes/auth.js
+    src/api/auth.js
     Discord OAuth2 認証系 API
 *****************/
 
 const express = require('express');
-const fetch = require('node-fetch');
 
 module.exports = function (client, map) {
     const router = express.Router();

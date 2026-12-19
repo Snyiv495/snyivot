@@ -1,7 +1,7 @@
 /*****************
     gui.js
     スニャイヴ
-    2026/07/19
+    2026/11/22
 *****************/
 
 module.exports = {
@@ -17,7 +17,7 @@ const path = require("path");
 const root_dir = path.join(__dirname, "../../");
 const utils = require("./utils");
 
-//埋め込みの取得
+// 埋め込みの取得
 function getEmbeds(gui, replacement){
     const embeds = [];
 
@@ -49,7 +49,7 @@ function getEmbeds(gui, replacement){
     return embeds;
 }
 
-//ファイルの取得
+// ファイルの取得
 function getFiles(gui, map, replacement){
     const files = [];
     const image_dir = path.join(root_dir, "assets/image");
@@ -84,14 +84,13 @@ function getFiles(gui, map, replacement){
     return files;
 }
 
-//メニューの取得
+// メニューの取得
 function getMenus(gui, replacement){
     const component = [];
 
-    if(gui.menus.length){
+    for(const gui_menu of Object.values(gui.menus)){
         const menus = new ActionRowBuilder();
         const menu = new StringSelectMenuBuilder();
-        const gui_menu = gui.menus[0];
 
         menu.setCustomId(utils.replace(gui_menu.id, replacement) ?? "null");
         menu.setPlaceholder(utils.replace(gui_menu.placeholder, replacement) ?? "null");
@@ -122,7 +121,7 @@ function getMenus(gui, replacement){
     return component;
 }
 
-//ボタンの取得
+// ボタンの取得
 function getButtons(gui, replacement){
     const component = [];
 
@@ -153,7 +152,7 @@ function getButtons(gui, replacement){
     return component;
 }
 
-//モーダルの取得
+// モーダルの取得
 function getModal(gui, replacement){
     if(gui.modals.length){
         const modal = new ModalBuilder();
@@ -198,7 +197,7 @@ function getModal(gui, replacement){
     return null;
 }
 
-//GUIの作成
+// GUIの作成
 function create(map, system_id, replacement={}){
     try{
         const gui_json = map.get("gui_json");
@@ -208,10 +207,14 @@ function create(map, system_id, replacement={}){
         const content = utils.replace(match_gui.content, replacement);
         const files = getFiles(match_gui, map, replacement);
         const embeds = getEmbeds(match_gui, replacement);
-        const menus = getMenus(match_gui, replacement);
-        const buttons = getButtons(match_gui, replacement);
-        const components = menus.concat(buttons);
         const modal = getModal(match_gui, replacement);
+
+        let components = [];
+        if(utils.replace(match_gui.components, replacement) === "display"){
+            const menus = getMenus(match_gui, replacement);
+            const buttons = getButtons(match_gui, replacement);
+            components = menus.concat(buttons);
+        }
 
         return modal ?? {content : content, files : files, embeds : embeds, components : components, flags : MessageFlags.Ephemeral};
     }catch(e){
@@ -219,7 +222,7 @@ function create(map, system_id, replacement={}){
     }
 }
 
-//メニューの実行
+// メニューの実行
 async function menu(interaction, map){
     try{
         // 機能実行
@@ -235,7 +238,7 @@ async function menu(interaction, map){
             }
         }
 
-        //GUIの送信
+        // GUIの送信
         await utils.sendGUI(interaction, create(map, system_id));
 
         return;
@@ -244,7 +247,7 @@ async function menu(interaction, map){
     }
 }
 
-//ボタンの実行
+// ボタンの実行
 async function button(interaction, map){
     try{
         // 機能実行
@@ -260,7 +263,7 @@ async function button(interaction, map){
             }
         }
 
-        //GUIの送信
+        // GUIの送信
         await utils.sendGUI(interaction, create(map, system_id));
 
         return;
@@ -269,7 +272,7 @@ async function button(interaction, map){
     }
 }
 
-//モーダルの実行
+// モーダルの実行
 async function modal(interaction, map){
     try{
         // 機能実行
@@ -292,7 +295,7 @@ async function modal(interaction, map){
     throw new Error("gui.js => modal() \n not define viewer.exe()");
 }
 
-//リアクションの実行
+// リアクションの実行
 async function reaction(reaction, user, details, map){
     try{
         // 機能実行

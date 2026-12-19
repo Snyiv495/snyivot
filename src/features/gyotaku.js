@@ -1,11 +1,11 @@
 /*****************
     gyotaku.js
     スニャイヴ
-    2026/08/16
+    2026/11/24
 *****************/
 
 module.exports = {
-    make : make
+    createQuote : createQuote
 }
 
 const {createCanvas, loadImage, registerFont} = require("canvas");
@@ -136,8 +136,8 @@ async function writeSentence(ctx, sentence, bubble){
     }
 }
 
-// 魚拓作成
-async function make(sentence, color, user, time, map){
+// 引用魚拓作成
+async function createQuote(sentence, color, user, time, map){
     try{
         const result = {
             property : null,

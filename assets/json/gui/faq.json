@@ -2,6 +2,7 @@
     {
         "id" : "String",
         "content" : "String || null",
+        "components" : "display || hide",
         "embeds" : [
             {
                 "title" : "String || null",
@@ -81,9 +82,10 @@
     {
         "id" : "faq",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【FAQ】",
+                "title" : "【 FAQ 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -108,16 +110,28 @@
                 "disabled" : false,
                 "options" : [
                     {
+                        "label" : "アクティビティ",
+                        "value" : "faq_activity",
+                        "description" : "アクティビティ機能について",
+                        "emoji" : "🚀"
+                    },
+                    {
                         "label" : "AI",
                         "value" : "faq_ai",
                         "description" : "AI機能について",
                         "emoji" : "🤖"
                     },
                     {
-                        "label" : "おみくじ",
-                        "value" : "faq_omikuji",
-                        "description" : "おみくじ機能について",
-                        "emoji" : "🥠"
+                        "label" : "運試し",
+                        "value" : "faq_fortune",
+                        "description" : "運試し機能について",
+                        "emoji" : "🔮"
+                    },
+                    {
+                        "label" : "魚拓",
+                        "value" : "faq_gyotaku",
+                        "description" : "魚拓機能について",
+                        "emoji" : "🐟"
                     },
                     {
                         "label" : "リアクション",
@@ -136,11 +150,11 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "disabled",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
             },
             {
                 "label" : "ホーム",
@@ -150,11 +164,130 @@
                 "disabled" : false
             },
             {
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+
+
+    {
+        "id" : "faq_activity",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 FAQ＠アクティビティ 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/think.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀アクティビティ機能に関するFAQだよ！",                
+                "fields" : [
+                    {
+                        "name" : "【 Q1.何ができるの？ 】",
+                        "value" : "アクティビティですにゃbotを利用することができるよ！\n---"
+                    },
+                    {
+                        "name" : "【 Q2.どうすればアクティビティを起動できるの？ 】",
+                        "value" : "すにゃbotをメンションするか、ボイチャから起動できるよ！\n- メンション : {{__BOT_ID__}}\n---"
+                    }
+                ],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "faq_activity",
+                "placeholder" : "👉 FAQメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "アクティビティ",
+                        "value" : "faq_activity",
+                        "description" : "アクティビティ機能について",
+                        "emoji" : "🚀"
+                    },
+                    {
+                        "label" : "AI",
+                        "value" : "faq_ai",
+                        "description" : "AI機能について",
+                        "emoji" : "🤖"
+                    },
+                    {
+                        "label" : "運試し",
+                        "value" : "faq_fortune",
+                        "description" : "運試し機能について",
+                        "emoji" : "🔮"
+                    },
+                    {
+                        "label" : "魚拓",
+                        "value" : "faq_gyotaku",
+                        "description" : "魚拓機能について",
+                        "emoji" : "🐟"
+                    },
+                    {
+                        "label" : "リアクション",
+                        "value" : "faq_reaction",
+                        "description" : "リアクション機能について",
+                        "emoji" : "🌟"
+                    },
+                    {
+                        "label" : "読み上げ",
+                        "value" : "faq_read",
+                        "description" : "読み上げ機能について",
+                        "emoji" : "🎙️"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
                 "label" : "終わる",
                 "id" : "quit",
                 "emoji" : "⚠️",
                 "style" : "Danger",
                 "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "faq",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -164,9 +297,10 @@
     {
         "id" : "faq_ai",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【FAQ＠AI】",
+                "title" : "【 FAQ＠AI 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -176,16 +310,16 @@
                 "description" : "🗨️⠀AI機能に関するFAQだよ！",                
                 "fields" : [
                     {
-                        "name" : "【Q1.何ができるの？】",
-                        "value" : "チャットですにゃbotに質問したり, 一部機能の起動をお願いしたりできるよ！\n."
+                        "name" : "【 Q1.何ができるの？ 】",
+                        "value" : "すにゃbotのAIを利用することができるよ！\n---"
                     },
                     {
-                        "name" : "【Q2.どうすれば質問できるの？】",
-                        "value" : "テキストチャンネルで呼びかけ質問文を送信してね！\n(例1) すにゃbotは何ができるの？\n(例2) おはようすにゃぼ\n."
+                        "name" : "【 Q2.どうすればチャットできるの？ 】",
+                        "value" : "テキストチャンネルですにゃbotの名前を含むチャットを送信してね！\n- チャット例1 : すにゃbotは何ができるの？\n- チャット例2 : すにゃぼ しりとりしようよ！\n---"
                     },
                     {
-                        "name" : "【Q3.どうすれば機能を起動できるの？】",
-                        "value" : "テキストチャンネルで呼びかけ要望文を送信してね！\n(例1) すにゃbot 読みあげを開始して\n(例2) 辞書に「究極不思議呪文(パルプンテ)」を追加してよすにゃぼ\n."
+                        "name" : "【 Q3.どうすればコマンドを依頼できるの？ 】",
+                        "value" : "テキストチャンネルですにゃbotの名前を含む依頼チャットを送信してね！\n- チャット例1 : すにゃbot 読みあげを開始して\n- チャット例2 : すにゃボット 「すにゃbot」を「スニャボット」で辞書に追加して\nチャット例3 : すにゃぼ おみくじをひいて\n---"
                     }
                 ],
                 "image" : null,
@@ -201,7 +335,14 @@
             {
                 "id" : "faq_ai",
                 "placeholder" : "👉 FAQメニュー",
+                "disabled" : false,
                 "options" : [
+                    {
+                        "label" : "アクティビティ",
+                        "value" : "faq_activity",
+                        "description" : "アクティビティ機能について",
+                        "emoji" : "🚀"
+                    },
                     {
                         "label" : "AI",
                         "value" : "faq_ai",
@@ -209,10 +350,16 @@
                         "emoji" : "🤖"
                     },
                     {
-                        "label" : "おみくじ",
-                        "value" : "faq_omikuji",
-                        "description" : "おみくじ機能について",
-                        "emoji" : "🥠"
+                        "label" : "運試し",
+                        "value" : "faq_fortune",
+                        "description" : "運試し機能について",
+                        "emoji" : "🔮"
+                    },
+                    {
+                        "label" : "魚拓",
+                        "value" : "faq_gyotaku",
+                        "description" : "魚拓機能について",
+                        "emoji" : "🐟"
                     },
                     {
                         "label" : "リアクション",
@@ -231,10 +378,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "faq",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -245,11 +392,18 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
+                "label" : "戻る",
+                "id" : "faq",
+                "emoji" : "↩️",
+                "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -257,26 +411,31 @@
 
 
     {
-        "id" : "faq_omikuji",
+        "id" : "faq_fortune",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【FAQ＠おみくじ】",
+                "title" : "【 FAQ＠運試し 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
                     "path" : "tsumugi/think.png",
                     "base64" : null
                 },
-                "description" : "🗨️⠀おみくじ機能に関するFAQだよ！",                
+                "description" : "🗨️⠀運試し機能に関するFAQだよ！",                
                 "fields" : [
                     {
-                        "name" : "【Q1.何ができるの？】",
-                        "value" : "1日1回今日のおみくじを引くことができるよ！\n."
+                        "name" : "【 Q1.何ができるの？ 】",
+                        "value" : "運試しができるよ！\n---"
                     },
                     {
-                        "name" : "【Q2.どうすれば引けるの？】",
-                        "value" : "コマンド・メニュー・アクティビティ・AI機能のどれからでも利用できるよ！\n(例1)「/omikuji _draw 」\n(例2)すにゃbot おみくじを引いて\n."
+                        "name" : "【 Q2.どうすればおみくじを引けるの？ 】",
+                        "value" : "コマンド・メニュー・アクティビティ・AIで利用できるよ！\n1日1回だけ利用できて、2回目からはおみくじを再表示するよ！\n- コマンド : /fortune _omikuji\n---"
+                    },
+                    {
+                        "name" : "【 Q3.どうすればキャラクターを授かれるの？ 】",
+                        "value" : "コマンド・メニューで利用できるよ！\n今日のおみくじを引いていないと授かれないよ！\n- コマンド : /fortune _character\n---"
                     }
                 ],
                 "image" : null,
@@ -290,9 +449,16 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "faq_omikuji",
+                "id" : "faq_fortune",
                 "placeholder" : "👉 FAQメニュー",
+                "disabled" : false,
                 "options" : [
+                    {
+                        "label" : "アクティビティ",
+                        "value" : "faq_activity",
+                        "description" : "アクティビティ機能について",
+                        "emoji" : "🚀"
+                    },
                     {
                         "label" : "AI",
                         "value" : "faq_ai",
@@ -300,10 +466,16 @@
                         "emoji" : "🤖"
                     },
                     {
-                        "label" : "おみくじ",
-                        "value" : "faq_omikuji",
-                        "description" : "おみくじ機能について",
-                        "emoji" : "🥠"
+                        "label" : "運試し",
+                        "value" : "faq_fortune",
+                        "description" : "運試し機能について",
+                        "emoji" : "🔮"
+                    },
+                    {
+                        "label" : "魚拓",
+                        "value" : "faq_gyotaku",
+                        "description" : "魚拓機能について",
+                        "emoji" : "🐟"
                     },
                     {
                         "label" : "リアクション",
@@ -322,10 +494,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "faq",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -336,11 +508,130 @@
                 "disabled" : false
             },
             {
+                "label" : "戻る",
+                "id" : "faq",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+
+
+    {
+        "id" : "faq_gyotaku",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 FAQ＠魚拓 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/think.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀魚拓機能に関するFAQだよ！",                
+                "fields" : [
+                    {
+                        "name" : "【 Q1.何ができるの？ 】",
+                        "value" : "メッセージの魚拓を作成できるよ！\n---"
+                    },
+                    {
+                        "name" : "【 Q2.どうすれば引用魚拓を作れるの？ 】",
+                        "value" : "コマンド・メニュー・リアクションで利用できるよ！\n- コマンド : /gyotaku _quote id: 1234567890123456789\n- リアクション : 🟥🟧🟨🟩🟦🟪🟫⬛⬜\n---"
+                    }
+                ],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "faq_gyotaku",
+                "placeholder" : "👉 FAQメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "アクティビティ",
+                        "value" : "faq_activity",
+                        "description" : "アクティビティ機能について",
+                        "emoji" : "🚀"
+                    },
+                    {
+                        "label" : "AI",
+                        "value" : "faq_ai",
+                        "description" : "AI機能について",
+                        "emoji" : "🤖"
+                    },
+                    {
+                        "label" : "運試し",
+                        "value" : "faq_fortune",
+                        "description" : "運試し機能について",
+                        "emoji" : "🔮"
+                    },
+                    {
+                        "label" : "魚拓",
+                        "value" : "faq_gyotaku",
+                        "description" : "魚拓機能について",
+                        "emoji" : "🐟"
+                    },
+                    {
+                        "label" : "リアクション",
+                        "value" : "faq_reaction",
+                        "description" : "リアクション機能について",
+                        "emoji" : "🌟"
+                    },
+                    {
+                        "label" : "読み上げ",
+                        "value" : "faq_read",
+                        "description" : "読み上げ機能について",
+                        "emoji" : "🎙️"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
                 "label" : "終わる",
                 "id" : "quit",
                 "emoji" : "⚠️",
                 "style" : "Danger",
                 "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "faq",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -350,9 +641,10 @@
     {
         "id" : "faq_reaction",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【FAQ＠リアクション】",
+                "title" : "【 FAQ＠リアクション 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -362,16 +654,16 @@
                 "description" : "🗨️⠀リアクション機能に関するFAQだよ！",                
                 "fields" : [
                     {
-                        "name" : "【Q1.何ができるの？】",
-                        "value" : "メッセージにリアクションをすることで魚拓作成や削除機能が使えるよ！\n."
+                        "name" : "【 Q1.何ができるの？ 】",
+                        "value" : "リアクションですにゃbotを利用することができるよ！\n---"
                     },
                     {
-                        "name" : "【Q2.どうすれば魚拓を作れるの？】",
-                        "value" : "魚拓を作りたいメッセージにリアクションをしてね！\n⬛⬜🟥🟧🟨🟩🟦🟪🟫\n."
+                        "name" : "【 Q2.どうすれば魚拓を作れるの？ 】",
+                        "value" : "魚拓を作りたいメッセージにリアクションをしてね！\n- 引用魚拓 : 🟥🟧🟨🟩🟦🟪🟫⬛⬜\n---"
                     },
                     {
-                        "name" : "【Q3.どうすれば削除できるの？】",
-                        "value" : "削除したいメッセージにリアクションをしてね！\nbotのメッセージやリアクションが削除されるよ！\n✂️🗑️🚮\n."
+                        "name" : "【 Q3.どうすればすにゃbotのメッセージを削除できるの？ 】",
+                        "value" : "削除したいメッセージにリアクションをしてね！\n- メッセージ削除 : 🗑️\n---"
                     }
                 ],
                 "image" : null,
@@ -387,7 +679,14 @@
             {
                 "id" : "faq_reaction",
                 "placeholder" : "👉 FAQメニュー",
+                "disabled" : false,
                 "options" : [
+                    {
+                        "label" : "アクティビティ",
+                        "value" : "faq_activity",
+                        "description" : "アクティビティ機能について",
+                        "emoji" : "🚀"
+                    },
                     {
                         "label" : "AI",
                         "value" : "faq_ai",
@@ -395,10 +694,16 @@
                         "emoji" : "🤖"
                     },
                     {
-                        "label" : "おみくじ",
-                        "value" : "faq_omikuji",
-                        "description" : "おみくじ機能について",
-                        "emoji" : "🥠"
+                        "label" : "運試し",
+                        "value" : "faq_fortune",
+                        "description" : "運試し機能について",
+                        "emoji" : "🔮"
+                    },
+                    {
+                        "label" : "魚拓",
+                        "value" : "faq_gyotaku",
+                        "description" : "魚拓機能について",
+                        "emoji" : "🐟"
                     },
                     {
                         "label" : "リアクション",
@@ -417,10 +722,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "faq",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -431,11 +736,18 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
+                "label" : "戻る",
+                "id" : "faq",
+                "emoji" : "↩️",
+                "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -445,9 +757,10 @@
     {
         "id" : "faq_read",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【FAQ＠読み上げ】",
+                "title" : "【 FAQ＠読み上げ 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -457,28 +770,28 @@
                 "description" : "🗨️⠀読み上げ機能に関するFAQだよ！",                
                 "fields" : [
                     {
-                        "name" : "【Q1.何ができるの？】",
-                        "value" : "テキストチャンネルの文章をボイチャで読み上げるよ！\n."
+                        "name" : "【 Q1.何ができるの？ 】",
+                        "value" : "テキストチャンネルの文章をボイチャで読み上げるよ！\n---"
                     },
                     {
-                        "name" : "【Q2.どうすれば読み上げを始められるの？】",
-                        "value" : "コマンド・メニュー・アクティビティ・AI機能のどれからでも利用できるよ！\n(例1)「/read _start」\n(例2)すにゃbot 読み上げを開始して\n."
+                        "name" : "【 Q2.どうすれば読み上げを始められるの？ 】",
+                        "value" : "コマンド・メニュー・アクティビティ・AIで利用できるよ！\n- コマンド : /read _start\n---"
                     },
                     {
-                        "name" : "【Q3.どうすれば読み上げを終われるの？】",
-                        "value" : "コマンド・メニュー・アクティビティ・AI機能のどれからでも利用できるよ！\nボイチャに誰もいなくなったら自動で終了するよ\n(例1)「/read _end」\n(例2)すにゃbot 読み上げを終了して\n."
+                        "name" : "【 Q3.どうすれば読み上げを終われるの？ 】",
+                        "value" : "コマンド・メニュー・アクティビティ・AIで利用できるよ！\nボイチャに誰もいなくなったら自動で終了するよ\n- コマンド : /read _end\n---"
                     },
                     {
-                        "name" : "【Q4.どうすれば辞書を追加できるの？】",
-                        "value" : "コマンド・メニュー・アクティビティ・AI機能のどれからでも利用できるよ！\n語句とその読み方は必ず指定してね\n(例1)「/read _dict_add」\n(例2)辞書に「究極不思議呪文(パルプンテ)」を追加してよすにゃbot\n."
+                        "name" : "【 Q4.どうすれば辞書を追加できるの？ 】",
+                        "value" : "コマンド・メニュー・アクティビティ・AIで利用できるよ！\n- コマンド : /read _dict_add word:すにゃbot kana:スニャボット accent:3 priority:10 \n---"
                     },
                     {
-                        "name" : "【Q5.どうすれば辞書を削除できるの？】",
-                        "value" : "コマンド・メニュー・アクティビティ・AI機能のどれからでも利用できるよ！\n未登録の単語の場合は辞書を送信するよ\n(例1)「/read _dict_del」\n(例2)辞書から「究極不思議呪文」を削除してすにゃbot\n."
+                        "name" : "【 Q5.どうすれば辞書を削除できるの？ 】",
+                        "value" : "コマンド・メニュー・アクティビティ・AIで利用できるよ！\n- コマンド : /read _dict_del word:すにゃbot\n---"
                     },
                     {
-                        "name" : "【Q6.どうすれば読み上げの設定ができるの？】",
-                        "value" : "コマンド・メニュー・アクティビティから利用できるよ！\nギルド全体用の機能もあるから注意してね\n(例1)「/read _set_user」\n(例2)「/read _set_guild」\n."
+                        "name" : "【 Q6.どうすれば読み上げの設定ができるの？ 】",
+                        "value" : "コマンド・メニュー・アクティビティで利用できるよ！\n- コマンド : /read _set_user speaker:春日部つむぎ style:ノーマル pitch:0.00 intonation:1.00 username:すにゃ honorific:さん、\n- コマンド : /read _set_guild speaker:春日部つむぎ style:ノーマル override:false speed:1.00 pitch:0.00 intonation:1.00 volume:1.00\n---"
                     }
                 ],
                 "image" : null,
@@ -494,7 +807,14 @@
             {
                 "id" : "faq_read",
                 "placeholder" : "👉 FAQメニュー",
+                "disabled" : false,
                 "options" : [
+                    {
+                        "label" : "アクティビティ",
+                        "value" : "faq_activity",
+                        "description" : "アクティビティ機能について",
+                        "emoji" : "🚀"
+                    },
                     {
                         "label" : "AI",
                         "value" : "faq_ai",
@@ -502,10 +822,16 @@
                         "emoji" : "🤖"
                     },
                     {
-                        "label" : "おみくじ",
-                        "value" : "faq_omikuji",
-                        "description" : "おみくじ機能について",
-                        "emoji" : "🥠"
+                        "label" : "運試し",
+                        "value" : "faq_fortune",
+                        "description" : "運試し機能について",
+                        "emoji" : "🔮"
+                    },
+                    {
+                        "label" : "魚拓",
+                        "value" : "faq_gyotaku",
+                        "description" : "魚拓機能について",
+                        "emoji" : "🐟"
                     },
                     {
                         "label" : "リアクション",
@@ -524,10 +850,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "faq",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -538,11 +864,18 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
+                "label" : "戻る",
+                "id" : "faq",
+                "emoji" : "↩️",
+                "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []

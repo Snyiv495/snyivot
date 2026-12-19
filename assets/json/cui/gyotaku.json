@@ -59,32 +59,6 @@
                         "choices" : []
                     }
                 ]
-            },
-            {
-                "name" : "_self",
-                "description" : "自身の魚拓を作成します",
-                "option" : [
-                    {
-                        "type" : "string",
-                        "name" : "sentence",
-                        "description" : "任意の文章",
-                        "autocomplete" : false,
-                        "required" : true,
-                        "max" : null,
-                        "min" : null,
-                        "choices" : []
-                    },
-                    {
-                        "type" : "string",
-                        "name" : "color",
-                        "description" : "色",
-                        "autocomplete" : true,
-                        "required" : false,
-                        "max" : null,
-                        "min" : null,
-                        "choices" : []
-                    }
-                ]
             }
         ]
     }

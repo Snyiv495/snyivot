@@ -109,7 +109,7 @@ function getSystemId(trigger){
 // 引数の取得
 function getArgValue(trigger, arg){
     if(isMessage(trigger)) return trigger.args?.[arg] ?? null;
-    if(isInteraction(trigger)) return trigger.options?.get(`${arg}`)?.value ?? trigger.fields?.fields?.get(`${arg}`)?.value ?? null;
+    if(isInteraction(trigger)) return trigger.options?.get(`${arg}`)?.value ?? trigger.fields?.fields?.get(`${arg}`)?.value ?? trigger.message?.components.flatMap(row => row.components).find(comp => comp.customId?.includes(`${arg}`))?.customId?.split("@")?.[1] ?? null;
 
     throw new Error("utils.js => getArgValue() \n trigger is not message or interaction");
 }

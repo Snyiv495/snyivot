@@ -2,6 +2,7 @@
     {
         "id" : "String",
         "content" : "String || null",
+        "components" : "display || hide",
         "embeds" : [
             {
                 "title" : "String || null",
@@ -81,9 +82,10 @@
     {
         "id" : "read",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【読み上げ】",
+                "title" : "【 読み上げ 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -110,36 +112,43 @@
                     {
                         "label" : "読み上げ開始",
                         "value" : "read_start",
-                        "description" : "このチャンネルの文章の読み上げを始めます",
+                        "description" : "このチャンネルで読み上げを始めます",
                         "emoji" : "🔈"
                     },
                     {
                         "label" : "読み上げ終了",
                         "value" : "read_end",
-                        "description" : "このチャンネルの文章の読み上げを終わります",
+                        "description" : "このチャンネルの読み上げを終わります",
                         "emoji" : "🔇"
                     },
                     {
+                        "label" : "辞書確認",
+                        "value" : "read_dict_check",
+                        "description" : "辞書を確認します",
+                        "emoji" : "📔"
+                        
+                    },
+                    {
                         "label" : "辞書追加",
-                        "value" : "read_dict_add_modal",
+                        "value" : "read_modal_dict_add",
                         "description" : "辞書に新しい語句を追加します",
                         "emoji" : "📥"
                     },
                     {
                         "label" : "辞書削除",
-                        "value" : "read_dict_del_modal",
+                        "value" : "read_modal_dict_del",
                         "description" : "辞書から語句を削除します",
                         "emoji" : "📤"
                     },
                     {
                         "label" : "ユーザー設定",
-                        "value" : "read_set_user_select",
+                        "value" : "read_select_set_user",
                         "description" : "あなたの読み上げを設定します",
                         "emoji" : "🔧"
                     },
                     {
                         "label" : "ギルド設定",
-                        "value" : "read_set_guild_select",
+                        "value" : "read_select_set_guild",
                         "description" : "みんなの読み上げを設定します",
                         "emoji" : "🛠️"
                     }
@@ -148,11 +157,11 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "disabled",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
             },
             {
                 "label" : "ホーム",
@@ -162,11 +171,172 @@
                 "disabled" : false
             },
             {
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "read_select_set_user",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 ユーザー設定 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/default.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀ユーザー設定メニューを開いて\n⠀⠀⠀設定したい項目を選んでね",                
+                "fields" : [],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "read_select_set_user",
+                "placeholder" : "👉 ユーザー設定メニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "キャラクター設定",
+                        "value" : "read_pagination_user",
+                        "description" : "読み上げるキャラクターを設定します",
+                        "emoji" : "👥"
+                    },
+                    {
+                        "label" : "パラメーター設定",
+                        "value" : "read_modal_user",
+                        "description" : "キャラクターのパラメーターを設定します",
+                        "emoji" : "🗣️"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
                 "label" : "終わる",
                 "id" : "quit",
                 "emoji" : "⚠️",
                 "style" : "Danger",
                 "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "read_select_set_guild",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 ギルド設定 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/default.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀ギルド設定メニューを開いて\n⠀⠀⠀設定したい項目を選んでね",                
+                "fields" : [],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "read_select_set_guild",
+                "placeholder" : "👉 ギルド設定メニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "キャラクター設定",
+                        "value" : "read_pagination_guild",
+                        "description" : "読み上げるキャラクターを設定します",
+                        "emoji" : "👥"
+                    },
+                    {
+                        "label" : "パラメーター設定",
+                        "value" : "read_modal_set_guild",
+                        "description" : "キャラクターのパラメーターを設定します",
+                        "emoji" : "🗣️"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -176,9 +346,10 @@
     {
         "id" : "read_start",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
-                "title" : "【読み上げ開始】",
+                "title" : "【 読み上げ開始 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -201,51 +372,12 @@
         "modals" : []
     },
     {
-        "id" : "read_start_error",
+        "id" : "read_error_start",
         "content" : null,
+        "components" : "{{__COMPONENTS__}}",
         "embeds" : [
             {
-                "title" : "【読み上げ開始エラー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀読み上げ開始に失敗しちゃった...\n⠀⠀⠀こんな原因が考えられるよ",                
-                "fields" : [
-                    {
-                        "name" : "✅{{__TEXT_CHANNEL__}}について",
-                        "value" : "- テキストチャンネルでない\n- botがチャンネルのメンバーでない\n- プライベートチャンネルである"
-                    },
-                    {
-                        "name" : "✅{{__VOICE_CHANNEL__}}について",
-                        "value" : "- チャンネルに接続していない\n- botに接続・喋る権限がない\n- 制限人数を超えている"
-                    },
-                    {
-                        "name" : "✅その他",
-                        "value" : "- すでに読み上げを行っている"
-                    }
-                ],
-                "image" : null,
-                "footer" : {
-                    "text" : "requested by {{__REQUEST_USER_NAME__}}",
-                    "url" : "{{__REQUEST_USER_ICON__}}"
-                },
-                "color" : "FF0000"
-            }
-        ],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "read_start_error_ephemeral",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【読み上げ開始エラー】",
+                "title" : "【 読み上げ開始エラー 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -278,43 +410,50 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "read_start_error_ephemeral",
+                "id" : "read_error_start",
                 "placeholder" : "👉 読み上げメニュー",
                 "disabled" : false,
                 "options" : [
                     {
                         "label" : "読み上げ開始",
                         "value" : "read_start",
-                        "description" : "このチャンネルの文章の読み上げを始めます",
+                        "description" : "このチャンネルで読み上げを始めます",
                         "emoji" : "🔈"
                     },
                     {
                         "label" : "読み上げ終了",
                         "value" : "read_end",
-                        "description" : "このチャンネルの文章の読み上げを終わります",
+                        "description" : "このチャンネルの読み上げを終わります",
                         "emoji" : "🔇"
                     },
                     {
+                        "label" : "辞書確認",
+                        "value" : "read_dict_check",
+                        "description" : "辞書を確認します",
+                        "emoji" : "📔"
+                        
+                    },
+                    {
                         "label" : "辞書追加",
-                        "value" : "read_dict_add_modal",
+                        "value" : "read_modal_dict_add",
                         "description" : "辞書に新しい語句を追加します",
                         "emoji" : "📥"
                     },
                     {
                         "label" : "辞書削除",
-                        "value" : "read_dict_del_modal",
-                        "description" : "辞書に新しい語句を追加します",
+                        "value" : "read_modal_dict_del",
+                        "description" : "辞書から語句を削除します",
                         "emoji" : "📤"
                     },
                     {
                         "label" : "ユーザー設定",
-                        "value" : "read_set_user_select",
+                        "value" : "read_select_set_user",
                         "description" : "あなたの読み上げを設定します",
                         "emoji" : "🔧"
                     },
                     {
                         "label" : "ギルド設定",
-                        "value" : "read_set_guild_select",
+                        "value" : "read_select_set_guild",
                         "description" : "みんなの読み上げを設定します",
                         "emoji" : "🛠️"
                     }
@@ -323,10 +462,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -337,11 +476,18 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -351,9 +497,10 @@
     {
         "id" : "read_end",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【読み上げ終了】",
+                "title" : "【 読み上げ終了 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -376,47 +523,12 @@
         "modals" : []
     },
     {
-        "id" : "read_end_error",
+        "id" : "read_error_end",
         "content" : null,
+        "components" : "{{__COMPONENTS__}}",
         "embeds" : [
             {
-                "title" : "【読み上げ終了エラー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀読み上げ終了に失敗しちゃった...\n⠀⠀⠀こんな原因が考えられるよ",                
-                "fields" : [
-                    {
-                        "name" : "✅{{__TEXT_CHANNEL__}}について",
-                        "value" : "- 読み上げを行っていない"
-                    },
-                    {
-                        "name" : "✅{{__VOICE_CHANNEL__}}について",
-                        "value" : "- 読み上げを行っているボイスチャンネルに接続していない"
-                    }
-                ],
-                "image" : null,
-                "footer" : {
-                    "text" : "requested by {{__REQUEST_USER_NAME__}}",
-                    "url" : "{{__REQUEST_USER_ICON__}}"
-                },
-                "color" : "FF0000"
-            }
-        ],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "read_end_error_ephemeral",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【読み上げ終了エラー】",
+                "title" : "【 読み上げ終了エラー 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -445,43 +557,50 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "read_end_error_ephemeral",
+                "id" : "read_error_end",
                 "placeholder" : "👉 読み上げメニュー",
                 "disabled" : false,
                 "options" : [
                     {
                         "label" : "読み上げ開始",
                         "value" : "read_start",
-                        "description" : "このチャンネルの文章の読み上げを始めます",
+                        "description" : "このチャンネルで読み上げを始めます",
                         "emoji" : "🔈"
                     },
                     {
                         "label" : "読み上げ終了",
                         "value" : "read_end",
-                        "description" : "このチャンネルの文章の読み上げを終わります",
+                        "description" : "このチャンネルの読み上げを終わります",
                         "emoji" : "🔇"
                     },
                     {
+                        "label" : "辞書確認",
+                        "value" : "read_dict_check",
+                        "description" : "辞書を確認します",
+                        "emoji" : "📔"
+                        
+                    },
+                    {
                         "label" : "辞書追加",
-                        "value" : "read_dict_add_modal",
+                        "value" : "read_modal_dict_add",
                         "description" : "辞書に新しい語句を追加します",
                         "emoji" : "📥"
                     },
                     {
                         "label" : "辞書削除",
-                        "value" : "read_dict_del_modal",
-                        "description" : "辞書に新しい語句を追加します",
+                        "value" : "read_modal_dict_del",
+                        "description" : "辞書から語句を削除します",
                         "emoji" : "📤"
                     },
                     {
                         "label" : "ユーザー設定",
-                        "value" : "read_set_user_select",
+                        "value" : "read_select_set_user",
                         "description" : "あなたの読み上げを設定します",
                         "emoji" : "🔧"
                     },
                     {
                         "label" : "ギルド設定",
-                        "value" : "read_set_guild_select",
+                        "value" : "read_select_set_guild",
                         "description" : "みんなの読み上げを設定します",
                         "emoji" : "🛠️"
                     }
@@ -490,10 +609,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -504,11 +623,133 @@
                 "disabled" : false
             },
             {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+
+    {
+        "id" : "read_dict_check",
+        "content" : null,
+        "components" : "{{__COMPONENTS__}}",
+        "embeds" : [
+            {
+                "title" : "【 辞書確認 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/happy.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀辞書を取り出したよ！\n⠀⠀⠀\"左が語句\",\"右が読み方\"\n⠀⠀⠀だよ",
+                "fields" : [],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [
+            {
+                "name" : "{{__CSV_NAME__}}",
+                "path" : null,
+                "base64" : "{{__CSV_BASE64__}}"
+            }
+        ],
+        "menus" : [
+            {
+                "id" : "read_dict_check",
+                "placeholder" : "👉 読み上げメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "読み上げ開始",
+                        "value" : "read_start",
+                        "description" : "このチャンネルで読み上げを始めます",
+                        "emoji" : "🔈"
+                    },
+                    {
+                        "label" : "読み上げ終了",
+                        "value" : "read_end",
+                        "description" : "このチャンネルの読み上げを終わります",
+                        "emoji" : "🔇"
+                    },
+                    {
+                        "label" : "辞書確認",
+                        "value" : "read_dict_check",
+                        "description" : "辞書を確認します",
+                        "emoji" : "📔"
+                        
+                    },
+                    {
+                        "label" : "辞書追加",
+                        "value" : "read_modal_dict_add",
+                        "description" : "辞書に新しい語句を追加します",
+                        "emoji" : "📥"
+                    },
+                    {
+                        "label" : "辞書削除",
+                        "value" : "read_modal_dict_del",
+                        "description" : "辞書から語句を削除します",
+                        "emoji" : "📤"
+                    },
+                    {
+                        "label" : "ユーザー設定",
+                        "value" : "read_select_set_user",
+                        "description" : "あなたの読み上げを設定します",
+                        "emoji" : "🔧"
+                    },
+                    {
+                        "label" : "ギルド設定",
+                        "value" : "read_select_set_guild",
+                        "description" : "みんなの読み上げを設定します",
+                        "emoji" : "🛠️"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
                 "label" : "終わる",
                 "id" : "quit",
                 "emoji" : "⚠️",
                 "style" : "Danger",
                 "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -518,16 +759,17 @@
     {
         "id" : "read_dict_add",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【辞書追加】",
+                "title" : "【 辞書追加 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
                     "path" : "tsumugi/correct.png",
                     "base64" : null
                 },
-                "description" : "🗨️⠀辞書に「{{__WORD__}}({{__KANA__}})」を登録したよ",                
+                "description" : "🗨️⠀「 {{__WORD__}} ({{__KANA__}}) 」\n⠀⠀⠀を辞書に登録したよ",
                 "fields" : [],
                 "image" : null,
                 "footer" : {
@@ -543,21 +785,135 @@
         "modals" : []
     },
     {
-        "id" : "read_dict_add_modal",
+        "id" : "read_error_dict_add",
         "content" : null,
+        "components" : "{{__COMPONENTS__}}",
+        "embeds" : [
+            {
+                "title" : "【 辞書追加エラー 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/sad.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀辞書の追加に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
+                "fields" : [
+                    {
+                        "name" : "💡Tips",
+                        "value" : "- 何度も同じエラーが出るときは時間をおいて試してください"
+                    }
+                ],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "FF0000"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "read_error_dict_add",
+                "placeholder" : "👉 読み上げメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "読み上げ開始",
+                        "value" : "read_start",
+                        "description" : "このチャンネルで読み上げを始めます",
+                        "emoji" : "🔈"
+                    },
+                    {
+                        "label" : "読み上げ終了",
+                        "value" : "read_end",
+                        "description" : "このチャンネルの読み上げを終わります",
+                        "emoji" : "🔇"
+                    },
+                    {
+                        "label" : "辞書確認",
+                        "value" : "read_dict_check",
+                        "description" : "辞書を確認します",
+                        "emoji" : "📔"
+                        
+                    },
+                    {
+                        "label" : "辞書追加",
+                        "value" : "read_modal_dict_add",
+                        "description" : "辞書に新しい語句を追加します",
+                        "emoji" : "📥"
+                    },
+                    {
+                        "label" : "辞書削除",
+                        "value" : "read_modal_dict_del",
+                        "description" : "辞書から語句を削除します",
+                        "emoji" : "📤"
+                    },
+                    {
+                        "label" : "ユーザー設定",
+                        "value" : "read_select_set_user",
+                        "description" : "あなたの読み上げを設定します",
+                        "emoji" : "🔧"
+                    },
+                    {
+                        "label" : "ギルド設定",
+                        "value" : "read_select_set_guild",
+                        "description" : "みんなの読み上げを設定します",
+                        "emoji" : "🛠️"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "read_modal_dict_add",
+        "content" : null,
+        "components" : "hide",
         "embeds" : [],
         "files" : [],
         "menus" : [],
         "buttons" : [],
         "modals" : [
             {
-                "title" : "【辞書追加入力フォーム】",
+                "title" : "【 辞書追加入力フォーム 】",
                 "id" : "read_dict_add",
                 "inputs" : [
                     {
                         "label" : "語句",
                         "id" : "word",
-                        "placeholder" : "hogehoge",
+                        "placeholder" : "入力欄",
                         "style" : "Short",
                         "max" : 10,
                         "min" : 1,
@@ -566,9 +922,9 @@
                     {
                         "label" : "読み方",
                         "id" : "kana",
-                        "placeholder" : "ホゲホゲ",
+                        "placeholder" : "ニュウリョクラン",
                         "style" : "Short",
-                        "max" : 10,
+                        "max" : 20,
                         "min" : 1,
                         "required" : true
                     },
@@ -594,144 +950,15 @@
             }
         ]
     },
-    {
-        "id" : "read_dict_add_error",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【辞書追加エラー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀辞書の追加に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
-                "fields" : [
-                    {
-                        "name" : "💡Tips",
-                        "value" : "- 何度も同じエラーが出るときは時間をおいて試してください"
-                    }
-                ],
-                "image" : null,
-                "footer" : {
-                    "text" : "requested by {{__REQUEST_USER_NAME__}}",
-                    "url" : "{{__REQUEST_USER_ICON__}}"
-                },
-                "color" : "FF0000"
-            }
-        ],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "read_dict_add_error_ephemeral",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【辞書追加エラー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀辞書の追加に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
-                "fields" : [
-                    {
-                        "name" : "💡Tips",
-                        "value" : "- 何度も同じエラーが出るときは時間をおいて試してください"
-                    }
-                ],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "FF0000"
-            }
-        ],
-        "files" : [],
-        "menus" : [
-            {
-                "id" : "read_dict_add_error_ephemeral",
-                "placeholder" : "👉 読み上げメニュー",
-                "disabled" : false,
-                "options" : [
-                    {
-                        "label" : "読み上げ開始",
-                        "value" : "read_start",
-                        "description" : "このチャンネルの文章の読み上げを始めます",
-                        "emoji" : "🔈"
-                    },
-                    {
-                        "label" : "読み上げ終了",
-                        "value" : "read_end",
-                        "description" : "このチャンネルの文章の読み上げを終わります",
-                        "emoji" : "🔇"
-                    },
-                    {
-                        "label" : "辞書追加",
-                        "value" : "read_dict_add_modal",
-                        "description" : "辞書に新しい語句を追加します",
-                        "emoji" : "📥"
-                    },
-                    {
-                        "label" : "辞書削除",
-                        "value" : "read_dict_del_modal",
-                        "description" : "辞書に新しい語句を追加します",
-                        "emoji" : "📤"
-                    },
-                    {
-                        "label" : "ユーザー設定",
-                        "value" : "read_set_user_select",
-                        "description" : "あなたの読み上げを設定します",
-                        "emoji" : "🔧"
-                    },
-                    {
-                        "label" : "ギルド設定",
-                        "value" : "read_set_guild_select",
-                        "description" : "みんなの読み上げを設定します",
-                        "emoji" : "🛠️"
-                    }
-                ]
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
 
 
     {
         "id" : "read_dict_del",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【辞書削除】",
+                "title" : "【 辞書削除 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -754,21 +981,135 @@
         "modals" : []
     },
     {
-        "id" : "read_dict_del_modal",
+        "id" : "read_error_dict_del",
         "content" : null,
+        "components" : "{{__COMPONENTS__}}",
+        "embeds" : [
+            {
+                "title" : "【 辞書削除エラー 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/sad.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀辞書の削除に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
+                "fields" : [
+                    {
+                        "name" : "💡Tips",
+                        "value" : "- 削除する語句が辞書に登録されていないときはエラーになるよ"
+                    }
+                ],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "FF0000"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "read_error_dict_del",
+                "placeholder" : "👉 読み上げメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "読み上げ開始",
+                        "value" : "read_start",
+                        "description" : "このチャンネルで読み上げを始めます",
+                        "emoji" : "🔈"
+                    },
+                    {
+                        "label" : "読み上げ終了",
+                        "value" : "read_end",
+                        "description" : "このチャンネルの読み上げを終わります",
+                        "emoji" : "🔇"
+                    },
+                    {
+                        "label" : "辞書確認",
+                        "value" : "read_dict_check",
+                        "description" : "辞書を確認します",
+                        "emoji" : "📔"
+                        
+                    },
+                    {
+                        "label" : "辞書追加",
+                        "value" : "read_modal_dict_add",
+                        "description" : "辞書に新しい語句を追加します",
+                        "emoji" : "📥"
+                    },
+                    {
+                        "label" : "辞書削除",
+                        "value" : "read_modal_dict_del",
+                        "description" : "辞書から語句を削除します",
+                        "emoji" : "📤"
+                    },
+                    {
+                        "label" : "ユーザー設定",
+                        "value" : "read_select_set_user",
+                        "description" : "あなたの読み上げを設定します",
+                        "emoji" : "🔧"
+                    },
+                    {
+                        "label" : "ギルド設定",
+                        "value" : "read_select_set_guild",
+                        "description" : "みんなの読み上げを設定します",
+                        "emoji" : "🛠️"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "read_modal_dict_del",
+        "content" : null,
+        "components" : "hide",
         "embeds" : [],
         "files" : [],
         "menus" : [],
         "buttons" : [],
         "modals" : [
             {
-                "title" : "【辞書削除入力フォーム】",
+                "title" : "【 辞書削除入力フォーム 】",
                 "id" : "read_dict_del",
                 "inputs" : [
                     {
                         "label" : "語句",
                         "id" : "word",
-                        "placeholder" : "hogehoge",
+                        "placeholder" : "入力欄",
                         "style" : "Short",
                         "max" : 10,
                         "min" : 1,
@@ -778,291 +1119,26 @@
             }
         ]
     },
-    {
-        "id" : "read_dict_del_send_csv",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【辞書送信】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀いま登録されてる辞書はこんな感じだよ\n⠀⠀⠀辞書にない語句は削除できないよ",                
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : "requested by {{__REQUEST_USER_NAME__}}",
-                    "url" : "{{__REQUEST_USER_ICON__}}"
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__CSV_NAME__}}",
-                "path" : null,
-                "base64" : "{{__CSV_BASE64__}}"
-            }
-        ],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "read_dict_del_send_csv_ephemeral",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【辞書送信】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀いま登録されてる辞書はこんな感じだよ\n⠀⠀⠀辞書にない語句は削除できないよ",                
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__CSV_NAME__}}",
-                "path" : null,
-                "base64" : "{{__CSV_BASE64__}}"
-            }
-        ],
-        "menus" : [
-            {
-                "id" : "read_dict_del_send_csv_ephemeral",
-                "placeholder" : "👉 読み上げメニュー",
-                "disabled" : false,
-                "options" : [
-                    {
-                        "label" : "読み上げ開始",
-                        "value" : "read_start",
-                        "description" : "このチャンネルの文章の読み上げを始めます",
-                        "emoji" : "🔈"
-                    },
-                    {
-                        "label" : "読み上げ終了",
-                        "value" : "read_end",
-                        "description" : "このチャンネルの文章の読み上げを終わります",
-                        "emoji" : "🔇"
-                    },
-                    {
-                        "label" : "辞書追加",
-                        "value" : "read_dict_add_modal",
-                        "description" : "辞書に新しい語句を追加します",
-                        "emoji" : "📥"
-                    },
-                    {
-                        "label" : "辞書削除",
-                        "value" : "read_dict_del_modal",
-                        "description" : "辞書に新しい語句を追加します",
-                        "emoji" : "📤"
-                    },
-                    {
-                        "label" : "ユーザー設定",
-                        "value" : "read_set_user_select",
-                        "description" : "あなたの読み上げを設定します",
-                        "emoji" : "🔧"
-                    },
-                    {
-                        "label" : "ギルド設定",
-                        "value" : "read_set_guild_select",
-                        "description" : "みんなの読み上げを設定します",
-                        "emoji" : "🛠️"
-                    }
-                ]
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "read_dict_del_error",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【辞書削除エラー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀辞書の削除に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
-                "fields" : [
-                    {
-                        "name" : "💡Tips",
-                        "value" : "- 何度も同じエラーが出るときは時間をおいて試してください"
-                    }
-                ],
-                "image" : null,
-                "footer" : {
-                    "text" : "requested by {{__REQUEST_USER_NAME__}}",
-                    "url" : "{{__REQUEST_USER_ICON__}}"
-                },
-                "color" : "FF0000"
-            }
-        ],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "read_dict_del_error_ephemeral",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【辞書削除エラー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀辞書の削除に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
-                "fields" : [
-                    {
-                        "name" : "💡Tips",
-                        "value" : "- 何度も同じエラーが出るときは時間をおいて試してください"
-                    }
-                ],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "FF0000"
-            }
-        ],
-        "files" : [],
-        "menus" : [
-            {
-                "id" : "read_dict_del_error_ephemeral",
-                "placeholder" : "👉 読み上げメニュー",
-                "disabled" : false,
-                "options" : [
-                    {
-                        "label" : "読み上げ開始",
-                        "value" : "read_start",
-                        "description" : "このチャンネルの文章の読み上げを始めます",
-                        "emoji" : "🔈"
-                    },
-                    {
-                        "label" : "読み上げ終了",
-                        "value" : "read_end",
-                        "description" : "このチャンネルの文章の読み上げを終わります",
-                        "emoji" : "🔇"
-                    },
-                    {
-                        "label" : "辞書追加",
-                        "value" : "read_dict_add_modal",
-                        "description" : "辞書に新しい語句を追加します",
-                        "emoji" : "📥"
-                    },
-                    {
-                        "label" : "辞書削除",
-                        "value" : "read_dict_del_modal",
-                        "description" : "辞書に新しい語句を追加します",
-                        "emoji" : "📤"
-                    },
-                    {
-                        "label" : "ユーザー設定",
-                        "value" : "read_set_user_select",
-                        "description" : "あなたの読み上げを設定します",
-                        "emoji" : "🔧"
-                    },
-                    {
-                        "label" : "ギルド設定",
-                        "value" : "read_set_guild_select",
-                        "description" : "みんなの読み上げを設定します",
-                        "emoji" : "🛠️"
-                    }
-                ]
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
 
 
     {
         "id" : "read_set_user",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【ユーザー設定完了】",
+                "title" : "【 ユーザー設定完了 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
                     "path" : "tsumugi/happy.png",
                     "base64" : null
                 },
-                "description" : "🗨️ こんな感じでユーザーの設定を保存したよ",                
+                "description" : "🗨️ ユーザー設定の保存が完了したよ！",                
                 "fields" : [
                     {
                         "name" : "キャラクター",
-                        "value" : "- {{__SPEAKER__}}"
-                    },
-                    {
-                        "name" : "スタイル",
-                        "value" : "- {{__STYLE__}}"
+                        "value" : "- {{__SPEAKER_NAME__}} ({{__STYLE_NAME__}})"
                     },
                     {
                         "name" : "読み上げの高さ",
@@ -1075,6 +1151,10 @@
                     {
                         "name" : "名前の読み方",
                         "value" : "- {{__USERNAME__}}"
+                    },
+                    {
+                        "name" : "敬称",
+                        "value" : "- {{__HONORIFIC__}}"
                     }
                 ],
                 "image" : null,
@@ -1093,27 +1173,35 @@
                 "disabled" : false,
                 "options" : [
                     {
-                        "label" : "スピーカー設定",
-                        "value" : "read_set_user_speaker",
-                        "description" : "読み上げるスピーカーを設定します",
+                        "label" : "キャラクター設定",
+                        "value" : "read_pagination_user",
+                        "description" : "読み上げるキャラクターを設定します",
                         "emoji" : "👥"
                     },
                     {
-                        "label" : "スタイル設定",
-                        "value" : "read_set_user_style",
-                        "description" : "スピーカーのスタイルを設定します",
-                        "emoji" : "👤"
-                    },
-                    {
                         "label" : "パラメーター設定",
-                        "value" : "read_set_user_parameters_modal",
-                        "description" : "読み上げ方を設定します",
+                        "value" : "read_modal_user",
+                        "description" : "キャラクターのパラメーターを設定します",
                         "emoji" : "🗣️"
                     }
                 ]
             }
         ],
         "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
             {
                 "label" : "戻る",
                 "id" : "read",
@@ -1122,280 +1210,22 @@
                 "disabled" : false
             },
             {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
     },
     {
-        "id" : "read_set_user_select",
+        "id" : "read_error_set_user",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【ユーザー設定】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀ユーザー設定メニューを開いて\n⠀⠀⠀設定したい項目を選んでね",                
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [],
-        "menus" : [
-            {
-                "id" : "read_set_user_select",
-                "placeholder" : "👉 ユーザー設定メニュー",
-                "disabled" : false,
-                "options" : [
-                    {
-                        "label" : "スピーカー設定",
-                        "value" : "read_set_user_speaker",
-                        "description" : "読み上げるスピーカーを設定します",
-                        "emoji" : "👥"
-                    },
-                    {
-                        "label" : "スタイル設定",
-                        "value" : "read_set_user_style",
-                        "description" : "スピーカーのスタイルを設定します",
-                        "emoji" : "👤"
-                    },
-                    {
-                        "label" : "パラメーター設定",
-                        "value" : "read_set_user_parameters_modal",
-                        "description" : "読み上げ方を設定します",
-                        "emoji" : "🗣️"
-                    }
-                ]
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "read_set_user_speaker",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ユーザー設定＠スピーカー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀スピーカー設定メニューを開いて\n⠀⠀⠀好きなスピーカーを選んでね\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",                
-                "fields" : [],
-                "image" : "attachment://{{__ICON_NAME__}}",
-                "footer" : {
-                    "text" : "🔼 前のページへ\n✅ スピーカーの決定\n🔘 スピーカーの選択\n🔽 次のページへ",
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__ICON_NAME__}}",
-                "path" : null,
-                "base64" : "{{__ICON_BASE64__}}"
-            },
-            {
-                "name" : "{{__VOICE_SAMPLE_NAME__}}",
-                "path" : null,
-                "base64" : "{{__VOICE_SAMPLE_BASE64__}}"
-            }
-        ],
-        "menus" : [
-            {
-                "id" : "read_set_user_speaker@{{__SPEAKER_UUID__}}",
-                "placeholder" : "👉 スピーカー設定メニュー",
-                "disabled" : false,
-                "options" : []
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read_set_user_select",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "read_set_user_style",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ユーザー設定＠スタイル】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀スタイル設定メニューを開いて\n⠀⠀⠀好きなスタイルを選んでね\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",                
-                "fields" : [],
-                "image" : "attachment://{{__ICON_NAME__}}",
-                "footer" : {
-                    "text" : "🔼 前のページへ\n✅ スピーカーの決定\n🔘 スピーカーの選択\n🔽 次のページへ",
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__ICON_NAME__}}",
-                "path" : null,
-                "base64" : "{{__ICON_BASE64__}}"
-            },
-            {
-                "name" : "{{__VOICE_SAMPLE_NAME__}}",
-                "path" : null,
-                "base64" : "{{__VOICE_SAMPLE_BASE64__}}"
-            }
-        ],
-        "menus" : [
-            {
-                "id" : "read_set_user_style@{{__STYLE_ID__}}",
-                "placeholder" : "👉 スタイル設定メニュー",
-                "disabled" : false,
-                "options" : []
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read_set_user_select",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "read_set_user_parameters_modal",
-        "content" : null,
-        "embeds" : [],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : [
-            {
-                "title" : "【ユーザー設定＠パラメーター入力フォーム】",
-                "id" : "read_set_user",
-                "inputs" : [
-                    {
-                        "label" : "音程",
-                        "id" : "pitch",
-                        "placeholder" : "0.0",
-                        "style" : "Short",
-                        "max" : 5,
-                        "min" : 1,
-                        "required" : false
-                    },
-                    {
-                        "label" : "抑揚",
-                        "id" : "intonation",
-                        "placeholder" : "1.0",
-                        "style" : "Short",
-                        "max" : 5,
-                        "min" : 1,
-                        "required" : false
-                    },
-                    {
-                        "label" : "読み上げるユーザー名",
-                        "id" : "username",
-                        "placeholder" : "hogehoge",
-                        "style" : "Short",
-                        "max" : 10,
-                        "min" : 1,
-                        "required" : false
-                    }
-                ]
-            }
-        ]
-    }, 
-    {
-        "id" : "read_set_user_error_ephemeral",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ユーザー設定エラー】",
+                "title" : "【 ユーザー設定エラー 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -1415,26 +1245,20 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "read_set_user_error_ephemeral",
+                "id" : "read_error_set_user",
                 "placeholder" : "👉 ユーザー設定メニュー",
                 "disabled" : false,
                 "options" : [
                     {
-                        "label" : "スピーカー設定",
-                        "value" : "read_set_user_speaker",
-                        "description" : "読み上げるスピーカーを設定します",
+                        "label" : "キャラクター設定",
+                        "value" : "read_pagination_user",
+                        "description" : "読み上げるキャラクターを設定します",
                         "emoji" : "👥"
                     },
                     {
-                        "label" : "スタイル設定",
-                        "value" : "read_set_user_style",
-                        "description" : "スピーカーのスタイルを設定します",
-                        "emoji" : "👤"
-                    },
-                    {
                         "label" : "パラメーター設定",
-                        "value" : "read_set_user_parameters_modal",
-                        "description" : "読み上げ方を設定します",
+                        "value" : "read_modal_user",
+                        "description" : "キャラクターのパラメーターを設定します",
                         "emoji" : "🗣️"
                     }
                 ]
@@ -1442,10 +1266,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -1456,41 +1280,179 @@
                 "disabled" : false
             },
             {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "read_pagination_user",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 ユーザー設定@キャラクター選択画面 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/think.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀スピーカー(スタイル)設定メニューを開いて\n⠀⠀⠀好きなキャラクターを選んだら決定を押してね\n⠀⠀⠀\n▼選択中のキャラクター\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",
+                "fields" : [],
+                "image" : "attachment://{{__ICON_NAME__}}",
+                "footer" : {
+                    "text" : "🔼 前のページへ\n⚫ 未選択\n🟡 選択中\n🔽 次のページへ\n✅ キャラクターの決定",
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [
+            {
+                "name" : "{{__ICON_NAME__}}",
+                "path" : null,
+                "base64" : "{{__ICON_BASE64__}}"
+            },
+            {
+                "name" : "{{__VOICE_SAMPLE_NAME__}}",
+                "path" : null,
+                "base64" : "{{__VOICE_SAMPLE_BASE64__}}"
+            }
+        ],
+        "menus" : [
+            {
+                "id" : "read_pagination_user_speaker@{{__SPEAKER_UUID__}}",
+                "placeholder" : "👉 スピーカー選択メニュー",
+                "disabled" : false,
+                "options" : []
+            },
+            {
+                "id" : "read_pagination_user_style@{{__STYLE_ID__}}",
+                "placeholder" : "👉 スタイル選択メニュー",
+                "disabled" : false,
+                "options" : []
+            }
+        ],
+        "buttons" : [
+            {
                 "label" : "終わる",
                 "id" : "quit",
                 "emoji" : "⚠️",
                 "style" : "Danger",
                 "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "read_select_set_user",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "read_set_user@{{__SPEAKER_UUID__}}_{{__STYLE_ID__}}",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : false
             }
         ],
         "modals" : []
+    },
+    {
+        "id" : "read_modal_user",
+        "content" : null,
+        "components" : "hide",
+        "embeds" : [],
+        "files" : [],
+        "menus" : [],
+        "buttons" : [],
+        "modals" : [
+            {
+                "title" : "【 ユーザー設定＠パラメーター入力フォーム 】",
+                "id" : "read_set_user",
+                "inputs" : [
+                    {
+                        "label" : "音程",
+                        "id" : "pitch",
+                        "placeholder" : "0.0 (半角数字)",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 1,
+                        "required" : false
+                    },
+                    {
+                        "label" : "抑揚",
+                        "id" : "intonation",
+                        "placeholder" : "1.0 (半角数字)",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 1,
+                        "required" : false
+                    },
+                    {
+                        "label" : "読み上げるユーザー名",
+                        "id" : "username",
+                        "placeholder" : "入力欄",
+                        "style" : "Short",
+                        "max" : 10,
+                        "min" : 1,
+                        "required" : false
+                    },
+                    {
+                        "label" : "読み上げる敬称",
+                        "id" : "honorific",
+                        "placeholder" : "入力欄",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 1,
+                        "required" : false
+                    }
+                ]
+            }
+        ]
     },
 
 
     {
         "id" : "read_set_guild",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
-                "title" : "【ギルド設定完了】",
+                "title" : "【 ギルド設定完了 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
                     "path" : "tsumugi/happy.png",
                     "base64" : null
                 },
-                "description" : "🗨️ こんな感じでギルドの設定を保存したよ",                
+                "description" : "🗨️ ギルド設定の保存が完了したよ！",                
                 "fields" : [
                     {
                         "name" : "キャラクター",
-                        "value" : "- {{__SPEAKER__}}"
+                        "value" : "- {{__SPEAKER__}} ({{__STYLE__}})"
                     },
                     {
-                        "name" : "スタイル",
-                        "value" : "- {{__STYLE__}}"
-                    },
-                    {
-                        "name" : "設定の固定",
+                        "name" : "設定の固定化",
                         "value" : "- {{__OVERRIDE__}}"
                     },
                     {
@@ -1524,281 +1486,12 @@
         "modals" : []
     },
     {
-        "id" : "read_set_guild_select",
+        "id" : "read_error_set_guild",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【ギルド設定】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀ギルド設定メニューを開いて\n⠀⠀⠀設定したい項目を選んでね",                
-                "fields" : [],
-                "image" : null,
-                "footer" : {
-                    "text" : null,
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [],
-        "menus" : [
-            {
-                "id" : "read_set_guild_select",
-                "placeholder" : "👉 ギルド設定メニュー",
-                "disabled" : false,
-                "options" : [
-                    {
-                        "label" : "スピーカー設定",
-                        "value" : "read_set_guild_speaker",
-                        "description" : "読み上げるスピーカーを設定します",
-                        "emoji" : "👥"
-                    },
-                    {
-                        "label" : "スタイル設定",
-                        "value" : "read_set_guild_style",
-                        "description" : "スピーカーのスタイルを設定します",
-                        "emoji" : "👤"
-                    },
-                    {
-                        "label" : "パラメーター設定",
-                        "value" : "read_set_guild_parameters_modal",
-                        "description" : "読み上げ方を設定します",
-                        "emoji" : "🗣️"
-                    }
-                ]
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "read_set_guild_speaker",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ギルド設定＠スピーカー】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀スピーカー設定メニューを開いて\n⠀⠀⠀好きなスピーカーを選んでね\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",                
-                "fields" : [],
-                "image" : "attachment://{{__ICON_NAME__}}",
-                "footer" : {
-                    "text" : "🔼 前のページへ\n✅ スピーカーの決定\n🔘 スピーカーの選択\n🔽 次のページへ",
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__ICON_NAME__}}",
-                "path" : null,
-                "base64" : "{{__ICON_BASE64__}}"
-            },
-            {
-                "name" : "{{__VOICE_SAMPLE_NAME__}}",
-                "path" : null,
-                "base64" : "{{__VOICE_SAMPLE_BASE64__}}"
-            }
-        ],
-        "menus" : [
-            {
-                "id" : "read_set_guild_speaker@{{__SPEAKER_UUID__}}",
-                "placeholder" : "👉 スピーカー設定メニュー",
-                "disabled" : false,
-                "options" : []
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read_set_guild_select",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "read_set_guild_style",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ギルド設定＠スタイル】",
-                "url" : null,
-                "thumbnail" : {
-                    "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
-                    "base64" : null
-                },
-                "description" : "🗨️⠀スタイル設定メニューを開いて\n⠀⠀⠀好きなスタイルを選んでね\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",                
-                "fields" : [],
-                "image" : "attachment://{{__ICON_NAME__}}",
-                "footer" : {
-                    "text" : "🔼 前のページへ\n✅ スピーカーの決定\n🔘 スピーカーの選択\n🔽 次のページへ",
-                    "url" : null
-                },
-                "color" : "00FF00"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__ICON_NAME__}}",
-                "path" : null,
-                "base64" : "{{__ICON_BASE64__}}"
-            },
-            {
-                "name" : "{{__VOICE_SAMPLE_NAME__}}",
-                "path" : null,
-                "base64" : "{{__VOICE_SAMPLE_BASE64__}}"
-            }
-        ],
-        "menus" : [
-            {
-                "id" : "read_set_guild_style@{{__STYLE_ID__}}",
-                "placeholder" : "👉 スタイル設定メニュー",
-                "disabled" : false,
-                "options" : []
-            }
-        ],
-        "buttons" : [
-            {
-                "label" : "戻る",
-                "id" : "read_set_guild_select",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "ホーム",
-                "id" : "home",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : false
-            },
-            {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
-            }
-        ],
-        "modals" : []
-    },
-    {
-        "id" : "read_set_guild_parameters_modal",
-        "content" : null,
-        "embeds" : [],
-        "files" : [],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : [
-            {
-                "title" : "【ギルド設定＠パラメーター入力フォーム】",
-                "id" : "read_set_guild",
-                "inputs" : [
-                    {
-                        "label" : "速度",
-                        "id" : "speed",
-                        "placeholder" : "1.0",
-                        "style" : "Short",
-                        "max" : 5,
-                        "min" : 1,
-                        "required" : false
-                    },
-                    {
-                        "label" : "音程",
-                        "id" : "pitch",
-                        "placeholder" : "0.0",
-                        "style" : "Short",
-                        "max" : 5,
-                        "min" : 1,
-                        "required" : false
-                    },
-                    {
-                        "label" : "抑揚",
-                        "id" : "intonation",
-                        "placeholder" : "1.0",
-                        "style" : "Short",
-                        "max" : 5,
-                        "min" : 1,
-                        "required" : false
-                    },
-                    {
-                        "label" : "音量",
-                        "id" : "volume",
-                        "placeholder" : "1.0",
-                        "style" : "Short",
-                        "max" : 5,
-                        "min" : 1,
-                        "required" : false
-                    },
-                    {
-                        "label" : "読み上げ設定を上書きする",
-                        "id" : "override",
-                        "placeholder" : "y/n",
-                        "style" : "Short",
-                        "max" : 3,
-                        "min" : 1,
-                        "required" : false
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "id" : "read_set_guild_error_ephemeral",
-        "content" : null,
-        "embeds" : [
-            {
-                "title" : "【ギルド設定エラー】",
+                "title" : "【 ギルド設定エラー 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -1818,26 +1511,20 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "read_set_guild_error_ephemeral",
+                "id" : "read_error_set_guild",
                 "placeholder" : "👉 ギルド設定メニュー",
                 "disabled" : false,
                 "options" : [
                     {
-                        "label" : "スピーカー設定",
-                        "value" : "read_set_guild_speaker",
-                        "description" : "読み上げるスピーカーを設定します",
+                        "label" : "キャラクター設定",
+                        "value" : "read_pagination_guild",
+                        "description" : "読み上げるキャラクターを設定します",
                         "emoji" : "👥"
                     },
                     {
-                        "label" : "スタイル設定",
-                        "value" : "read_set_guild_style",
-                        "description" : "スピーカーのスタイルを設定します",
-                        "emoji" : "👤"
-                    },
-                    {
                         "label" : "パラメーター設定",
-                        "value" : "read_set_guild_parameters_modal",
-                        "description" : "読み上げ方を設定します",
+                        "value" : "read_modal_set_guild",
+                        "description" : "キャラクターのパラメーターを設定します",
                         "emoji" : "🗣️"
                     }
                 ]
@@ -1845,10 +1532,10 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "read",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -1859,23 +1546,174 @@
                 "disabled" : false
             },
             {
+                "label" : "戻る",
+                "id" : "read",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "read_pagination_guild",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 ギルド設定＠キャラクター選択画面 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/think.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀スピーカー(スタイル)設定メニューを開いて\n⠀⠀⠀好きなキャラクターを選んだら決定を押してね\n⠀⠀⠀\n▼選択中のキャラクター\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",
+                "fields" : [],
+                "image" : "attachment://{{__ICON_NAME__}}",
+                "footer" : {
+                    "text" : "🔼 前のページへ\n⚫ 未選択\n🟡 選択中\n🔽 次のページへ\n✅ キャラクターの決定",
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [
+            {
+                "name" : "{{__ICON_NAME__}}",
+                "path" : null,
+                "base64" : "{{__ICON_BASE64__}}"
+            },
+            {
+                "name" : "{{__VOICE_SAMPLE_NAME__}}",
+                "path" : null,
+                "base64" : "{{__VOICE_SAMPLE_BASE64__}}"
+            }
+        ],
+        "menus" : [
+            {
+                "id" : "read_pagination_guild_speaker@{{__SPEAKER_UUID__}}",
+                "placeholder" : "👉 スピーカー選択メニュー",
+                "disabled" : false,
+                "options" : []
+            },
+            {
+                "id" : "read_pagination_guild_style@{{__STYLE_ID__}}",
+                "placeholder" : "👉 スタイル選択メニュー",
+                "disabled" : false,
+                "options" : []
+            }
+        ],
+        "buttons" : [
+            {
                 "label" : "終わる",
                 "id" : "quit",
                 "emoji" : "⚠️",
                 "style" : "Danger",
                 "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "read_select_set_guild",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "read_set_guild@{{__SPEAKER_UUID__}}_{{__STYLE_ID__}}",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : false
             }
         ],
         "modals" : []
+    },
+    {
+        "id" : "read_modal_set_guild",
+        "content" : null,
+        "components" : "hide",
+        "embeds" : [],
+        "files" : [],
+        "menus" : [],
+        "buttons" : [],
+        "modals" : [
+            {
+                "title" : "【 ギルド設定＠パラメーター入力フォーム 】",
+                "id" : "read_set_guild",
+                "inputs" : [
+                    {
+                        "label" : "速度",
+                        "id" : "speed",
+                        "placeholder" : "1.0 (半角数字)",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 1,
+                        "required" : false
+                    },
+                    {
+                        "label" : "音程",
+                        "id" : "pitch",
+                        "placeholder" : "0.0 (半角数字)",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 1,
+                        "required" : false
+                    },
+                    {
+                        "label" : "抑揚",
+                        "id" : "intonation",
+                        "placeholder" : "1.0 (半角数字)",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 1,
+                        "required" : false
+                    },
+                    {
+                        "label" : "音量",
+                        "id" : "volume",
+                        "placeholder" : "1.0 (半角数字)",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 1,
+                        "required" : false
+                    },
+                    {
+                        "label" : "読み上げ設定を上書きする",
+                        "id" : "override",
+                        "placeholder" : "True/False",
+                        "style" : "Short",
+                        "max" : 5,
+                        "min" : 4,
+                        "required" : false
+                    }
+                ]
+            }
+        ]
     },
 
 
     {
         "id" : "read_voice_auto_end",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
-                "title" : "【読み上げ自動終了】",
+                "title" : "【 読み上げ自動終了 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -1900,9 +1738,10 @@
     {
         "id" : "read_voice_manual_kick",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
-                "title" : "【読み上げ強制終了】",
+                "title" : "【 読み上げ強制終了 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -1927,9 +1766,10 @@
     {
         "id" : "read_voice_manual_move",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
-                "title" : "【読み上げ場所移動】",
+                "title" : "【 読み上げ場所移動 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",

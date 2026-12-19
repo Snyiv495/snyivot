@@ -2,6 +2,7 @@
     {
         "id" : "String",
         "content" : "String || null",
+        "components" : "display || hide",
         "embeds" : [
             {
                 "title" : "String || null",
@@ -81,6 +82,7 @@
     {
         "id" : "mention",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
                 "title" : "すにゃBot",
@@ -94,12 +96,12 @@
                 "fields" : [
                     {
                         "name" : "ℹ️ 更新情報",
-                        "value" : "- 1.6.7 おみくじの表示内容変更\n- 1.6.6 AI機能の改修\n - 1.6.5 アクティビティボタン追加\n- 1.6.4 スラッシュコマンドとメニューの追加"
+                        "value" : "-1.6.9 読み上げ遅延が若干改善したかも\n - 1.6.7 おみくじの表示内容変更\n- 1.6.6 AI機能の改修\n - 1.6.5 アクティビティボタン追加\n- 1.6.4 スラッシュコマンドとメニューの追加"
                     }
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.8\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.10\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -109,16 +111,16 @@
         "menus" : [],
         "buttons" : [
             {
-                "label" : "開始",
+                "label" : "メニューで操作",
                 "id" : "home",
-                "emoji" : "🛎️",
-                "style" : "Primary",
+                "emoji" : "🗃️",
+                "style" : "Secondary",
                 "disabled" : false
             },
             {
-                "label" : "アクティビティ",
+                "label" : "アクティビティで操作",
                 "id" : "activity_launch",
-                "emoji" : "💠",
+                "emoji" : "🚀",
                 "style" : "Secondary",
                 "disabled" : false
             }
@@ -128,6 +130,7 @@
     {
         "id" : "not_guild",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
                 "title" : "すにゃBot",
@@ -146,7 +149,7 @@
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.8\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.10\nVOICEVOX:春日部つむぎ",
                     "url" : null
                 },
                 "color" : "000000"
@@ -154,30 +157,16 @@
         ],
         "files" : [],
         "menus" : [],
-        "buttons" : [
-            {
-                "label" : "開始",
-                "id" : "home",
-                "emoji" : "🛎️",
-                "style" : "Primary",
-                "disabled" : true
-            },
-            {
-                "label" : "アクティビティ",
-                "id" : "activity_launch",
-                "emoji" : "💠",
-                "style" : "Secondary",
-                "disabled" : true
-            }
-        ],
+        "buttons" : [],
         "modals" : []
     },
     {
         "id" : "home",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【ホーム】",
+                "title" : "【 ホーム 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -202,27 +191,27 @@
                 "disabled" : false,
                 "options" : [
                     {
-                        "label" : "魚拓",
-                        "value" : "gyotaku",
-                        "description" : "魚拓機能のメニューを起動します",
-                        "emoji" : "🐟"
+                        "label" : "運試し",
+                        "value" : "fortune",
+                        "description" : "運試しメニューを開きます",
+                        "emoji" : "🔮"
                     },
                     {
-                        "label" : "おみくじ",
-                        "value" : "omikuji",
-                        "description" : "おみくじ機能のメニューを起動します",
-                        "emoji" : "🥠"
+                        "label" : "魚拓",
+                        "value" : "gyotaku",
+                        "description" : "魚拓メニューを開きます",
+                        "emoji" : "🐟"
                     },
                     {
                         "label" : "読み上げ",
                         "value" : "read",
-                        "description" : "読み上げ機能のメニューを起動します",
+                        "description" : "読み上げメニューを開きます",
                         "emoji" : "🎙️"
                     },
                     {
-                        "label" : "FAQ",
+                        "label" : "使い方",
                         "value" : "faq",
-                        "description" : "よくある質問",
+                        "description" : "使い方メニューを開きます",
                         "emoji" : "❓"
                     }
                 ]
@@ -230,25 +219,32 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "disabled1",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
-            },
-            {
-                "label" : "ホーム",
-                "id" : "disabled2",
-                "emoji" : "🏠",
-                "style" : "Secondary",
-                "disabled" : true
-            },
-            {
                 "label" : "終わる",
                 "id" : "quit",
                 "emoji" : "⚠️",
                 "style" : "Danger",
                 "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "@home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -256,9 +252,10 @@
     {
         "id" : "quit",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【終了確認】",
+                "title" : "【 終了確認 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -286,11 +283,32 @@
         ],
         "buttons" : [
             {
-                "label" : "再開",
+                "label" : "終わる",
+                "id" : "@quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : true
+            },
+            {
+                "label" : "ホーム",
                 "id" : "home",
-                "emoji" : "🛎️",
+                "emoji" : "🏠",
                 "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -298,6 +316,7 @@
     {
         "id" : "error",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
                 "title" : "500 Internal Server Error",
@@ -333,11 +352,32 @@
         ],
         "buttons" : [
             {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
                 "label" : "ホーム",
                 "id" : "home",
-                "emoji" : "🛎️",
-                "style" : "Primary",
+                "emoji" : "🏠",
+                "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -345,6 +385,7 @@
     {
         "id" : "reply",
         "content" : "{{__REPLY__}}",
+        "components" : "hide",
         "embeds" : [],
         "files" : [],
         "menus" : [],

@@ -1,7 +1,7 @@
 /*****************
     gyotaku.js
     スニャイヴ
-    2026/08/16
+    2026/11/24
 *****************/
 
 module.exports = {
@@ -13,15 +13,18 @@ const gui = require("../core/gui");
 const utils = require("../core/utils");
 const gyotaku = require("../features/gyotaku");
 
+const discord_menu_max = 25;
+
 // 引用魚拓
 async function quote(trigger, map){
     try{
         // ロード画面
-        const roading = await utils.sendGUI(utils.getChannelObj(trigger), gui.create(map, "gyotaku_quote_roading"));
+        const roading = await utils.sendGUI(utils.getChannelObj(trigger), gui.create(map, "gyotaku_roading"));
         
         const input_id = utils.getArgValue(trigger, "id");
         const input_color = utils.getArgValue(trigger, "color");
-        const make_user = utils.getUserObj(trigger);
+        const creator = utils.getUserObj(trigger);
+        const is_interaction = utils.isInteraction(trigger);
 
         let message = null;
         let result = null;
@@ -29,21 +32,25 @@ async function quote(trigger, map){
         // 魚拓作成
         try{
             message = (await trigger.channel.messages.fetch(input_id));
-            result = await gyotaku.make(message.cleanContent, input_color, utils.getUserObj(message), utils.getDate(message), map);
+            result = await gyotaku.createQuote(message.cleanContent, input_color, utils.getUserObj(message), utils.getDate(message), map);
         }catch(e){
-            await utils.sendGUI(trigger, gui.create(map, "gyotaku_quote_error"));
-            await roading.delete().catch((e) => {});
+            await utils.sendGUI(trigger, gui.create(map, "gyotaku_error_quote",
+                {
+                    "{{__COMPONENTS__}}" : is_interaction ? "display" : "hide",
+                }
+            ));
+            await roading.delete().catch(() => {});
             return;
         };
 
         // 魚拓送信
-        if(utils.isInteraction(trigger)) await utils.sendGUI(trigger, gui.create(map, "gyotaku"));
+        if(is_interaction) await utils.sendGUI(trigger, gui.create(map, "gyotaku"));
         await utils.sendGUI(roading, gui.create(map, "gyotaku_quote",
             {
                 "{{__GYOTAKU_NAME__}}" : result.property.name,
                 "{{__GYOTAKU_BASE64__}}" : result.base64,
-                "{{__MAKE_USER_NAME__}}" : make_user.displayName,
-                "{{__MAKE_USER_ICON__}}" : make_user.displayAvatarURL()
+                "{{__CREATOR_NAME__}}" : creator.displayName,
+                "{{__CREATOR_ICON__}}" : creator.displayAvatarURL()
             }
         ));
 
@@ -54,51 +61,10 @@ async function quote(trigger, map){
     }
 }
 
-// 自作魚拓
-async function self(trigger, map){
-    try{
-        // ロード画面
-        const roading = await utils.sendGUI(utils.getChannelObj(trigger), gui.create(map, "gyotaku_self_roading"));
-        
-        const input_sentence = utils.getArgValue(trigger, "sentence");
-        const input_color = utils.getArgValue(trigger, "color");
-        const make_user = utils.getUserObj(trigger);
-
-        let result = null;
-
-        // 魚拓作成
-        try{
-            result = await gyotaku.make(input_sentence, input_color, make_user, utils.getDate(trigger), map);
-        }catch(e){
-            await utils.sendGUI(trigger, gui.create(map, "gyotaku_self_error"));
-            await roading.delete().catch((e) => {});
-            return;
-        };
-
-        // 魚拓送信
-        if(utils.isInteraction(trigger)) await utils.sendGUI(trigger, gui.create(map, "gyotaku"));
-        await utils.sendGUI(roading, gui.create(map, "gyotaku_self",
-            {
-                "{{__GYOTAKU_NAME__}}" : result.property.name,
-                "{{__GYOTAKU_BASE64__}}" : result.base64,
-                "{{__MAKE_USER_NAME__}}" : make_user.displayName,
-                "{{__MAKE_USER_ICON__}}" : make_user.displayAvatarURL()
-            }
-        ));
-
-        return;
-
-    }catch(e){
-        throw new Error(`gyotaku.js => self() \n ${e}`);
-    }
-}
-
 // color選択肢の設定
 async function setColors(interaction, map){
     try{
-        const discord_menu_max = 25;
         const gyotaku_property = map.get("gyotaku_property_json");
-        const focus_opt = interaction.options.getFocused(true);
         const choices = new Array();
 
         // 利用可能な色の取得
@@ -119,27 +85,21 @@ async function execute(trigger, map){
     try{
         const system_id = utils.getSystemId(trigger);
 
+        // モーダルの送信
+        if(system_id.startsWith("gyotaku_modal")){
+            await utils.sendModal(trigger, gui.create(map, system_id));
+            await utils.sendGUI(trigger, gui.create(map, "gyotaku"));
+            return;
+        }
+
         // 延期の送信
-        if(utils.isInteraction(trigger) && !system_id.includes("modal")){
+        if(utils.isInteraction(trigger)){
             await utils.sendDefer(trigger);
         }
 
         // 引用魚拓
         if(system_id === "gyotaku_quote"){
             await quote(trigger, map);
-            return;
-        }
-
-        // 自作魚拓
-        if(system_id === "gyotaku_self"){
-            await self(trigger, map);
-            return;
-        }
-        
-        // モーダルの送信
-        if(system_id.includes("modal")){
-            await utils.sendModal(trigger, gui.create(map, system_id));
-            await utils.sendGUI(trigger, gui.create(map, "gyotaku"));
             return;
         }
 
@@ -151,9 +111,6 @@ async function execute(trigger, map){
     }catch(e){
         throw new Error(`gyotaku.js => execute() \n ${e}`);
     }
-
-    throw new Error(`gyotaku.js => execute() \n not define system id : ${utils.getSystemId(trigger)}`);
-
 }
 
 // コマンド補助

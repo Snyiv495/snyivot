@@ -1,7 +1,7 @@
 /******************
     activity.js
     スニャイヴ
-    2026/08/30
+    2026/12/06
 ******************/
 
 module.exports = {
@@ -40,7 +40,8 @@ async function execute(client, map){
             require("../api/auth"),
             require("../api/speakers"),
             require("../api/read"),
-            require("../api/omikuji")
+            require("../api/fortune"),
+            require("../api/faq")
         ]
 
         api_modules.forEach(module => {

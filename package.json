@@ -4,43 +4,35 @@
   "description": "To study javascript for Snyiv",
   "main": "src/index.js",
   "dependencies": {
-    "@discord/embedded-app-sdk": "^2.5.0",
     "@discordjs/opus": "^0.10.0",
     "@discordjs/voice": "^0.19.0",
     "@google/genai": "^1.4.0",
     "@keyv/sqlite": "^3.0.1",
     "@snazzah/davey": "^0.1.6",
     "@twemoji/api": "^16.0.1",
-    "axios": "^1.6.7",
+    "axios": "^1.22.0",
     "canvas": "^3.2.0",
-    "cors": "^2.8.5",
+    "cors": "^2.8.6",
     "discord.js": "^14.27.0",
     "dotenv": "^16.4.5",
     "express": "^5.2.1",
     "ffmpeg-static": "^5.2.0",
-    "keyv": "^4.5.4",
-    "node-fetch": "^2.7.0",
-    "sqlite3": "^6.0.1",
-    "tweetnacl": "^1.0.3"
+    "keyv": "^4.5.4"
   },
   "devDependencies": {
+    "@discord/embedded-app-sdk": "^2.5.0",
     "esbuild": "^0.28.0"
-  },
-  "overrides": {
-    "tar": "^7.4.3"
   },
   "allowScripts": {
     "@discordjs/opus@0.10.0": true,
     "@google/genai@1.52.0": true,
-    "better-sqlite3@7.6.2": true,
     "canvas@3.2.3": true,
     "esbuild@0.28.2": true,
     "ffmpeg-static@5.3.0": true,
-    "protobufjs@7.6.5": true,
-    "sqlite3@5.1.7": true,
-    "sqlite3@6.0.1": true
+    "sqlite3@5.1.7": true
   },
   "scripts": {
+    "build:sdk": "esbuild tools/discord-sdk-entry.mjs --bundle --format=iife --global-name=DiscordActivitySDK --outfile=public/discord-sdk.js",
     "start": "node src/index.js"
   },
   "keywords": [

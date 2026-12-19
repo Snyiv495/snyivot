@@ -1,7 +1,7 @@
 /********************
     initialize.js
     スニャイヴ
-    2026/08/30
+    2026/12/14
 ********************/
 
 module.exports = {
@@ -34,7 +34,7 @@ async function execute(client, map){
         map.set("read_property_json", read_property_json);
         
         // READMEの取得
-        const readme_md = await file.getMarkdown(path.join(root_dir, "README.md"));
+        const readme_md = await file.mergeMarkdowns(path.join(root_dir, "docs"), ["server.md"]);
         map.set("readme_md", readme_md);
 
         // VOICEVOXスピーカーの取得
@@ -49,7 +49,7 @@ async function execute(client, map){
                 "ai" : require(path.join(viewer_dir, "ai")),
                 "faq" : require(path.join(viewer_dir, "faq")),
                 "gyotaku" : require(path.join(viewer_dir, "gyotaku")),
-                "omikuji": require(path.join(viewer_dir, "omikuji")),
+                "fortune": require(path.join(viewer_dir, "fortune")),
                 "reaction" : require(path.join(viewer_dir, "reaction")),
                 "read": require(path.join(viewer_dir, "read"))
             }

@@ -1,77 +1,84 @@
 /*****************
-    web/routes/speakers.js
-    VOICEVOXスピーカー情報系 API
-    （読み上げ・おみくじ両機能から参照される共通データ）
+    src/api/speakers.js
+    VOICEVOXのスピーカー情報 API (読み上げ・おみくじ共通)
 *****************/
 
 const express = require('express');
 
-module.exports = function (client, map) {
+const vv = require('../integrations/voicevox');
+const {HttpError, route} = require('./middleware');
+
+// スタイルごとのアイコンとサンプル音声
+// VOICEVOXへの問い合わせが重いので、スピーカー単位で一度取得したものを使い回す
+const style_info_cache = new Map();     // speaker_uuid -> Promise<{style_id : {icon, sample}}>
+
+function getStyleInfos(speaker_uuid){
+    if(!style_info_cache.has(speaker_uuid)){
+        const promise = vv.getSpeakerInfo(speaker_uuid).then((response) => Object.fromEntries(
+            response.data.style_infos.map((info) => [info.id, {icon : info.icon ?? null, sample : info.voice_samples?.[0] ?? null}])
+        ));
+        style_info_cache.set(speaker_uuid, promise);
+        promise.catch(() => style_info_cache.delete(speaker_uuid));     // 失敗は使い回さない
+    }
+
+    return style_info_cache.get(speaker_uuid);
+}
+
+// 音声の送信 (エラー応答にキャッシュ設定が付かないよう、送る直前に設定する)
+function sendWav(res, buffer){
+    res.set('Cache-Control', 'public, max-age=86400').type('audio/wav').send(buffer);
+}
+
+module.exports = function(client, map){
     const router = express.Router();
 
-    router.get('/speakers', (req, res) => {
+    function getSpeakers(){
         const speakers = map.get("voicevox_speakers");
-        if (!speakers) return res.status(503).json({ error: "Speakers not yet loaded" });
-        res.json(speakers);
-    });
+        if(!speakers) throw new HttpError(503, "スピーカー情報をまだ読み込んでいません");
+        return speakers;
+    }
 
-    // スタイル情報取得（icon のみ返す）
-    router.get('/style-info', async (req, res) => {
-        const { speakerUuid, styleId } = req.query;
-        if (!speakerUuid || !styleId) return res.status(400).json({ error: "Missing params" });
-        try {
-            const vv = require('../integrations/voicevox');
-            const speakers = map.get("voicevox_speakers");
-            if (!speakers) return res.status(503).json({ error: "Speakers not yet loaded" });
-            const speaker = speakers.find(s => s.speaker_uuid === speakerUuid);
-            if (!speaker) return res.status(404).json({ error: "Speaker not found" });
-            const style = speaker.styles.find(s => String(s.id) === String(styleId));
-            if (!style) return res.status(404).json({ error: "Style not found" });
+    // スピーカー一覧
+    router.get('/speakers', route(async (req, res) => {
+        res.json(getSpeakers());
+    }));
 
-            const info = await vv.getSpeakerInfo(speakerUuid);
-            const style_info = info?.data?.style_infos?.find(si => String(si.id) === String(styleId));
+    // スタイルの表示名とアイコン
+    router.get('/style-info', route(async (req, res) => {
+        const {speakerUuid, styleId} = req.query;
+        if(!speakerUuid || !styleId) throw new HttpError(400, "speakerUuidとstyleIdが必要です");
 
-            res.json({
-                name: `${speaker.name}（${style.name}）`,
-                icon: style_info?.icon ?? null,
-            });
-        } catch (e) {
-            console.error(`[Activity] /api/style-info: ${e.message}`);
-            res.status(500).json({ error: e.message });
-        }
-    });
+        const speaker = getSpeakers().find((speaker) => speaker.speaker_uuid === speakerUuid);
+        const style = speaker?.styles.find((style) => String(style.id) === String(styleId));
+        if(!style) throw new HttpError(404, "スピーカーまたはスタイルが見つかりません");
 
-    // サンプル音声（speaker_infoのvoice_samplesをバイナリで返す）
-    router.get('/voice-sample', async (req, res) => {
-        const { speakerUuid, styleId } = req.query;
-        if (!styleId) return res.status(400).json({ error: "Missing styleId" });
-        try {
-            const vv = require('../integrations/voicevox');
+        const style_infos = await getStyleInfos(speaker.speaker_uuid);
+        res.json({name : `${speaker.name}（${style.name}）`, icon : style_infos[style.id]?.icon ?? null});
+    }));
 
-            // speakerUuidがある場合はspeaker_infoから既存サンプルを取得
-            if (speakerUuid) {
-                const info = await vv.getSpeakerInfo(speakerUuid);
-                const style_info = info?.data?.style_infos?.find(si => String(si.id) === String(styleId));
-                const sample = style_info?.voice_samples?.[0] ?? null;
-                if (sample && typeof sample === 'string') {
-                    const buf = Buffer.from(sample, 'base64');
-                    res.set('Content-Type', 'audio/wav');
-                    return res.send(buf);
-                }
+    // サンプル音声 (VOICEVOXが用意しているものがなければ定型文を合成する)
+    router.get('/voice-sample', route(async (req, res) => {
+        const {speakerUuid, styleId} = req.query;
+        if(!styleId) throw new HttpError(400, "styleIdが必要です");
+
+        if(speakerUuid){
+            const speaker = getSpeakers().find((speaker) => speaker.speaker_uuid === speakerUuid);
+            if(!speaker) throw new HttpError(404, "スピーカーが見つかりません");
+
+            const sample = (await getStyleInfos(speaker.speaker_uuid))[styleId]?.sample;
+            if(sample){
+                sendWav(res, Buffer.from(sample, 'base64'));
+                return;
             }
-
-            // フォールバック: VOICEVOXで合成
-            const query = await vv.postAudioQuery('こんにちは、よろしくお願いします。', Number(styleId));
-            if (!query?.data) throw new Error('audioQuery failed');
-            const wav = await vv.postSynthesis(query, Number(styleId));
-            if (!wav?.data) throw new Error('synthesis failed');
-            res.set('Content-Type', 'audio/wav');
-            res.send(Buffer.isBuffer(wav.data) ? wav.data : Buffer.from(wav.data));
-        } catch (e) {
-            console.error(`[Activity] /api/voice-sample: ${e.message}`);
-            res.status(500).json({ error: e.message });
         }
-    });
+
+        const style_id = Number(styleId);
+        if(!Number.isInteger(style_id)) throw new HttpError(400, "styleIdが不正です");
+
+        const query = await vv.postAudioQuery('こんにちは、よろしくお願いします。', style_id);
+        const wav = await vv.postSynthesis(query, style_id);
+        sendWav(res, Buffer.from(wav.data));
+    }));
 
     return router;
 };

@@ -1,7 +1,7 @@
 /***********************
     messageCreate.js
     スニャイヴ
-    2026/05/05
+    2026/09/06
 ***********************/
 
 module.exports = {
@@ -9,7 +9,6 @@ module.exports = {
 };
 
 const cui = require('../core/cui');
-const gui = require('../core/gui');
 const utils = require('../core/utils');
 
 async function execute(message, map){
@@ -39,7 +38,7 @@ async function execute(message, map){
 
         // 読み上げ
         if(map.get(`read_channel_${message.channel.id}`)){
-            message.system_id = "read_text";
+            message.system_id = "read_playback";
             await cui.message(message, map);
             return;
         }

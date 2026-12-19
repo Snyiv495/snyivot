@@ -45,6 +45,11 @@
                 "option" : []
             },
             {
+                "name" : "_dict_check",
+                "description" : "辞書を確認します",
+                "option" : []
+            },
+            {
                 "name" : "_dict_add",
                 "description" : "辞書に新しい語句を追加します",
                 "option" : [
@@ -99,7 +104,7 @@
                         "name" : "word",
                         "description" : "語句",
                         "autocomplete" : false,
-                        "required" : false,
+                        "required" : true,
                         "max" : null,
                         "min" : null,
                         "choices" : []

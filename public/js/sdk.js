@@ -22,53 +22,33 @@ window.authReady = new Promise((resolve, reject) => {
 // navigate.jsのshowAuthFailedGatesに委譲。未捕捉rejection警告も併せて防ぐ。
 window.authReady.catch(() => {
     if (typeof showAuthFailedGates === 'function') showAuthFailedGates();
+    window.ReadFeature?.renderStatus();
 });
 
 async function initSDK() {
-    const SDKClass = (window.DiscordActivitySDK && window.DiscordActivitySDK.DiscordSDK)
-        ? window.DiscordActivitySDK.DiscordSDK
-        : null;
-
-    if (!SDKClass) {
-        navigate('read-menu');
-        rejectAuthReady(new Error('Discord SDK not available'));
-        return;
-    }
-
-    // ---- クライアントIDをサーバーから取得（ハードコード禁止） ----
-    let clientId;
+    let sdk, clientId;
     try {
-        const infoRes = await fetch('/api/info');
-        if (!infoRes.ok) throw new Error('info ' + infoRes.status);
-        const info = await infoRes.json();
-        if (!info.clientId) throw new Error('clientId missing in /api/info response');
-        clientId = info.clientId;
-    } catch (e) {
-        console.error('[SDK] failed to fetch client id:', e.message);
-        navigate('read-menu');
-        rejectAuthReady(e);
-        return;
-    }
+        const SDKClass = window.DiscordActivitySDK?.DiscordSDK;
+        if (!SDKClass) throw new Error('Discord SDK not available');
 
-    let sdk;
-    try {
+        // クライアントIDはサーバーから取得する (ハードコード禁止)
+        ({ clientId } = await Api.get('/api/info'));
+        if (!clientId) throw new Error('clientId missing in /api/info response');
+
         sdk = new SDKClass(clientId);
-
         await Promise.race([
             sdk.ready(),
-            new Promise((_, r) => setTimeout(() => r(new Error('ready timeout')), 10000))
+            new Promise((_, reject) => setTimeout(() => reject(new Error('ready timeout')), 10000)),
         ]);
     } catch (e) {
-        console.error('[SDK] ready failed:', e.message);
+        console.error('[SDK] init failed:', e.message);
         navigate('read-menu');
         rejectAuthReady(e);
         return;
     }
 
-    // ---- ここまでで画面を開放（OAuthは待たない） ----
+    // ここまでで画面を開放 (OAuthは待たない)
     navigate('read-menu');
-
-    // ---- OAuth本体はバックグラウンドで進める ----
     authenticateInBackground(sdk, clientId);
 }
 
@@ -97,18 +77,15 @@ async function authenticateInBackground(sdk, clientId) {
 
         const auth = await sdk.commands.authenticate({ access_token });
 
+        // トークンはAPI呼び出しで本人確認に使う (サーバー側がDiscordに問い合わせてユーザーを確定する)
+        window.App.token     = access_token;
         window.App.userId    = auth.user.id;
         window.App.guildId   = sdk.guildId;
         window.App.channelId = sdk.channelId;
 
-        // すでに認証必須画面を開いて待っている場合、その場でゲートを解除する
+        // すでに認証必須画面を開いて待っている場合、その場でゲートを解除してデータを読み込む
         revealAuthGates();
-        // 認証待ち中に画面を開いていた場合に備え、各画面のデータを再取得する
-        window.ReadFeature?.loadStatus();
-        window.ReadFeature?.loadActionChannels();
-        window.ReadFeature?.loadDictList();
-        window.ReadFeature?.loadUserSetting();
-        window.ReadFeature?.loadGuildSetting();
+        window.ReadFeature?.onEnter(window.App.screen);
         resolveAuthReady(auth);
     } catch (e) {
         console.error('[SDK] auth failed:', e.message);

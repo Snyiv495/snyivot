@@ -1,13 +1,14 @@
 /*****************
     file.js
     スニャイヴ
-    2026/08/30
+    2026/12/14
 *****************/
 
 module.exports = {
     getJson : getJson,
     mergeJsons : mergeJsons,
     getMarkdown : getMarkdown,
+    mergeMarkdowns : mergeMarkdowns,
     cacheImages : cacheImages
 };
 
@@ -32,7 +33,7 @@ async function getJson(file_path){
 }
 
 // JSONファイルの統合
-async function mergeJsons(directory_path){
+async function mergeJsons(directory_path, exclude_file_names = []){
     try{
         const file_pathes = [];
         const entries = await fs.promises.readdir(directory_path, {withFileTypes : true});
@@ -42,11 +43,13 @@ async function mergeJsons(directory_path){
             const extension = path.extname(entry.name).toLowerCase();
             if(!entry.isFile()) return;
             if(extension != ".json") return;
+            if(exclude_file_names.includes(entry.name.toLowerCase())) return;
 
             const file_path = path.join(directory_path, entry.name);
             file_pathes.push(file_path);
         });
         await Promise.all(promises);
+        file_pathes.sort((a, b) => a.localeCompare(b));
 
         if(!file_pathes.length) throw new Error(`json file not found in directory : ${directory_path}`);
         const merge_json = (await Promise.all(file_pathes.map(path => getJson(path)))).flat();
@@ -74,6 +77,35 @@ async function getMarkdown(file_path){
     }
 }
 
+// Markdownファイルの統合
+async function mergeMarkdowns(directory_path, exclude_file_names = []){
+    try{
+        const file_pathes = [];
+        const entries = await fs.promises.readdir(directory_path, {withFileTypes : true});
+        const promises = entries.map(async (entry) => {
+
+            // ファイルの確認
+            const extension = path.extname(entry.name).toLowerCase();
+            if(!entry.isFile()) return;
+            if(extension != ".md") return;
+            if(exclude_file_names.includes(entry.name.toLowerCase())) return;
+
+            const file_path = path.join(directory_path, entry.name);
+            file_pathes.push(file_path);
+        });
+        await Promise.all(promises);
+        file_pathes.sort((a, b) => a.localeCompare(b));
+
+        if(!file_pathes.length) throw new Error(`markdown file not found in directory : ${directory_path}`);
+        const merge_markdown = (await Promise.all(file_pathes.map(path => getMarkdown(path)))).flat();
+        
+        return merge_markdown.join("\n\n");
+
+    }catch(e){
+        throw new Error(`file.js => mergeMarkdowns() \n ${e}`);
+    }
+}
+
 // 画像のキャッシュ
 async function cacheImages(directory_path, map){
     try{
@@ -96,6 +128,6 @@ async function cacheImages(directory_path, map){
         return;
 
     }catch(e){
-        throw new Error(`gui.js => cacheImages() \n ${e}`);
+        throw new Error(`file.js => cacheImages() \n ${e}`);
     }
 }

@@ -1,19 +1,21 @@
 /*****************
-    omikuji.js
+    fortune.js
     スニャイヴ
-    2026/08/16
+    2026/12/05
 *****************/
 
 module.exports = {
-    make : make
+    createOmikuji : createOmikuji,
+    updateOmikuji : updateOmikuji
 }
 
+const db = require('../core/db');
 const utils = require('../core/utils');
 const gemini = require('../integrations/gemini');
 const vv = require('../integrations/voicevox');
 
 // おみくじ作成
-async function make(map){
+async function createOmikuji(map){
     try{
         const result = {
             date : null,
@@ -74,7 +76,7 @@ async function make(map){
 
         // プロンプトの取得
         for(const element of map.get("ai_property_json")){
-            if(element.id === "omikuji_draw" && element.support === "prompt"){
+            if(element.id === "fortune_omikuji" && element.support === "prompt"){
                 try{
                     // レスポンスの取得
                     const schema_gemini = {
@@ -91,7 +93,7 @@ async function make(map){
                     result.quest = gemini_res_json.quest;
                     result.advice = gemini_res_json.advice;
                 }catch(e){
-                    throw new Error(`omikuji.js => make() => gemini.exeJson()\n ${e}`);
+                    throw new Error(`fortune.js => createOmikuji() => gemini.exeJson()\n ${e}`);
                 }
             }
         }
@@ -99,6 +101,41 @@ async function make(map){
         return result;
 
     }catch(e){
-        throw new Error(`omikuji.js => make() \n ${e}`);
+        throw new Error(`fortune.js => createOmikuji() \n ${e}`);
+    }
+}
+
+// おみくじ更新
+async function updateOmikuji(user_id, map){
+    try{
+        // チェーンの取得
+        const chain = map.get(`omikuji_chain_${user_id}`) ?? Promise.resolve();
+        const chain_next = chain.then(async () => {
+
+            // 情報の取得
+            const user_db = await db.getUserInfo(user_id);
+
+            // 日付の確認
+            const date = utils.getDate();
+            const today = `${date.year}/${date.month}/${date.date}`;
+            if(user_db?.omikuji?.date === today) return;
+
+            // おみくじの作成
+            const omikuji = await createOmikuji(map);
+
+            // データベースの更新
+            const user_db_update = await db.getUserInfo(user_id);
+            user_db_update.omikuji = omikuji;
+            await db.setUserInfo(user_id, user_db_update);
+
+            return;
+        });
+
+        map.set(`omikuji_chain_${user_id}`, chain_next.catch(() => {}));
+        
+        return await chain_next.catch((e) => {throw new Error(`chain_next.catch() \n ${e}`)});
+
+    }catch(e){
+        throw new Error(`fortune.js => updateOmikuji() \n ${e}`);
     }
 }

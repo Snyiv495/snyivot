@@ -2,6 +2,7 @@
     {
         "id" : "String",
         "content" : "String || null",
+        "components" : "display || hide",
         "embeds" : [
             {
                 "title" : "String || null",
@@ -76,21 +77,22 @@
             }
         ]
     },
-    
+
 
     {
-        "id" : "omikuji",
+        "id" : "fortune",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【おみくじ】",
+                "title" : "【 運試し 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
                     "path" : "tsumugi/default.png",
                     "base64" : null
                 },
-                "description" : "🗨️⠀おみくじメニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
+                "description" : "🗨️⠀運試しメニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
                 "fields" : [],
                 "image" : null,
                 "footer" : {
@@ -103,19 +105,19 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "omikuji",
-                "placeholder" : "👉 おみくじメニュー",
+                "id" : "fortune",
+                "placeholder" : "👉 運試しメニュー",
                 "disabled" : false,
                 "options" : [
                     {
                         "label" : "おみくじを引く",
-                        "value" : "omikuji_draw",
+                        "value" : "fortune_omikuji",
                         "description" : "今日のおみくじを引きます",
                         "emoji" : "🥠"
                     },
                     {
-                        "label" : "キャラクター設定",
-                        "value" : "omikuji_set_character",
+                        "label" : "キャラクターを授かる",
+                        "value" : "fortune_character",
                         "description" : "おみくじの結果から読み上げキャラクターを設定します",
                         "emoji" : "👤"
                     }
@@ -124,11 +126,11 @@
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "disabled",
-                "emoji" : "↩️",
-                "style" : "Secondary",
-                "disabled" : true
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
             },
             {
                 "label" : "ホーム",
@@ -138,11 +140,18 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
-                "disabled" : false
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []
@@ -150,11 +159,12 @@
 
 
     {
-        "id" : "omikuji_draw",
+        "id" : "fortune_omikuji",
         "content" : null,
+        "components" : "hide",
         "embeds" : [
             {
-                "title" : "【 {{__FORTUNE__}} 】",
+                "title" : "【  {{__FORTUNE__}}  】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -164,7 +174,7 @@
                 "description" : "{{__ADVICE__}}",                
                 "fields" : [
                     {
-                        "name" : "🤩おすすめキャラクター",
+                        "name" : "🤩ラッキーキャラクター",
                         "value" : "{{__CREDIT__}}"
                     },
                     {
@@ -206,11 +216,94 @@
         "modals" : []
     },
     {
-        "id" : "omikuji_draw_roading",
+        "id" : "fortune_error_omikuji",
         "content" : null,
+        "components" : "{{__COMPONENTS__}}",
         "embeds" : [
             {
-                "title" : "【ローディング画面】",
+                "title" : "【 おみくじエラー 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/sad.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀おみくじが引けなかったよ...\n⠀⠀⠀もう一度試してみて",                
+                "fields" : [
+                    {
+                        "name" : "💡Tips",
+                        "value" : "⠀⠀⠀連続でエラーが出るときは\n⠀⠀⠀geminiの過負荷が想定されます\n⠀⠀⠀時間をおいて試してください"
+                    }
+                ],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "FF0000"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "fortune_error_omikuji",
+                "placeholder" : "👉 おみくじメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "おみくじを引く",
+                        "value" : "fortune_omikuji",
+                        "description" : "今日のおみくじを引きます",
+                        "emoji" : "🥠"
+                    },
+                    {
+                        "label" : "キャラクターを授かる",
+                        "value" : "fortune_character",
+                        "description" : "おみくじの結果から読み上げキャラクターを設定します",
+                        "emoji" : "👤"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "fortune",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "fortune_roading_omikuji",
+        "content" : null,
+        "components" : "hide",
+        "embeds" : [
+            {
+                "title" : "【 ローディング画面 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -232,41 +325,91 @@
         "buttons" : [],
         "modals" : []
     },
+
     {
-        "id" : "omikuji_draw_error",
+        "id" : "fortune_character",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【おみくじエラー】",
+                "title" : "【 キャラクター授与完了 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "tsumugi/happy.png",
                     "base64" : null
                 },
-                "description" : "🗨️⠀おみくじが引けなかったよ...\n⠀⠀⠀もう一度試してみて",                
+                "description" : "🗨️ 読み上げキャラクターを\n⠀⠀⠀{{__SPEAKER_NAME__}} ({{__STYLE_NAME__}})に設定したよ！",                
                 "fields" : [],
                 "image" : null,
                 "footer" : {
-                    "text" : null,
+                    "text" : "{{__CREDIT__}}",
                     "url" : null
                 },
-                "color" : "FF0000"
+                "color" : "00FF00"
             }
         ],
         "files" : [],
-        "menus" : [],
-        "buttons" : [],
+        "menus" : [
+            {
+                "id" : "fortune_character",
+                "placeholder" : "👉 おみくじメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "おみくじを引く",
+                        "value" : "fortune_omikuji",
+                        "description" : "今日のおみくじを引きます",
+                        "emoji" : "🥠"
+                    },
+                    {
+                        "label" : "キャラクターを授かる",
+                        "value" : "fortune_character",
+                        "description" : "おみくじの結果から読み上げキャラクターを設定します",
+                        "emoji" : "👤"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "fortune",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
         "modals" : []
     },
-
-
     {
-        "id" : "omikuji_nodata",
+        "id" : "fortune_nodata_character",
         "content" : null,
+        "components" : "display",
         "embeds" : [
             {
-                "title" : "【おみくじデータなし】",
+                "title" : "【 おみくじデータなし 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -286,25 +429,31 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "omikuji_nodata",
+                "id" : "omikuji_nodata_character",
                 "placeholder" : "👉 おみくじメニュー",
                 "disabled" : false,
                 "options" : [
                     {
                         "label" : "おみくじを引く",
-                        "value" : "omikuji_draw",
+                        "value" : "fortune_omikuji",
                         "description" : "今日のおみくじを引きます",
                         "emoji" : "🥠"
+                    },
+                    {
+                        "label" : "キャラクターを授かる",
+                        "value" : "fortune_character",
+                        "description" : "おみくじの結果から読み上げキャラクターを設定します",
+                        "emoji" : "👤"
                     }
                 ]
             }
         ],
         "buttons" : [
             {
-                "label" : "戻る",
-                "id" : "omikuji",
-                "emoji" : "↩️",
-                "style" : "Secondary",
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
                 "disabled" : false
             },
             {
@@ -315,11 +464,18 @@
                 "disabled" : false
             },
             {
-                "label" : "終わる",
-                "id" : "quit",
-                "emoji" : "⚠️",
-                "style" : "Danger",
+                "label" : "戻る",
+                "id" : "fortune",
+                "emoji" : "↩️",
+                "style" : "Secondary",
                 "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
             }
         ],
         "modals" : []

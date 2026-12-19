@@ -1,13 +1,13 @@
 [
     {
-        "id" : "read_text",
+        "id" : "format",
         "max" : 50,
         "omit" : "以下略",
         "honorific" : "さん、",
         "split_time" : 300000
     },
     {
-        "id" : "read_dict",
+        "id" : "dictionary",
         "surface_max" : 32,
         "pronunciation_max" : 64,
         "accent_min" : 0,
@@ -17,7 +17,9 @@
     },
     {
         "id" : "VOICEVOX",
-        "uuid" : "35b2c544-660e-401e-b503-0e14c635303a",
+        "speaker_name" : "春日部つむぎ",
+        "speaker_uuid" : "35b2c544-660e-401e-b503-0e14c635303a",
+        "style_name" : "ノーマル",
         "style_id" : 8,
         "speed" : 1.00,
         "speed_min" : 0.50,
