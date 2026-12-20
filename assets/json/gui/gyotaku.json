@@ -180,49 +180,13 @@
         "buttons" : [],
         "modals" : []
     },
-
-    
     {
-        "id" : "gyotaku_quote",
-        "content" : null,
-        "components" : "hide",
-        "embeds" : [
-            {
-                "title" : null,
-                "url" : null,
-                "thumbnail" : {
-                    "name" : null,
-                    "path" : null,
-                    "base64" : null
-                },
-                "description" : null,                
-                "fields" : [],
-                "image" : "attachment://{{__GYOTAKU_NAME__}}",
-                "footer" : {
-                    "text" : "created by {{__CREATOR_NAME__}}",
-                    "url" : "{{__CREATOR_ICON__}}"
-                },
-                "color" : "000000"
-            }
-        ],
-        "files" : [
-            {
-                "name" : "{{__GYOTAKU_NAME__}}",
-                "path" : null,
-                "base64" : "{{__GYOTAKU_BASE64__}}"
-            }
-        ],
-        "menus" : [],
-        "buttons" : [],
-        "modals" : []
-    },
-    {
-        "id" : "gyotaku_error_quote",
+        "id" : "gyotaku_error_id",
         "content" : null,
         "components" : "{{__COMPONENTS__}}",
         "embeds" : [
              {
-                "title" : "【 引用魚拓エラー 】",
+                "title" : "【 魚拓エラー 】",
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
@@ -247,7 +211,7 @@
         "files" : [],
         "menus" : [
             {
-                "id" : "gyotaku_error_quote",
+                "id" : "gyotaku_error_id",
                 "placeholder" : "👉 魚拓メニュー",
                 "disabled" : false,
                 "options" : [
@@ -290,6 +254,113 @@
                 "disabled" : true
             }
         ],
+        "modals" : []
+    },
+    {
+        "id" : "gyotaku_error_nocontent",
+        "content" : null,
+        "components" : "{{__COMPONENTS__}}",
+        "embeds" : [
+             {
+                "title" : "【 魚拓エラー 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "tsumugi/sad.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀このメッセージには魚拓をとれる文章がないよ...",
+                "fields" : [],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "FF0000"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "gyotaku_error_nocontent",
+                "placeholder" : "👉 魚拓メニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "引用魚拓",
+                        "value" : "gyotaku_modal_quote",
+                        "description" : "メッセージを引用して魚拓を作成します",
+                        "emoji" : "🐋"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "gyotaku",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+
+    
+    {
+        "id" : "gyotaku_quote",
+        "content" : null,
+        "components" : "hide",
+        "embeds" : [
+            {
+                "title" : null,
+                "url" : null,
+                "thumbnail" : {
+                    "name" : null,
+                    "path" : null,
+                    "base64" : null
+                },
+                "description" : null,                
+                "fields" : [],
+                "image" : "attachment://{{__GYOTAKU_NAME__}}",
+                "footer" : {
+                    "text" : "created by {{__CREATOR_NAME__}}",
+                    "url" : "{{__CREATOR_ICON__}}"
+                },
+                "color" : "000000"
+            }
+        ],
+        "files" : [
+            {
+                "name" : "{{__GYOTAKU_NAME__}}",
+                "path" : null,
+                "base64" : "{{__GYOTAKU_BASE64__}}"
+            }
+        ],
+        "menus" : [],
+        "buttons" : [],
         "modals" : []
     },
     {

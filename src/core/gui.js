@@ -1,7 +1,7 @@
 /*****************
     gui.js
     スニャイヴ
-    2026/11/22
+    2026/12/20
 *****************/
 
 module.exports = {
@@ -296,7 +296,7 @@ async function modal(interaction, map){
 }
 
 // リアクションの実行
-async function reaction(reaction, user, details, map){
+async function reaction(reaction, user, map){
     try{
         // 機能実行
         const system_id = utils.getSystemId(reaction);
@@ -306,7 +306,7 @@ async function reaction(reaction, user, details, map){
 
         for(const prefix in viewer_modules){
             if(system_id.startsWith(prefix)){
-                await viewer_modules[prefix].exe(reaction, user, details, map);
+                await viewer_modules[prefix].exe(reaction, user, map);
                 return;
             }
         }

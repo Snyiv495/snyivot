@@ -1,7 +1,7 @@
 /****************************
     messageReactionAdd.js
     スニャイヴ
-    2026/05/05
+    2026/12/20
 ****************************/
 
 module.exports = {
@@ -10,6 +10,25 @@ module.exports = {
 
 const gui = require('../core/gui');
 
+// クールダウンの確認
+function onCooldown(user, map){
+    const cooldown_user_ms = 5 * 1000;
+    const cooldowns = [
+        {key : `reaction_cooldown_user_${user.id}`, ms : cooldown_user_ms}
+    ];
+
+    // クールダウンの確認
+    if(cooldowns.some(cooldown => map.has(cooldown.key))) return true;
+
+    // クールダウンの追加
+    for(const cooldown of cooldowns){
+        map.set(cooldown.key, true);
+        setTimeout(() => map.delete(cooldown.key), cooldown.ms).unref();
+    }
+
+    return false;
+}
+
 async function execute(reaction, user, details, map){
     try{
         // データの補完
@@ -17,13 +36,16 @@ async function execute(reaction, user, details, map){
         if(user.partial) await user.fetch();
 
         // リアクション確認
-        if(user.bot || reaction.count > 1) return;
+        if(user.bot) return;
+
         for(const element of map.get("reaction_property_json")){
             if(element.emoji === reaction.emoji.name){
-                // スパム防止リアクション付与
-                if(element.spam) reaction.message.react(reaction.emoji).catch(() => null);
+                // クールダウンの確認
+                if(element.spam && onCooldown(user, map)) return;
+
                 reaction.system_id = element.system_id;
-                await gui.reaction(reaction, user, details, map);
+                await gui.reaction(reaction, user, map);
+                
                 return;
             }
         }

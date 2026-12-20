@@ -1,7 +1,7 @@
 /*****************
     gyotaku.js
     スニャイヴ
-    2026/11/24
+    2026/12/20
 *****************/
 
 module.exports = {
@@ -18,23 +18,44 @@ const discord_menu_max = 25;
 // 引用魚拓
 async function quote(trigger, map){
     try{
-        // ロード画面
-        const roading = await utils.sendGUI(utils.getChannelObj(trigger), gui.create(map, "gyotaku_roading"));
-        
+        // 情報の取得
         const input_id = utils.getArgValue(trigger, "id");
         const input_color = utils.getArgValue(trigger, "color");
         const creator = utils.getUserObj(trigger);
         const is_interaction = utils.isInteraction(trigger);
 
         let message = null;
+        let roading = null;
         let result = null;
 
-        // 魚拓作成
         try{
+            // メッセージの取得
             message = (await trigger.channel.messages.fetch(input_id));
+                
+            // ロード画面
+            if(message.author.id === message.client.user.id){
+                roading = await message.reply(gui.create(map, "gyotaku_roading"));
+            }
+            if(message.author.id !== message.client.user.id){
+                roading = await utils.sendGUI(message, gui.create(map, "gyotaku_roading"));
+            }
+            
+            // メッセージの確認
+            if(!message.cleanContent){
+                await utils.sendGUI(trigger, gui.create(map, "gyotaku_error_nocontent",
+                    {
+                        "{{__COMPONENTS__}}" : is_interaction ? "display" : "hide",
+                    }
+                ));
+                await roading.delete().catch(() => {});
+                return;
+            }
+
+            // 引用魚拓作成
             result = await gyotaku.createQuote(message.cleanContent, input_color, utils.getUserObj(message), utils.getDate(message), map);
+            
         }catch(e){
-            await utils.sendGUI(trigger, gui.create(map, "gyotaku_error_quote",
+            await utils.sendGUI(trigger, gui.create(map, "gyotaku_error_id",
                 {
                     "{{__COMPONENTS__}}" : is_interaction ? "display" : "hide",
                 }

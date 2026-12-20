@@ -1,7 +1,7 @@
 /*****************
     gyotaku.js
     スニャイヴ
-    2026/11/24
+    2026/12/20
 *****************/
 
 module.exports = {
@@ -207,6 +207,6 @@ async function createQuote(sentence, color, user, time, map){
         return result;
         
     }catch(e){
-        throw new Error(`gyotaku.js => make() \n ${e}`);
+        throw new Error(`gyotaku.js => createQuote() \n ${e}`);
     }
 }

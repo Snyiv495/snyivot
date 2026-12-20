@@ -1,14 +1,13 @@
 /**************************
     voiceStateUpdate.js
     スニャイヴ
-    2026/05/05
+    2026/12/20
 **************************/
 
 module.exports = {
     exe : execute
 };
 
-const utils = require('../core/utils');
 const vc = require('../core/vc');
 
 async function execute(old_state, new_state, map){
