@@ -89,7 +89,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/smile.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀運試しメニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
@@ -225,7 +225,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀おみくじが引けなかったよ...\n⠀⠀⠀もう一度試してみて",                
@@ -307,7 +307,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/think.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀おみくじを引いてるよ\n⠀⠀⠀しばらく待ってね",                
@@ -336,7 +336,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/smug.png",
                     "base64" : null
                 },
                 "description" : "🗨️ 読み上げキャラクターを\n⠀⠀⠀{{__SPEAKER_NAME__}} ({{__STYLE_NAME__}})に設定したよ！",                
@@ -413,7 +413,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/think.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀今日のおみくじのデータがないよ\n⠀⠀⠀先におみくじを引いてね",

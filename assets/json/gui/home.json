@@ -89,19 +89,19 @@
                 "url" : "https://github.com/Snyiv495/Snyivot",
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/full-body.png",
                     "base64" : null
                 },
                 "description" : null,
                 "fields" : [
                     {
                         "name" : "ℹ️ 更新情報",
-                        "value" : "- 1.6.9 読み上げ遅延が若干改善したかも\n - 1.6.7 おみくじの表示内容変更\n- 1.6.6 AI機能の改修\n - 1.6.5 アクティビティボタン追加\n- 1.6.4 スラッシュコマンドとメニューの追加"
+                        "value" : "- 1.6.12 イメージキャラクターを猫にしてみました\n - 1.6.9 読み上げ遅延が若干改善したかも\n - 1.6.7 おみくじの表示内容変更\n- 1.6.6 AI機能の改修\n - 1.6.5 アクティビティボタン追加\n- 1.6.4 スラッシュコマンドとメニューの追加"
                     }
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.11\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.12",
                     "url" : null
                 },
                 "color" : "000000"
@@ -137,7 +137,7 @@
                 "url" : "https://github.com/Snyiv495/Snyivot",
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/incorrect.png",
+                    "path" : "thumbnails/angry.png",
                     "base64" : null
                 },
                 "description" : null,
@@ -149,7 +149,7 @@
                 ],
                 "image" : null,
                 "footer" : {
-                    "text" : "Ver. 1.6.11\nVOICEVOX:春日部つむぎ",
+                    "text" : "Ver. 1.6.12",
                     "url" : null
                 },
                 "color" : "000000"
@@ -170,7 +170,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/smile.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀機能メニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
@@ -190,6 +190,12 @@
                 "placeholder" : "👉 機能メニュー",
                 "disabled" : false,
                 "options" : [
+                    {
+                        "label" : "AI",
+                        "value" : "ai",
+                        "description" : "AIメニューを開きます",
+                        "emoji" : "🤖"
+                    },
                     {
                         "label" : "運試し",
                         "value" : "fortune",
@@ -259,7 +265,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/footprints.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀お疲れ様でした\n⠀⠀⠀「このメッセージを削除する」\n⠀⠀⠀を押して終了してね",                
@@ -323,7 +329,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/despair.png",
                     "base64" : null
                 },
                 "description" : null,                

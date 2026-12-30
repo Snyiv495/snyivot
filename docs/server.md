@@ -138,7 +138,7 @@ cd snyivot
 npm install
 ```
 > [!WARNING]
-> githubに.env, assets, db.sqliteはアップロードしていない\
+> githubに.env, db.sqliteはアップロードしていない\
 > 適宜確認して修正すること\
 > VOICEVOXの辞書ファイルは`~/.local/share/voicevox-engine/user_dict.json`にある
 

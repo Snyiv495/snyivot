@@ -1,7 +1,7 @@
 /*****************
     cui.js
     スニャイヴ
-    2026/07/19
+    2026/12/29
 *****************/
 
 module.exports = {
@@ -10,8 +10,6 @@ module.exports = {
     nGuild : nGuild,
     message : message
 }
-
-const {SlashCommandBuilder, SlashCommandStringOption, SlashCommandNumberOption, SlashCommandSubcommandBuilder, SlashCommandBooleanOption} = require("discord.js");
 
 const gui = require("./gui");
 const utils = require("./utils");

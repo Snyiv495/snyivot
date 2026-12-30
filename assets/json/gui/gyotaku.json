@@ -89,7 +89,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/smile.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀魚拓メニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
@@ -162,7 +162,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/think.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀魚拓を作っているよ！\n⠀⠀⠀もう少し待ってね",                
@@ -190,7 +190,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀魚拓が作成できなかったよ...\n⠀⠀⠀この項目を確認してみて",
@@ -266,7 +266,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀このメッセージには魚拓をとれる文章がないよ...",

@@ -26,5 +26,30 @@
                 ]
             }
         ]
+    },
+
+
+    {
+        "name" : "ai",
+        "description" : "AIコマンド",
+        "type" : "chat_input",
+        "subcommand" : [
+            {
+                "name" : "_chat",
+                "description" : "すにゃbotのAIとチャットができます",
+                "option" : [
+                    {
+                        "type" : "string",
+                        "name" : "prompt",
+                        "description" : "チャット内容",
+                        "autocomplete" : false,
+                        "required" : true,
+                        "max" : 100,
+                        "min" : 1,
+                        "choices" : []
+                    }
+                ]
+            }
+        ]
     }
 ]

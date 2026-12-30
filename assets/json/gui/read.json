@@ -89,7 +89,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/smile.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀読み上げメニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
@@ -197,7 +197,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/smile.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀ユーザー設定メニューを開いて\n⠀⠀⠀設定したい項目を選んでね",                
@@ -274,7 +274,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/smile.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀ギルド設定メニューを開いて\n⠀⠀⠀設定したい項目を選んでね",                
@@ -353,7 +353,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/joyful.png",
+                    "path" : "thumbnails/icon.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀{{__TEXT_CHANNEL__}}の文章を\n⠀⠀⠀{{__VOICE_CHANNEL__}}で読み上げるよ",                
@@ -381,7 +381,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀読み上げ開始に失敗しちゃった...\n⠀⠀⠀こんな原因が考えられるよ",                
@@ -504,7 +504,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/footprints.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀{{__VOICE_CHANNEL__}}での\n⠀⠀⠀{{__TEXT_CHANNEL__}}の読み上げを終了するね",                
@@ -532,7 +532,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀読み上げ終了に失敗しちゃった...\n⠀⠀⠀こんな原因が考えられるよ",                
@@ -650,7 +650,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/kiss.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀辞書を取り出したよ！\n⠀⠀⠀\"左が語句\",\"右が読み方\"\n⠀⠀⠀だよ",
@@ -766,7 +766,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/correct.png",
+                    "path" : "thumbnails/smug.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀「 {{__WORD__}} ({{__KANA__}}) 」\n⠀⠀⠀を辞書に登録したよ",
@@ -794,7 +794,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀辞書の追加に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
@@ -962,7 +962,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/correct.png",
+                    "path" : "thumbnails/smug.png",
                     "base64" : null
                 },
                 "description" : "🗨️ 辞書から「{{__WORD__}}」を削除したよ",                
@@ -990,7 +990,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀辞書の削除に失敗しちゃった...\n⠀⠀⠀もう一度試してみて",                
@@ -1131,7 +1131,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/smug.png",
                     "base64" : null
                 },
                 "description" : "🗨️ ユーザー設定の保存が完了したよ！",                
@@ -1229,7 +1229,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀ユーザー設定に失敗しちゃった...\n⠀⠀⠀「{{__CHARACTER__}}」が見つからなかったよ",
@@ -1306,7 +1306,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/think.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀スピーカー(スタイル)設定メニューを開いて\n⠀⠀⠀好きなキャラクターを選んだら決定を押してね\n⠀⠀⠀\n▼選択中のキャラクター\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",
@@ -1442,7 +1442,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/smug.png",
                     "base64" : null
                 },
                 "description" : "🗨️ ギルド設定の保存が完了したよ！",                
@@ -1495,7 +1495,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/sad.png",
+                    "path" : "thumbnails/cry.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀ギルド設定に失敗しちゃった...\n⠀⠀⠀「{{__CHARACTER__}}」が見つからなかったよ",
@@ -1572,7 +1572,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/think.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀スピーカー(スタイル)設定メニューを開いて\n⠀⠀⠀好きなキャラクターを選んだら決定を押してね\n⠀⠀⠀\n▼選択中のキャラクター\n[{{__SPEAKER_NAME__}}]({{__POLICY_URL__}})({{__STYLE_NAME__}})",
@@ -1717,7 +1717,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/footprints.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀みんないなくなっちゃったから\n⠀⠀⠀{{__OLD_VOICE_CHANNEL__}}の読み上げを終了するね",                
@@ -1745,7 +1745,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/footprints.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀切断されちゃったから\n⠀⠀⠀{{__OLD_VOICE_CHANNEL__}}の読み上げを終了するね",                
@@ -1773,7 +1773,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/happy.png",
+                    "path" : "thumbnails/icon.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀ボイチャを移動されたよ\n⠀⠀⠀{{__OLD_VOICE_CHANNEL__}}の読み上げを終了して\n⠀⠀⠀{{__NEW_VOICE_CHANNEL__}}で読み上げをするね",                

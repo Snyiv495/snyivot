@@ -2,6 +2,7 @@
     {
         "id" : "String",
         "content" : "String || null",
+        "components" : "display || hide",
         "embeds" : [
             {
                 "title" : "String || null",
@@ -71,6 +72,183 @@
                         "max" : "Number || null",
                         "min" : "Number || null",
                         "required" : "boolean || null"
+                    }
+                ]
+            }
+        ]
+    },
+
+
+    {
+        "id" : "ai",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 AI 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "thumbnails/smile.png",
+                    "base64" : null
+                },
+                "description" : "🗨️⠀AIメニューを開いて\n⠀⠀⠀使いたい機能を選んでね",                
+                "fields" : [],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "ai",
+                "placeholder" : "👉 AIメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "チャットAI",
+                        "value" : "ai_modal_chat",
+                        "description" : "AIとチャットができます",
+                        "emoji" : "💬"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+
+
+    {
+        "id" : "ai_chat",
+        "content" : null,
+        "components" : "display",
+        "embeds" : [
+            {
+                "title" : "【 AIチャット 】",
+                "url" : null,
+                "thumbnail" : {
+                    "name" : "thumbnail.png",
+                    "path" : "thumbnails/smirk.png",
+                    "base64" : null
+                },
+                "description" : null,                
+                "fields" : [
+                    {
+                        "name" : "💬⠀{{__CHAT__}}\n",
+                        "value" : "🗨️⠀{{__CHAT_RESPONSE__}}"
+                    }
+                ],
+                "image" : null,
+                "footer" : {
+                    "text" : null,
+                    "url" : null
+                },
+                "color" : "00FF00"
+            }
+        ],
+        "files" : [],
+        "menus" : [
+            {
+                "id" : "ai_chat",
+                "placeholder" : "👉 AIメニュー",
+                "disabled" : false,
+                "options" : [
+                    {
+                        "label" : "チャットAI",
+                        "value" : "ai_modal_chat",
+                        "description" : "AIとチャットができます",
+                        "emoji" : "💬"
+                    }
+                ]
+            }
+        ],
+        "buttons" : [
+            {
+                "label" : "終わる",
+                "id" : "quit",
+                "emoji" : "⚠️",
+                "style" : "Danger",
+                "disabled" : false
+            },
+            {
+                "label" : "ホーム",
+                "id" : "home",
+                "emoji" : "🏠",
+                "style" : "Secondary",
+                "disabled" : false
+            },
+            {
+                "label" : "戻る",
+                "id" : "back",
+                "emoji" : "↩️",
+                "style" : "Secondary",
+                "disabled" : true
+            },
+            {
+                "label" : "決定",
+                "id" : "decision",
+                "emoji" : "✅",
+                "style" : "Success",
+                "disabled" : true
+            }
+        ],
+        "modals" : []
+    },
+    {
+        "id" : "ai_modal_chat",
+        "content" : null,
+        "components" : "hide",
+        "embeds" : [],
+        "files" : [],
+        "menus" : [],
+        "buttons" : [],
+        "modals" : [
+            {
+                "title" : "【 AIチャット入力フォーム 】",
+                "id" : "ai_chat",
+                "inputs" : [
+                    {
+                        "label" : "チャット内容",
+                        "id" : "prompt",
+                        "placeholder" : "読み上げはどうやって始めるの？",
+                        "style" : "Short",
+                        "max" : 100,
+                        "min" : 1,
+                        "required" : true
                     }
                 ]
             }

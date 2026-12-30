@@ -21,7 +21,7 @@ async function execute(map){
         
         const image_dir = path.join(root_dir, "assets/image");
         await file.cacheImages(image_dir, map);
-        await file.cacheImages(path.join(image_dir, "tsumugi"), map);
+        await file.cacheImages(path.join(image_dir, "thumbnails"), map);
 
         return;
 

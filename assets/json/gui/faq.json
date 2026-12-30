@@ -89,7 +89,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/default.png",
+                    "path" : "thumbnails/smile.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀FAQメニューを開いて\n⠀⠀⠀確認したい機能を選んでね",                
@@ -192,7 +192,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/kiss.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀アクティビティ機能に関するFAQだよ！",                
@@ -304,7 +304,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/kiss.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀AI機能に関するFAQだよ！",                
@@ -420,7 +420,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/kiss.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀運試し機能に関するFAQだよ！",                
@@ -536,7 +536,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/kiss.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀魚拓機能に関するFAQだよ！",                
@@ -648,7 +648,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/kiss.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀リアクション機能に関するFAQだよ！",                
@@ -764,7 +764,7 @@
                 "url" : null,
                 "thumbnail" : {
                     "name" : "thumbnail.png",
-                    "path" : "tsumugi/think.png",
+                    "path" : "thumbnails/kiss.png",
                     "base64" : null
                 },
                 "description" : "🗨️⠀読み上げ機能に関するFAQだよ！",                

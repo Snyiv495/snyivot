@@ -1,7 +1,7 @@
 /*****************
     reaction.js
     スニャイヴ
-    2026/12/20
+    2026/12/29
 *****************/
 
 module.exports = {
@@ -68,13 +68,13 @@ async function gyotakuQuote(reaction, user, map){
 }
 
 // 削除
-async function remove(reaction, map){
+async function remove(reaction, user, map){
     try{
         // 情報の取得
         const message = reaction.message;
 
-        // botのメッセージを削除
-        if(message.author.id === message.client.user.id){
+        // メッセージを削除
+        if(message.author.id === message.client.user.id || message.author.id === user.id){
             await message.delete().catch(() => null);
             return;
         }
@@ -99,7 +99,7 @@ async function execute(reaction, user, map){
 
         // 削除
         if(system_id === "reaction_remove"){
-            await remove(reaction, map);
+            await remove(reaction, user, map);
             return;
         }
 

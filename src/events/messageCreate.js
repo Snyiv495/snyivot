@@ -1,7 +1,7 @@
 /***********************
     messageCreate.js
     スニャイヴ
-    2026/09/06
+    2026/12/29
 ***********************/
 
 module.exports = {
@@ -30,8 +30,8 @@ async function execute(message, map){
         }
 
         // 名前か返信に反応
-        if(utils.isBotName(message, map) || (message.reference && (await message.fetchReference())?.author.id === message.client.user.id)){
-            message.system_id = "ai_chat";
+        if(utils.isBotName(message, map) || (message.reference && (await message.fetchReference().catch(() => null))?.author.id === message.client.user.id)){
+            message.system_id = "ai_assist";
             await cui.message(message, map);
             return;
         }
